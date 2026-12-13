@@ -60,6 +60,10 @@ class Settings(BaseSettings):
     reranker_provider: str = "none"
     stt_provider: str = "mock"
     tts_provider: str = "mock"
+    stt_api_key: str = ""
+    tts_api_key: str = ""
+    voice_max_upload_mb: int = 10
+    voice_retention_seconds: int = 0
 
     # Object Storage (S3 / RustFS)
     s3_endpoint_url: str = "http://localhost:9000"
@@ -75,6 +79,7 @@ class Settings(BaseSettings):
     # Rate limits (requests per minute)
     rate_limit_auth_per_minute: int = 10
     rate_limit_chat_per_minute: int = 20
+    rate_limit_voice_per_minute: int = 10
 
     @property
     def cors_origins_list(self) -> list[str]:

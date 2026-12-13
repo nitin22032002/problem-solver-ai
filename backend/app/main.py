@@ -23,11 +23,13 @@ from app.core.redis import create_redis_client
 from app.modules.admin.router import router as admin_router
 from app.modules.auth.router import router as auth_router
 from app.modules.conversations.router import router as conversations_router
+from app.modules.feedback.router import router as feedback_router
 from app.modules.health.router import router as health_router
 from app.modules.lessons.router import router as lessons_router
 from app.modules.memories.router import router as memories_router
 from app.modules.scriptures.router import router as scriptures_router
 from app.modules.users.router import router as users_router
+from app.modules.voice.router import router as voice_router
 
 logger = logging.getLogger(__name__)
 
@@ -113,6 +115,8 @@ def create_app(
     app.include_router(conversations_router, prefix=settings.api_v1_prefix)
     app.include_router(lessons_router, prefix=settings.api_v1_prefix)
     app.include_router(memories_router, prefix=settings.api_v1_prefix)
+    app.include_router(feedback_router, prefix=settings.api_v1_prefix)
+    app.include_router(voice_router, prefix=settings.api_v1_prefix)
     app.include_router(admin_router, prefix=settings.api_v1_prefix)
 
     return app

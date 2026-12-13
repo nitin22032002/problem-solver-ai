@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 
 import { KrishnaAvatar } from "@/components/KrishnaAvatar";
+import { MicButton, SpeakButton } from "@/components/VoiceControls";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
+import { useAuth } from "@/features/auth/AuthContext";
 import { ApiClientError, apiClient } from "@/lib/api";
 import { LANGUAGE_SEGMENTS } from "@/lib/constants";
 import type {
@@ -20,6 +22,7 @@ interface ScriptureAskPanelProps {
   chapterId?: string | null;
   chapterLabel?: string | null;
   defaultLanguage?: PreferredLanguage;
+  initialPrompt?: string | null;
   onSelectVerseId?: (verseId: string) => void;
 }
 
@@ -48,13 +51,16 @@ export function ScriptureAskPanel({
   chapterId = null,
   chapterLabel = null,
   defaultLanguage = "en",
+  initialPrompt = null,
   onSelectVerseId,
 }: ScriptureAskPanelProps) {
+  const { preferences } = useAuth();
   const [language, setLanguage] = useState<PreferredLanguage>(defaultLanguage);
   const [question, setQuestion] = useState("");
   const [asking, setAsking] = useState(false);
   const [answer, setAnswer] = useState<ScriptureAskResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const autoAskedPromptRef = useRef<string | null>(null);
 
   useEffect(() => {
     setLanguage(defaultLanguage);
@@ -79,31 +85,42 @@ export function ScriptureAskPanel({
         ? `Scoped to ${chapterLabel}`
         : "Across Entire Bhagavad Gita (700 verses)";
 
-  async function submitQuestion(text: string) {
-    const cleaned = text.trim();
-    if (cleaned.length < 2) return;
-    setQuestion(cleaned);
-    setAsking(true);
-    setError(null);
-    try {
-      const resp = await apiClient.askScripture({
-        question: cleaned,
-        scope_type: scopeType,
-        verse_id: scopeType === "verse" ? verseId : null,
-        chapter_id: scopeType === "chapter" ? chapterId : null,
-        language,
-      });
-      setAnswer(resp);
-    } catch (err) {
-      setError(
-        err instanceof ApiClientError || err instanceof Error
-          ? err.message
-          : "Unable to generate a grounded response.",
-      );
-    } finally {
-      setAsking(false);
-    }
-  }
+  const submitQuestion = useCallback(
+    async (text: string) => {
+      const cleaned = text.trim();
+      if (cleaned.length < 2) return;
+      setQuestion(cleaned);
+      setAsking(true);
+      setError(null);
+      try {
+        const resp = await apiClient.askScripture({
+          question: cleaned,
+          scope_type: scopeType,
+          verse_id: scopeType === "verse" ? verseId : null,
+          chapter_id: scopeType === "chapter" ? chapterId : null,
+          language,
+        });
+        setAnswer(resp);
+      } catch (err) {
+        setError(
+          err instanceof ApiClientError || err instanceof Error
+            ? err.message
+            : "Unable to generate a grounded response.",
+        );
+      } finally {
+        setAsking(false);
+      }
+    },
+    [chapterId, language, scopeType, verseId],
+  );
+
+  useEffect(() => {
+    if (!initialPrompt) return;
+    const cleaned = initialPrompt.trim();
+    if (cleaned.length < 2 || autoAskedPromptRef.current === cleaned) return;
+    autoAskedPromptRef.current = cleaned;
+    void submitQuestion(cleaned);
+  }, [initialPrompt, submitQuestion]);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -163,6 +180,17 @@ export function ScriptureAskPanel({
           }
           className="min-w-[220px] flex-1 rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-600/20"
         />
+        <MicButton
+          language={language}
+          enabled={preferences?.voice_input_enabled ?? true}
+          disabled={asking}
+          onTranscript={(transcript) =>
+            setQuestion((prev) =>
+              prev.trim() ? `${prev.trim()} ${transcript}` : transcript,
+            )
+          }
+          onError={(msg) => setError(msg)}
+        />
         <button
           type="submit"
           disabled={asking}
@@ -191,9 +219,23 @@ export function ScriptureAskPanel({
                 Krishna AI · AI Explanation
               </span>
             </div>
-            <span className="text-[11px] text-slate-400">
-              {answer.scope_label} · {answer.provider}/{answer.model_version}
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[11px] text-slate-400">
+                {answer.scope_label} · {answer.provider}/{answer.model_version}
+              </span>
+              <SpeakButton
+                text={[
+                  answer.acknowledgement,
+                  answer.teaching,
+                  ...answer.practical_guidance,
+                  answer.reflection_question,
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+                language={language}
+                enabled={preferences?.voice_output_enabled ?? true}
+              />
+            </div>
           </div>
 
           {answer.safety.requires_real_world_support && answer.safety.message && (

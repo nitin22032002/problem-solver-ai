@@ -13,6 +13,12 @@ from app.core.database import get_db
 from app.core.dependencies import require_admin
 from app.core.errors import AppError
 from app.modules.auth.models import User
+from app.modules.feedback.schemas import (
+    AdminUpdateFeedbackRequest,
+    FeedbackItem,
+    FeedbackStatus,
+)
+from app.modules.feedback.service import admin_list_feedback, admin_update_feedback
 from app.modules.lessons.schemas import (
     AdminCreateLessonRequest,
     AdminPublishLessonRequest,
@@ -270,4 +276,39 @@ async def admin_publish_lesson(
 ) -> DailyLessonItem:
     return await admin_set_lesson_status(
         db, lesson_id=lesson_id, new_status=payload.status, admin_user=admin
+    )
+
+
+@router.get("/feedback", response_model=list[FeedbackItem])
+async def admin_get_feedback(
+    _admin: Annotated[User, Depends(require_admin)],
+    db: Annotated[AsyncSession, Depends(get_db)],
+    settings: Annotated[Settings, Depends(get_settings)],
+    status_filter: Annotated[FeedbackStatus | None, Query(alias="status")] = None,
+    limit: Annotated[int, Query(ge=1, le=200)] = 50,
+    offset: Annotated[int, Query(ge=0)] = 0,
+) -> list[FeedbackItem]:
+    return await admin_list_feedback(
+        db,
+        settings=settings,
+        status_filter=status_filter,
+        limit=limit,
+        offset=offset,
+    )
+
+
+@router.patch("/feedback/{feedback_id}", response_model=FeedbackItem)
+async def admin_patch_feedback(
+    feedback_id: UUID,
+    payload: AdminUpdateFeedbackRequest,
+    admin: Annotated[User, Depends(require_admin)],
+    db: Annotated[AsyncSession, Depends(get_db)],
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> FeedbackItem:
+    return await admin_update_feedback(
+        db,
+        feedback_id=feedback_id,
+        payload=payload,
+        admin_user=admin,
+        settings=settings,
     )

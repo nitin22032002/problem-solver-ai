@@ -171,7 +171,11 @@ export async function apiRequest<T>(
 ): Promise<T> {
   const { auth = false, retryOn401 = true, headers, ...fetchOptions } = options;
   const finalHeaders = new Headers(headers);
-  if (!finalHeaders.has("Content-Type") && fetchOptions.body) {
+  if (
+    !finalHeaders.has("Content-Type") &&
+    fetchOptions.body &&
+    !(typeof FormData !== "undefined" && fetchOptions.body instanceof FormData)
+  ) {
     finalHeaders.set("Content-Type", "application/json");
   }
 
@@ -559,6 +563,106 @@ export const apiClient = {
       {
         method: "POST",
         body: JSON.stringify({ status: statusValue }),
+        auth: true,
+      },
+    );
+  },
+  transcribeAudio(audioBlob: Blob, language: PreferredLanguage) {
+    const formData = new FormData();
+    const ext = audioBlob.type.includes("wav")
+      ? "wav"
+      : audioBlob.type.includes("ogg")
+        ? "ogg"
+        : audioBlob.type.includes("mp4")
+          ? "m4a"
+          : "webm";
+    formData.append("audio", audioBlob, `recording.${ext}`);
+    formData.append("language", language);
+    return apiRequest<import("@/types/api").VoiceTranscribeResponse>("/voice/transcribe", {
+      method: "POST",
+      body: formData,
+      auth: true,
+    });
+  },
+  async synthesizeSpeech(
+    payload: import("@/types/api").VoiceSynthesizePayload,
+  ): Promise<Blob> {
+    const sendSynth = (accessToken: string | null) =>
+      safeFetch(`${getApiBaseUrl()}/voice/synthesize`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+        },
+        body: JSON.stringify(payload),
+      });
+
+    let response = await sendSynth(tokenStorage.getAccessToken());
+    if (response.status === 401) {
+      const refreshed = await tryRefreshTokens();
+      if (refreshed) {
+        response = await sendSynth(refreshed);
+      }
+    }
+    if (!response.ok) {
+      throw await parseErrorResponse(response);
+    }
+    return response.blob();
+  },
+  getVoiceCapabilities() {
+    return apiRequest<import("@/types/api").VoiceCapabilitiesResponse>(
+      "/voice/capabilities",
+    );
+  },
+  listPublicFeedback(
+    category?: import("@/types/api").FeedbackCategory | null,
+    limit = 30,
+    offset = 0,
+  ) {
+    const params = new URLSearchParams({
+      limit: String(limit),
+      offset: String(offset),
+    });
+    if (category) params.set("category", category);
+    return apiRequest<import("@/types/api").PublicFeedbackListResponse>(
+      `/feedback?${params.toString()}`,
+      { auth: Boolean(tokenStorage.getAccessToken()) },
+    );
+  },
+  submitFeedback(payload: import("@/types/api").CreateFeedbackPayload) {
+    return apiRequest<import("@/types/api").FeedbackItem>("/feedback", {
+      method: "POST",
+      body: JSON.stringify(payload),
+      auth: Boolean(tokenStorage.getAccessToken()),
+    });
+  },
+  listMyFeedback() {
+    return apiRequest<import("@/types/api").FeedbackItem[]>("/feedback/mine", {
+      auth: true,
+    });
+  },
+  deleteFeedback(feedbackId: string) {
+    return apiRequest<void>(`/feedback/${feedbackId}`, {
+      method: "DELETE",
+      auth: true,
+    });
+  },
+  adminListFeedback(statusFilter?: import("@/types/api").FeedbackStatus) {
+    const qs = statusFilter ? `?status=${encodeURIComponent(statusFilter)}` : "";
+    return apiRequest<import("@/types/api").FeedbackItem[]>(
+      `/admin/feedback${qs}`,
+      { auth: true },
+    );
+  },
+  adminUpdateFeedback(
+    feedbackId: string,
+    payload: import("@/types/api").AdminUpdateFeedbackPayload,
+  ) {
+    return apiRequest<import("@/types/api").FeedbackItem>(
+      `/admin/feedback/${feedbackId}`,
+      {
+        method: "PATCH",
+        body: JSON.stringify(payload),
         auth: true,
       },
     );

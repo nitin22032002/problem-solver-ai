@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { KrishnaAvatar } from "@/components/KrishnaAvatar";
+import { MicButton, SpeakButton } from "@/components/VoiceControls";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { useAuth } from "@/features/auth/AuthContext";
 import { ApiClientError, apiClient, streamConversationMessage } from "@/lib/api";
@@ -69,7 +70,17 @@ function parseLegacyContent(rawContent: string): {
   return { lead, steps, reflect };
 }
 
-export function ConversationWorkspace() {
+interface ConversationWorkspaceProps {
+  initialTopicTitle?: string | null;
+  initialPrompt?: string | null;
+  onTopicConsumed?: () => void;
+}
+
+export function ConversationWorkspace({
+  initialTopicTitle = null,
+  initialPrompt = null,
+  onTopicConsumed,
+}: ConversationWorkspaceProps = {}) {
   const { user, preferences, loading: authLoading } = useAuth();
 
   const [conversations, setConversations] = useState<ConversationItem[]>([]);
@@ -99,6 +110,9 @@ export function ConversationWorkspace() {
   const abortRef = useRef<AbortController | null>(null);
   const messagesScrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const skipNextLoadForIdRef = useRef<string | null>(null);
+  const autoStartedTopicRef = useRef<string | null>(null);
+  const activeStreamConvIdRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (preferences?.preferred_language) {
@@ -111,9 +125,24 @@ export function ConversationWorkspace() {
     setLoadingList(true);
     try {
       const res = await apiClient.listConversations(30, 0);
-      setConversations(res.items);
+      setConversations((prev) => {
+        if (
+          activeStreamConvIdRef.current &&
+          !res.items.some((c) => c.id === activeStreamConvIdRef.current)
+        ) {
+          const current = prev.find((c) => c.id === activeStreamConvIdRef.current);
+          return current ? [current, ...res.items] : res.items;
+        }
+        return res.items;
+      });
       setActiveId((prev) => {
-        if (prev && res.items.some((c) => c.id === prev)) return prev;
+        if (
+          prev &&
+          (prev === activeStreamConvIdRef.current ||
+            res.items.some((c) => c.id === prev))
+        ) {
+          return prev;
+        }
         return res.items[0]?.id ?? null;
       });
     } catch (err) {
@@ -152,6 +181,10 @@ export function ConversationWorkspace() {
 
   useEffect(() => {
     if (activeId && user) {
+      if (skipNextLoadForIdRef.current === activeId) {
+        skipNextLoadForIdRef.current = null;
+        return;
+      }
       const conv = conversations.find((c) => c.id === activeId);
       if (conv) {
         setLanguage(normalizeLang(conv.language));
@@ -225,117 +258,168 @@ export function ConversationWorkspace() {
     }
   };
 
-  const submitPrompt = async (promptText: string) => {
-    const trimmed = promptText.trim();
-    if (!trimmed || streaming || !user) return;
+  const submitPrompt = useCallback(
+    async (
+      promptText: string,
+      opts?: {
+        forceNewConversation?: boolean;
+        conversationTitle?: string;
+        languageOverride?: PreferredLanguage;
+      },
+    ) => {
+      const trimmed = promptText.trim();
+      if (!trimmed || streaming || !user) return;
 
-    setErrorMsg(null);
-    setFailedPrompt(null);
-    setStreaming(true);
-    setStreamingText("");
-    setStreamingCitations([]);
-    setStreamingSafety(null);
-
-    let targetId = activeId;
-    try {
-      if (!targetId) {
-        const created = await apiClient.createConversation({ language });
-        setConversations((prev) => [created, ...prev]);
-        setActiveId(created.id);
-        targetId = created.id;
+      const activeLang = opts?.languageOverride ?? language;
+      if (opts?.languageOverride) {
+        setLanguage(opts.languageOverride);
       }
 
-      const optimisticUserMessage: MessageItem = {
-        id: `temp-user-${Date.now()}`,
-        conversation_id: targetId,
-        role: "user",
-        content: trimmed,
-        structured_payload: null,
-        scripture_references: [],
-        language,
-        status: "completed",
-        model_version: null,
-        prompt_version: null,
-        created_at: new Date().toISOString(),
-      };
-      setMessages((prev) => [...prev, optimisticUserMessage]);
-      setInput("");
-
-      const controller = new AbortController();
-      abortRef.current = controller;
-
-      let receivedDone = false;
-      await streamConversationMessage(
-        targetId,
-        { content: trimmed, language, stream: true },
-        {
-          onMeta: (meta) => {
-            setConversations((prev) =>
-              prev.map((c) =>
-                c.id === targetId && meta.conversation_title
-                  ? { ...c, title: meta.conversation_title }
-                  : c,
-              ),
-            );
-          },
-          onDelta: (delta) => {
-            const cleanDelta = stripMarkdown(delta.text);
-            setStreamingText((prev) =>
-              prev ? `${prev} ${cleanDelta}` : cleanDelta,
-            );
-          },
-          onCitations: (cit) => {
-            setStreamingCitations(cit.scripture_references);
-          },
-          onSafety: (safety) => {
-            setStreamingSafety(safety);
-          },
-          onDone: (doneEvent) => {
-            receivedDone = true;
-            setMessages((prev) =>
-              prev.filter((m) => m.id !== optimisticUserMessage.id),
-            );
-            void loadMessages(targetId!);
-            void loadConversations();
-            if (doneEvent.message.status === "failed") {
-              setFailedPrompt(trimmed);
-            }
-          },
-          onError: (streamErr) => {
-            setErrorMsg(streamErr.message || "Guidance stream interrupted.");
-            if (streamErr.retryable !== false) {
-              setFailedPrompt(trimmed);
-            }
-          },
-        },
-        controller.signal,
-      );
-
-      if (!receivedDone && targetId) {
-        await loadMessages(targetId);
-      }
-    } catch (err) {
-      if (err instanceof DOMException && err.name === "AbortError") {
-        setErrorMsg("Generation stopped.");
-        if (targetId) {
-          await loadMessages(targetId);
-        }
-      } else {
-        const message =
-          err instanceof ApiClientError
-            ? err.message
-            : "Could not complete reflection request.";
-        setErrorMsg(message);
-        setFailedPrompt(trimmed);
-      }
-    } finally {
-      abortRef.current = null;
-      setStreaming(false);
+      setErrorMsg(null);
+      setFailedPrompt(null);
+      setStreaming(true);
       setStreamingText("");
       setStreamingCitations([]);
       setStreamingSafety(null);
-    }
-  };
+
+      let targetId = opts?.forceNewConversation ? null : activeId;
+      try {
+        if (!targetId) {
+          const created = await apiClient.createConversation({
+            title: opts?.conversationTitle || undefined,
+            language: activeLang,
+          });
+          skipNextLoadForIdRef.current = created.id;
+          activeStreamConvIdRef.current = created.id;
+          setConversations((prev) => [created, ...prev]);
+          setActiveId(created.id);
+          setMessages([]);
+          targetId = created.id;
+        } else {
+          activeStreamConvIdRef.current = targetId;
+        }
+
+        const optimisticUserMessage: MessageItem = {
+          id: `temp-user-${Date.now()}`,
+          conversation_id: targetId,
+          role: "user",
+          content: trimmed,
+          structured_payload: null,
+          scripture_references: [],
+          language: activeLang,
+          status: "completed",
+          model_version: null,
+          prompt_version: null,
+          created_at: new Date().toISOString(),
+        };
+        setMessages((prev) => [...prev, optimisticUserMessage]);
+        setInput("");
+
+        const controller = new AbortController();
+        abortRef.current = controller;
+
+        let receivedDone = false;
+        await streamConversationMessage(
+          targetId,
+          { content: trimmed, language: activeLang, stream: true },
+          {
+            onMeta: (meta) => {
+              setConversations((prev) =>
+                prev.map((c) =>
+                  c.id === targetId && meta.conversation_title
+                    ? { ...c, title: meta.conversation_title }
+                    : c,
+                ),
+              );
+            },
+            onDelta: (delta) => {
+              const cleanDelta = stripMarkdown(delta.text);
+              setStreamingText((prev) =>
+                prev ? `${prev} ${cleanDelta}` : cleanDelta,
+              );
+            },
+            onCitations: (cit) => {
+              setStreamingCitations(cit.scripture_references);
+            },
+            onSafety: (safety) => {
+              setStreamingSafety(safety);
+            },
+            onDone: (doneEvent) => {
+              receivedDone = true;
+              setMessages((prev) =>
+                prev.filter((m) => m.id !== optimisticUserMessage.id),
+              );
+              void loadMessages(targetId!);
+              void loadConversations();
+              if (doneEvent.message.status === "failed") {
+                setFailedPrompt(trimmed);
+              }
+            },
+            onError: (streamErr) => {
+              setErrorMsg(streamErr.message || "Guidance stream interrupted.");
+              if (streamErr.retryable !== false) {
+                setFailedPrompt(trimmed);
+              }
+            },
+          },
+          controller.signal,
+        );
+
+        if (!receivedDone && targetId) {
+          await loadMessages(targetId);
+        }
+      } catch (err) {
+        if (err instanceof DOMException && err.name === "AbortError") {
+          setErrorMsg("Generation stopped.");
+          if (targetId) {
+            await loadMessages(targetId);
+          }
+        } else {
+          const message =
+            err instanceof ApiClientError
+              ? err.message
+              : "Could not complete reflection request.";
+          setErrorMsg(message);
+          setFailedPrompt(trimmed);
+        }
+      } finally {
+        abortRef.current = null;
+        activeStreamConvIdRef.current = null;
+        setStreaming(false);
+        setStreamingText("");
+        setStreamingCitations([]);
+        setStreamingSafety(null);
+      }
+    },
+    [activeId, language, loadConversations, loadMessages, streaming, user],
+  );
+
+  useEffect(() => {
+    if (authLoading || !user || !initialPrompt) return;
+    const topicKey = `${initialTopicTitle || ""}:${initialPrompt}`;
+    if (autoStartedTopicRef.current === topicKey) return;
+    autoStartedTopicRef.current = topicKey;
+
+    const preferredLang = normalizeLang(
+      preferences?.preferred_language || language,
+    );
+    void submitPrompt(initialPrompt, {
+      forceNewConversation: true,
+      conversationTitle: initialTopicTitle || undefined,
+      languageOverride: preferredLang,
+    }).finally(() => {
+      onTopicConsumed?.();
+    });
+  }, [
+    authLoading,
+    initialPrompt,
+    initialTopicTitle,
+    language,
+    onTopicConsumed,
+    preferences?.preferred_language,
+    submitPrompt,
+    user,
+  ]);
 
   const handleStop = () => {
     abortRef.current?.abort();
@@ -668,6 +752,14 @@ export function ConversationWorkspace() {
                             Incomplete
                           </span>
                         )}
+                        <SpeakButton
+                          text={[mainBody, steps.join(". "), reflectionQuestion]
+                            .filter(Boolean)
+                            .join(" ")}
+                          language={normalizeLang(msg.language)}
+                          enabled={preferences?.voice_output_enabled ?? true}
+                          className="ml-auto"
+                        />
                       </div>
 
                       {safety?.requires_real_world_support && (
@@ -899,6 +991,18 @@ export function ConversationWorkspace() {
                 disabled={streaming}
               />
               <div className="flex items-end gap-2">
+                <MicButton
+                  language={language}
+                  enabled={preferences?.voice_input_enabled ?? true}
+                  disabled={streaming}
+                  onTranscript={(transcript) =>
+                    setInput((prev) =>
+                      prev.trim() ? `${prev.trim()} ${transcript}` : transcript,
+                    )
+                  }
+                  onError={(msg) => setErrorMsg(msg)}
+                  className="h-[48px]"
+                />
                 {streaming ? (
                   <button
                     type="button"

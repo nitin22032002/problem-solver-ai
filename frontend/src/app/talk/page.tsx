@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { CustomSelect, type SelectOption } from "@/components/ui/CustomSelect";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
@@ -8,6 +8,7 @@ import { useAuth } from "@/features/auth/AuthContext";
 import { ConversationWorkspace } from "@/features/chat/ConversationWorkspace";
 import { ScriptureAskPanel } from "@/features/gita/ScriptureAskPanel";
 import { ApiClientError, apiClient } from "@/lib/api";
+import { getReflectionCategory, getReflectionPrompt } from "@/lib/constants";
 import type {
   AskScopeType,
   ChapterItem,
@@ -17,14 +18,50 @@ import type {
 type TalkMode = "chat" | "scoped";
 
 export default function TalkPage() {
-  const { preferences } = useAuth();
+  const { user, preferences, loading: authLoading } = useAuth();
   const [mode, setMode] = useState<TalkMode>("chat");
   const [scopeType, setScopeType] = useState<AskScopeType>("all");
   const [chapters, setChapters] = useState<ChapterItem[]>([]);
   const [selectedChapterId, setSelectedChapterId] = useState<string>("");
   const [verses, setVerses] = useState<VerseSummaryItem[]>([]);
   const [selectedVerseId, setSelectedVerseId] = useState<string>("");
+  const [topicSlug, setTopicSlug] = useState<string | null>(null);
+  const [customPrompt, setCustomPrompt] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const topic = params.get("topic")?.trim() || null;
+    const prompt = params.get("prompt")?.trim() || null;
+    if (topic) setTopicSlug(topic);
+    if (prompt) setCustomPrompt(prompt);
+  }, []);
+
+  const activeCategory = getReflectionCategory(topicSlug);
+  const resolvedPrompt =
+    customPrompt ||
+    (activeCategory
+      ? getReflectionPrompt(activeCategory, preferences?.preferred_language)
+      : null);
+
+  useEffect(() => {
+    if (!authLoading && !user && resolvedPrompt) {
+      setMode("scoped");
+      setScopeType("all");
+      if (typeof window !== "undefined" && window.location.search) {
+        window.history.replaceState(null, "", "/talk");
+      }
+    }
+  }, [authLoading, resolvedPrompt, user]);
+
+  const handleTopicConsumed = useCallback(() => {
+    setTopicSlug(null);
+    setCustomPrompt(null);
+    if (typeof window !== "undefined" && window.location.search) {
+      window.history.replaceState(null, "", "/talk");
+    }
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -191,7 +228,11 @@ export default function TalkPage() {
       </section>
 
       {mode === "chat" ? (
-        <ConversationWorkspace />
+        <ConversationWorkspace
+          initialTopicTitle={activeCategory?.label || null}
+          initialPrompt={!authLoading && user ? resolvedPrompt : null}
+          onTopicConsumed={handleTopicConsumed}
+        />
       ) : (
         <>
           {error && (
@@ -210,6 +251,7 @@ export default function TalkPage() {
             verseId={scopeType === "verse" ? selectedVerseId : null}
             verseReference={activeVerse?.reference || null}
             defaultLanguage={preferences?.preferred_language || "en"}
+            initialPrompt={!authLoading && !user ? resolvedPrompt : null}
           />
         </>
       )}

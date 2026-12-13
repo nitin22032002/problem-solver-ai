@@ -191,8 +191,8 @@ flowchart TD
 
 ### Phase 5 — Multilingual (EN/HI/SA) & Voice
 - [ ] **P5.1** Complete English & Hindi UI localization + Devanagari/Sanskrit typography polish.
-- [ ] **P5.2** Implement `STTProvider` and `TTSProvider` behind `/voice/transcribe` and `/voice/synthesize` with size/type validation, rate limits, and zero raw audio retention.
-- [ ] **P5.3** Add mic input & audio playback controls with graceful fallback when browser/mic/provider fails.
+- [x] **P5.2** Implement `STTProvider` and `TTSProvider` behind `/voice/transcribe` and `/voice/synthesize` with size/type validation, rate limits, and zero raw audio retention.
+- [x] **P5.3** Add mic input & audio playback controls with graceful fallback when browser/mic/provider fails.
 
 ### Phase 6 — Hardening & Production Readiness
 - [ ] **P6.1** Security/IDOR/prompt-injection audit, dependency & container scans in CI.

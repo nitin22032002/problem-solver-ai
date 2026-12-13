@@ -41,7 +41,11 @@ def test_settings() -> Settings:
         database_url="sqlite+aiosqlite:///:memory:",
         jwt_secret_key="test_secret_key_for_unit_and_integration_tests_32b",
         rate_limit_auth_per_minute=20,
+        rate_limit_voice_per_minute=10,
         retrieval_min_score=0.02,
+        ai_provider="mock",
+        stt_provider="mock",
+        tts_provider="mock",
     )
 
 

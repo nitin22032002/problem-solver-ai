@@ -5,16 +5,8 @@ import { useEffect, useState } from "react";
 
 import { useAuth } from "@/features/auth/AuthContext";
 import { apiClient } from "@/lib/api";
+import { REFLECTION_CATEGORIES } from "@/lib/constants";
 import type { DailyLessonItem } from "@/types/api";
-
-const QUICK_TOPICS = [
-  "Career & Purpose",
-  "Fear & Uncertainty",
-  "Relationships",
-  "Anger & Self-Control",
-  "Duty & Discipline",
-  "Decision-Making",
-];
 
 export default function HomePage() {
   const { user, preferences, loading } = useAuth();
@@ -154,13 +146,13 @@ export default function HomePage() {
             Explore real-life situations grounded in the Bhagavad Gita:
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
-            {QUICK_TOPICS.map((topic) => (
+            {REFLECTION_CATEGORIES.map((topic) => (
               <Link
-                key={topic}
-                href="/talk"
-                className="rounded-full border border-stone-200 bg-stone-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-amber-300 hover:bg-amber-50"
+                key={topic.slug}
+                href={`/talk?topic=${encodeURIComponent(topic.slug)}`}
+                className="rounded-full border border-stone-200 bg-stone-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-amber-300 hover:bg-amber-50 hover:text-amber-950"
               >
-                {topic}
+                {topic.label}
               </Link>
             ))}
           </div>

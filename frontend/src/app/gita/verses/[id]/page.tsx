@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { SpeakButton } from "@/components/VoiceControls";
 import { useAuth } from "@/features/auth/AuthContext";
 import { ScriptureAskPanel } from "@/features/gita/ScriptureAskPanel";
 import { ApiClientError, apiClient } from "@/lib/api";
@@ -131,9 +132,17 @@ export default function VerseDetailPage() {
         </div>
 
         <div className="mt-5 rounded-2xl bg-amber-50/50 p-5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-amber-900">
-            Original Sanskrit
-          </p>
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs font-semibold uppercase tracking-wider text-amber-900">
+              Original Sanskrit
+            </p>
+            <SpeakButton
+              text={verse.sanskrit_text}
+              language="sa"
+              enabled={preferences?.voice_output_enabled ?? true}
+              label="Listen Shloka"
+            />
+          </div>
           <p
             lang="sa"
             className="font-devanagari mt-2 whitespace-pre-line text-xl text-slate-950"

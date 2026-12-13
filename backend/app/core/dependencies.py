@@ -54,6 +54,38 @@ async def enforce_chat_rate_limit(
     )
 
 
+async def enforce_voice_rate_limit(
+    request: Request,
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> None:
+    redis_client = get_redis_from_request(request)
+    ip_hash = pseudonymize_tracking_value(
+        client_ip(request), settings=settings, namespace="rate_limit_voice"
+    )
+    await rate_limiter.check(
+        redis_client=redis_client,
+        key=f"voice:{ip_hash}",
+        limit=settings.rate_limit_voice_per_minute,
+        window_seconds=60,
+    )
+
+
+async def enforce_feedback_rate_limit(
+    request: Request,
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> None:
+    redis_client = get_redis_from_request(request)
+    ip_hash = pseudonymize_tracking_value(
+        client_ip(request), settings=settings, namespace="rate_limit_feedback"
+    )
+    await rate_limiter.check(
+        redis_client=redis_client,
+        key=f"feedback:{ip_hash}",
+        limit=10,
+        window_seconds=60,
+    )
+
+
 async def get_current_user(
     credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer_scheme)],
     db: Annotated[AsyncSession, Depends(get_db)],

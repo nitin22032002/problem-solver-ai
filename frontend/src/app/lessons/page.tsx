@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 
+import { SpeakButton } from "@/components/VoiceControls";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { useAuth } from "@/features/auth/AuthContext";
 import { ApiClientError, apiClient } from "@/lib/api";
@@ -211,23 +212,40 @@ export default function LessonsPage() {
                 </span>
               )}
             </div>
-            {user && (
-              <button
-                type="button"
-                suppressHydrationWarning
-                disabled={busyAction}
-                onClick={() => void handleToggleBookmark(activeLesson.verse_id)}
-                className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
-                  bookmarkedVerseIds.has(activeLesson.verse_id)
-                    ? "border-amber-400 bg-amber-50 text-amber-900"
-                    : "border-stone-300 bg-white text-slate-700 hover:bg-stone-50"
-                }`}
-              >
-                {bookmarkedVerseIds.has(activeLesson.verse_id)
-                  ? "Bookmarked"
-                  : "Bookmark Verse"}
-              </button>
-            )}
+            <div className="flex flex-wrap items-center gap-2">
+              <SpeakButton
+                text={[
+                  activeLesson.title,
+                  activeLesson.verse.sanskrit_text,
+                  activeLesson.verse.translation,
+                  activeLesson.explanation,
+                  activeLesson.practical_action,
+                  activeLesson.reflection_question,
+                ]
+                  .filter(Boolean)
+                  .join(". ")}
+                language={language}
+                enabled={preferences?.voice_output_enabled ?? true}
+                label="Listen Lesson"
+              />
+              {user && (
+                <button
+                  type="button"
+                  suppressHydrationWarning
+                  disabled={busyAction}
+                  onClick={() => void handleToggleBookmark(activeLesson.verse_id)}
+                  className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
+                    bookmarkedVerseIds.has(activeLesson.verse_id)
+                      ? "border-amber-400 bg-amber-50 text-amber-900"
+                      : "border-stone-300 bg-white text-slate-700 hover:bg-stone-50"
+                  }`}
+                >
+                  {bookmarkedVerseIds.has(activeLesson.verse_id)
+                    ? "Bookmarked"
+                    : "Bookmark Verse"}
+                </button>
+              )}
+            </div>
           </div>
 
           <h2 className="mt-4 font-serif text-2xl font-bold text-slate-900">

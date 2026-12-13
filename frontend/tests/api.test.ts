@@ -16,6 +16,7 @@ import {
   sealClientSecret,
   unsealClientSecret,
 } from "@/lib/cryptoVault";
+import { mapLanguageToSpeechLocale } from "@/components/VoiceControls";
 
 describe("apiClient & token refresh", () => {
   beforeEach(() => {
@@ -366,5 +367,103 @@ describe("apiClient & token refresh", () => {
     expect(res.access_token).toBe("new_acc");
     expect(tokenStorage.getAccessToken()).toBe("new_acc");
     expect(tokenStorage.getRefreshToken()).toBe("new_ref");
+  });
+
+  it("uploads multipart FormData for voice transcription without forcing JSON Content-Type and synthesizes WAV audio", async () => {
+    tokenStorage.setTokens("voice_acc", "voice_ref");
+
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            text: "How do I stay calm?",
+            language: "hinglish",
+            provider: "mock",
+            retention_seconds: 0,
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        ),
+      )
+      .mockResolvedValueOnce(
+        new Response(new Uint8Array([82, 73, 70, 70]), {
+          status: 200,
+          headers: { "Content-Type": "audio/wav" },
+        }),
+      );
+
+    const blob = new Blob(["dummy-audio"], { type: "audio/webm" });
+    const transcribed = await apiClient.transcribeAudio(blob, "hinglish");
+    expect(transcribed.text).toBe("How do I stay calm?");
+    expect(transcribed.retention_seconds).toBe(0);
+
+    const firstInit = fetchMock.mock.calls[0]?.[1] as RequestInit;
+    const firstHeaders = new Headers(firstInit.headers);
+    expect(firstHeaders.get("Authorization")).toBe("Bearer voice_acc");
+    expect(firstHeaders.has("Content-Type")).toBe(false);
+    expect(firstInit.body).toBeInstanceOf(FormData);
+
+    const wavBlob = await apiClient.synthesizeSpeech({
+      text: "Stay steady in action.",
+      language: "en",
+    });
+    expect(wavBlob.size).toBe(4);
+    expect(mapLanguageToSpeechLocale("hi")).toBe("hi-IN");
+    expect(mapLanguageToSpeechLocale("hinglish")).toBe("hi-IN");
+    expect(mapLanguageToSpeechLocale("sa")).toBe("sa-IN");
+  });
+
+  it("submits and lists public reviews and deletes owned feedback", async () => {
+    tokenStorage.setTokens("fb_acc", "fb_ref");
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            id: "fb-1",
+            author_name: "Arjuna",
+            rating: 5,
+            category: "guidance",
+            title: "Great experience",
+            message: "Helpful Gita reflections.",
+            page_context: "feedback_tab",
+            is_public: true,
+            status: "published",
+            admin_note: null,
+            is_owner: true,
+            created_at: "2026-12-13T12:00:00Z",
+            updated_at: "2026-12-13T12:00:00Z",
+          }),
+          { status: 201, headers: { "Content-Type": "application/json" } },
+        ),
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            average_rating: 5.0,
+            total_reviews: 1,
+            rating_counts: { "5": 1, "4": 0, "3": 0, "2": 0, "1": 0 },
+            items: [],
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        ),
+      )
+      .mockResolvedValueOnce(new Response(null, { status: 204 }));
+
+    const created = await apiClient.submitFeedback({
+      rating: 5,
+      category: "guidance",
+      title: "Great experience",
+      message: "Helpful Gita reflections.",
+      is_public: true,
+    });
+    expect(created.id).toBe("fb-1");
+
+    const pub = await apiClient.listPublicFeedback("guidance");
+    expect(pub.average_rating).toBe(5);
+    expect(pub.total_reviews).toBe(1);
+
+    await expect(apiClient.deleteFeedback("fb-1")).resolves.toBeUndefined();
+    expect(fetchMock).toHaveBeenCalledTimes(3);
   });
 });

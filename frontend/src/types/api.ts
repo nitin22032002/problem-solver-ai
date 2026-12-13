@@ -490,3 +490,69 @@ export interface ChangePasswordPayload {
   current_password: string;
   new_password: string;
 }
+
+export interface VoiceTranscribeResponse {
+  text: string;
+  language: PreferredLanguage;
+  provider: string;
+  retention_seconds: number;
+}
+
+export interface VoiceSynthesizePayload {
+  text: string;
+  language: PreferredLanguage;
+}
+
+export interface VoiceCapabilitiesResponse {
+  stt_provider: string;
+  tts_provider: string;
+  cloud_stt_available: boolean;
+}
+
+export type FeedbackCategory =
+  | "general"
+  | "guidance"
+  | "gita_reader"
+  | "audio"
+  | "bug"
+  | "feature";
+
+export type FeedbackStatus = "published" | "reviewed" | "hidden";
+
+export interface FeedbackItem {
+  id: string;
+  author_name: string;
+  rating: number;
+  category: FeedbackCategory;
+  title: string | null;
+  message: string;
+  page_context: string | null;
+  is_public: boolean;
+  status: FeedbackStatus;
+  admin_note: string | null;
+  is_owner: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface PublicFeedbackListResponse {
+  average_rating: number;
+  total_reviews: number;
+  rating_counts: Record<string, number>;
+  items: FeedbackItem[];
+}
+
+export interface CreateFeedbackPayload {
+  rating: number;
+  category: FeedbackCategory;
+  title?: string | null;
+  message: string;
+  author_name?: string | null;
+  page_context?: string | null;
+  is_public?: boolean;
+}
+
+export interface AdminUpdateFeedbackPayload {
+  status?: FeedbackStatus;
+  admin_note?: string | null;
+}

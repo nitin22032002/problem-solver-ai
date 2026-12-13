@@ -10,6 +10,8 @@ import type {
   AdminVerseReviewItem,
   DailyLessonItem,
   EvaluationSummary,
+  FeedbackItem,
+  FeedbackStatus,
   LessonStatus,
   PreferredLanguage,
   RetrievalBundle,
@@ -32,18 +34,22 @@ export default function AdminPage() {
   const [evalSummary, setEvalSummary] = useState<EvaluationSummary | null>(null);
   const [evalLoading, setEvalLoading] = useState(false);
   const [adminLessons, setAdminLessons] = useState<DailyLessonItem[]>([]);
+  const [adminFeedback, setAdminFeedback] = useState<FeedbackItem[]>([]);
+  const [noteDrafts, setNoteDrafts] = useState<Record<string, string>>({});
 
   const loadAdminData = useCallback(async () => {
     setError(null);
     try {
-      const [srcs, revs, lessonsPage] = await Promise.all([
+      const [srcs, revs, lessonsPage, feedbackRows] = await Promise.all([
         apiClient.adminListSources(),
         apiClient.adminListReviewVerses(statusFilter),
         apiClient.adminListLessons(20, 0),
+        apiClient.adminListFeedback(),
       ]);
       setSources(srcs);
       setReviewVerses(revs);
       setAdminLessons(lessonsPage.items);
+      setAdminFeedback(feedbackRows);
     } catch (err) {
       setError(
         err instanceof ApiClientError || err instanceof Error
@@ -487,6 +493,122 @@ export default function AdminPage() {
                       {st === "published" ? "Publish" : "Archive"}
                     </button>
                   ))}
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+      </section>
+
+      <section className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="font-serif text-lg font-semibold text-slate-900">
+              User Reviews &amp; Feedback ({adminFeedback.length})
+            </h2>
+            <p className="mt-1 text-xs text-slate-500">
+              Review public ratings, private encrypted bug reports, and publish team notes.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-4 space-y-3">
+          {adminFeedback.length === 0 ? (
+            <p className="text-xs text-slate-500">No reviews or feedback submitted yet.</p>
+          ) : (
+            adminFeedback.map((fb) => (
+              <div
+                key={fb.id}
+                className="rounded-2xl border border-stone-200 p-4 text-xs"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-bold text-amber-900">{fb.rating}★</span>
+                    <span className="rounded-full bg-stone-100 px-2 py-0.5 font-semibold text-slate-700">
+                      {fb.category}
+                    </span>
+                    <span className="rounded-full bg-amber-50 px-2 py-0.5 font-semibold text-amber-900">
+                      {fb.is_public ? "Public" : "Private"}
+                    </span>
+                    <span className="text-slate-500">
+                      by {fb.author_name} · status: {fb.status}
+                    </span>
+                  </div>
+                  <div className="flex gap-1.5">
+                    {(["published", "reviewed", "hidden"] as FeedbackStatus[]).map((st) => (
+                      <button
+                        key={st}
+                        type="button"
+                        suppressHydrationWarning
+                        disabled={fb.status === st}
+                        onClick={async () => {
+                          setBusyMessage(`Updating feedback to ${st}…`);
+                          try {
+                            const updated = await apiClient.adminUpdateFeedback(fb.id, {
+                              status: st,
+                            });
+                            setAdminFeedback((prev) =>
+                              prev.map((row) => (row.id === fb.id ? updated : row)),
+                            );
+                            setBusyMessage(`Feedback updated to ${st}.`);
+                          } catch (err) {
+                            setError(
+                              err instanceof ApiClientError || err instanceof Error
+                                ? err.message
+                                : "Unable to update feedback.",
+                            );
+                          }
+                        }}
+                        className="rounded-lg border border-stone-300 bg-white px-2.5 py-1 font-semibold capitalize text-slate-700 hover:bg-stone-50 disabled:opacity-40"
+                      >
+                        {st}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {fb.title && (
+                  <p className="mt-2 font-semibold text-slate-900">{fb.title}</p>
+                )}
+                <p className="mt-1 whitespace-pre-line text-slate-700">{fb.message}</p>
+
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <input
+                    type="text"
+                    suppressHydrationWarning
+                    value={noteDrafts[fb.id] ?? fb.admin_note ?? ""}
+                    onChange={(e) =>
+                      setNoteDrafts((prev) => ({ ...prev, [fb.id]: e.target.value }))
+                    }
+                    placeholder="Add team response note…"
+                    className="min-w-[200px] flex-1 rounded-lg border border-stone-300 px-3 py-1.5 text-xs text-slate-900"
+                  />
+                  <button
+                    type="button"
+                    suppressHydrationWarning
+                    onClick={async () => {
+                      setBusyMessage("Saving team note…");
+                      try {
+                        const updated = await apiClient.adminUpdateFeedback(fb.id, {
+                          status: "reviewed",
+                          admin_note: noteDrafts[fb.id] ?? fb.admin_note ?? "",
+                        });
+                        setAdminFeedback((prev) =>
+                          prev.map((row) => (row.id === fb.id ? updated : row)),
+                        );
+                        setBusyMessage("Team note saved.");
+                      } catch (err) {
+                        setError(
+                          err instanceof ApiClientError || err instanceof Error
+                            ? err.message
+                            : "Unable to save team note.",
+                        );
+                      }
+                    }}
+                    className="rounded-lg bg-amber-700 px-3 py-1.5 font-semibold text-white hover:bg-amber-800"
+                  >
+                    Save Reply
+                  </button>
                 </div>
               </div>
             ))

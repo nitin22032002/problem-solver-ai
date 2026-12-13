@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
+import { SpeakButton } from "@/components/VoiceControls";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
+import { useAuth } from "@/features/auth/AuthContext";
 import { ScriptureAskPanel } from "@/features/gita/ScriptureAskPanel";
 import { ApiClientError, apiClient } from "@/lib/api";
 import type {
@@ -33,6 +35,7 @@ export function VerseFocusReader({
   chapterTitle,
   language,
 }: VerseFocusReaderProps) {
+  const { preferences } = useAuth();
   const verse = verses[activeIndex];
   const [showTranslit, setShowTranslit] = useState(true);
   const [contemplateMode, setContemplateMode] = useState(false);
@@ -262,15 +265,26 @@ export function VerseFocusReader({
         </div>
 
         {/* Sanskrit Shloka */}
-        <div className="mt-6 rounded-2xl bg-gradient-to-br from-amber-50/70 to-stone-50 p-6 text-center">
+        <div className="mt-6 rounded-2xl bg-gradient-to-br from-amber-50/70 to-stone-50 p-5 sm:p-6">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-900/80">
+              Sanskrit Shloka
+            </span>
+            <SpeakButton
+              text={verse.sanskrit_text}
+              language="sa"
+              enabled={preferences?.voice_output_enabled ?? true}
+              label="Listen Shloka"
+            />
+          </div>
           <p
             lang="sa"
-            className="font-devanagari whitespace-pre-line text-2xl font-medium text-slate-950 sm:text-[1.65rem]"
+            className="font-devanagari whitespace-pre-line text-center text-2xl font-medium text-slate-950 sm:text-[1.65rem]"
           >
             {verse.sanskrit_text}
           </p>
           {showTranslit && verse.transliteration && (
-            <p className="mt-4 whitespace-pre-line text-sm italic leading-relaxed text-slate-600">
+            <p className="mt-4 whitespace-pre-line text-center text-sm italic leading-relaxed text-slate-600">
               {verse.transliteration}
             </p>
           )}
@@ -296,9 +310,17 @@ export function VerseFocusReader({
           ) : (
             verse.primary_translation && (
               <div className="rounded-2xl border border-stone-200 bg-stone-50/70 p-5">
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                  Translation
-                </p>
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    Translation
+                  </p>
+                  <SpeakButton
+                    text={verse.primary_translation}
+                    language={language}
+                    enabled={preferences?.voice_output_enabled ?? true}
+                    label="Listen"
+                  />
+                </div>
                 <p className="mt-2 text-base leading-relaxed text-slate-900">
                   {verse.primary_translation}
                 </p>
