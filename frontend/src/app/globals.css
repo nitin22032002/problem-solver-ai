@@ -6,7 +6,35 @@
   --font-devanagari: "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", sans-serif;
 }
 
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  overflow-x: hidden;
+}
+
 .font-devanagari {
   font-family: "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", sans-serif;
   line-height: 1.85;
+}
+
+/* Subtle custom scrollbars for chat and drawer panels */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: rgba(180, 140, 90, 0.28);
+  border-radius: 9999px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(180, 140, 90, 0.5);
 }

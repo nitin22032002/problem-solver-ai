@@ -43,7 +43,7 @@ export default function HomePage() {
 
   return (
     <div className="space-y-8">
-      <section className="rounded-3xl border border-amber-200/80 bg-gradient-to-br from-white via-amber-50/40 to-stone-50 p-8 shadow-sm sm:p-10">
+      <section className="rounded-2xl border border-amber-200/80 bg-gradient-to-br from-white via-amber-50/40 to-stone-50 p-5 shadow-sm sm:rounded-3xl sm:p-10">
         <p className="text-xs font-semibold uppercase tracking-widest text-amber-800">
           Reflective Guidance Grounded in Scripture
         </p>

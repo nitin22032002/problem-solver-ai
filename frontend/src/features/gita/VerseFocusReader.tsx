@@ -182,7 +182,7 @@ export function VerseFocusReader({
         </div>
 
         {showJumpGrid && (
-          <div className="mt-4 grid grid-cols-8 gap-1.5 sm:grid-cols-12">
+          <div className="mt-4 grid grid-cols-6 gap-1.5 sm:grid-cols-10 md:grid-cols-12">
             {verses.map((v, idx) => {
               const current = idx === activeIndex;
               const done = readVerseIds.has(v.id);
@@ -212,7 +212,7 @@ export function VerseFocusReader({
       </div>
 
       {/* Main interactive Shloka Card */}
-      <article className="rounded-3xl border border-amber-200/90 bg-white p-6 shadow-sm sm:p-8">
+      <article className="rounded-2xl border border-amber-200/90 bg-white p-4 shadow-sm sm:rounded-3xl sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <span className="rounded-full bg-amber-100 px-3.5 py-1 text-xs font-bold text-amber-950">

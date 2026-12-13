@@ -238,18 +238,18 @@ export default function JourneyPage() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
-      <section className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+      <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:rounded-3xl sm:p-8">
         <p className="text-xs font-semibold uppercase tracking-widest text-amber-800">
           Personal Growth &amp; Privacy
         </p>
-        <h1 className="mt-1 font-serif text-3xl font-semibold text-slate-900">
+        <h1 className="mt-1 font-serif text-2xl font-semibold text-slate-900 sm:text-3xl">
           My Journey
         </h1>
         <p className="mt-1.5 text-sm text-slate-600">
           Review your daily lesson streak, bookmarked Bhagavad Gita shlokas, and full transparency over saved personal context.
         </p>
 
-        <div className="mt-6 grid gap-3 sm:grid-cols-4">
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-6 sm:grid-cols-4">
           <div className="rounded-2xl border border-stone-200 bg-[#FAF7F2] p-4">
             <p className="text-xs text-slate-500">Current Streak</p>
             <p className="mt-1 text-2xl font-bold text-amber-900">

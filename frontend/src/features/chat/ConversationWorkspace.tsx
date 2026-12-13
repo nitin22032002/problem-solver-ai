@@ -94,6 +94,7 @@ export function ConversationWorkspace() {
 
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editingTitle, setEditingTitle] = useState("");
+  const [mobileHistoryOpen, setMobileHistoryOpen] = useState(false);
 
   const abortRef = useRef<AbortController | null>(null);
   const messagesScrollRef = useRef<HTMLDivElement>(null);
@@ -406,23 +407,40 @@ export function ConversationWorkspace() {
         </span>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[270px_minmax(0,1fr)]">
-        {/* Sidebar */}
-        <aside className="flex flex-col rounded-2xl border border-stone-200 bg-white p-4 shadow-xs">
+      <div className="grid gap-4 lg:grid-cols-[270px_minmax(0,1fr)] lg:gap-5">
+        {/* Sidebar: hidden behind toggle on mobile so chat stays above the fold */}
+        <aside
+          className={`${
+            mobileHistoryOpen ? "flex" : "hidden"
+          } flex-col rounded-2xl border border-stone-200 bg-white p-4 shadow-xs lg:flex`}
+        >
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-sm font-semibold text-slate-900">Reflections</h2>
-            <button
-              type="button"
-              suppressHydrationWarning
-              disabled={streaming}
-              onClick={() => void handleNewConversation()}
-              className="rounded-lg bg-amber-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-800 disabled:opacity-50"
-            >
-              + New
-            </button>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                suppressHydrationWarning
+                disabled={streaming}
+                onClick={() => {
+                  setMobileHistoryOpen(false);
+                  void handleNewConversation();
+                }}
+                className="rounded-lg bg-amber-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-800 disabled:opacity-50"
+              >
+                + New
+              </button>
+              <button
+                type="button"
+                suppressHydrationWarning
+                onClick={() => setMobileHistoryOpen(false)}
+                className="rounded-lg border border-stone-200 px-2 py-1.5 text-xs font-medium text-slate-600 lg:hidden"
+              >
+                Close
+              </button>
+            </div>
           </div>
 
-          <div className="mt-3 max-h-[520px] space-y-1.5 overflow-y-auto pr-1">
+          <div className="scrollbar-thin mt-3 max-h-[300px] space-y-1.5 overflow-y-auto pr-1 lg:max-h-[520px]">
             {loadingList && conversations.length === 0 ? (
               <p className="py-4 text-center text-xs text-slate-500">Loading history…</p>
             ) : conversations.length === 0 ? (
@@ -472,7 +490,10 @@ export function ConversationWorkspace() {
                           type="button"
                           suppressHydrationWarning
                           disabled={streaming}
-                          onClick={() => setActiveId(conv.id)}
+                          onClick={() => {
+                            setActiveId(conv.id);
+                            setMobileHistoryOpen(false);
+                          }}
                           className="min-w-0 flex-1 text-left"
                         >
                           <p className="truncate text-xs font-semibold text-slate-900">
@@ -518,31 +539,52 @@ export function ConversationWorkspace() {
         {/* Bounded Interactive Chat Area */}
         <section className="flex flex-col rounded-2xl border border-stone-200 bg-white shadow-xs">
           {/* Pinned Chat Header */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 px-5 py-3">
-            <div className="flex min-w-0 items-center gap-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-stone-200 px-3.5 py-2.5 sm:px-5 sm:py-3">
+            <div className="flex min-w-0 flex-1 items-center gap-2.5">
               <KrishnaAvatar size="sm" />
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <h2 className="truncate font-serif text-sm font-bold text-slate-900 sm:text-base">
                   {activeConversation ? activeConversation.title : "Krishna AI"}
                 </h2>
-                <p className="text-[11px] text-slate-500">
+                <p className="truncate text-[11px] text-slate-500">
                   {streaming ? "Krishna AI is typing…" : "Grounded in verified Bhagavad Gita verses"}
                 </p>
               </div>
             </div>
-            <SegmentedControl
-              ariaLabel="Conversation response language"
-              size="sm"
-              value={language}
-              options={LANGUAGE_SEGMENTS}
-              onChange={setLanguage}
-            />
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                suppressHydrationWarning
+                onClick={() => setMobileHistoryOpen((v) => !v)}
+                className="rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-stone-50 lg:hidden"
+              >
+                {mobileHistoryOpen
+                  ? "Hide Chats"
+                  : `Chats (${conversations.length})`}
+              </button>
+              <button
+                type="button"
+                suppressHydrationWarning
+                disabled={streaming}
+                onClick={() => void handleNewConversation()}
+                className="rounded-lg bg-amber-700 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-amber-800 disabled:opacity-50 lg:hidden"
+              >
+                + New
+              </button>
+              <SegmentedControl
+                ariaLabel="Conversation response language"
+                size="sm"
+                value={language}
+                options={LANGUAGE_SEGMENTS}
+                onChange={setLanguage}
+              />
+            </div>
           </div>
 
-          {/* Internally Scrollable Message Window (prevents whole-page scroll) */}
+          {/* Internally Scrollable Message Window (fluid viewport height) */}
           <div
             ref={messagesScrollRef}
-            className="h-[440px] space-y-4 overflow-y-auto p-4 sm:h-[500px] sm:p-5"
+            className="scrollbar-thin h-[56dvh] min-h-[340px] max-h-[540px] space-y-4 overflow-y-auto p-3.5 sm:p-5"
           >
             {loadingMessages && messages.length === 0 ? (
               <p className="py-12 text-center text-sm text-slate-500">

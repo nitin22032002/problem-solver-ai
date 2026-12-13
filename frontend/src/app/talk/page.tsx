@@ -111,19 +111,19 @@ export default function TalkPage() {
     : null;
 
   return (
-    <div className={`mx-auto space-y-6 ${mode === "chat" ? "max-w-6xl" : "max-w-4xl"}`}>
-      <section className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
-        <div className="flex flex-wrap items-start justify-between gap-4">
+    <div className={`mx-auto space-y-4 sm:space-y-6 ${mode === "chat" ? "max-w-6xl" : "max-w-4xl"}`}>
+      <section className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:rounded-3xl sm:p-7">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-amber-800">
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-amber-800 sm:text-xs">
               Grounded Reflection Workspace
             </p>
-            <h1 className="mt-1 font-serif text-3xl font-semibold text-slate-900">
+            <h1 className="mt-1 font-serif text-xl font-semibold text-slate-900 sm:text-3xl">
               {mode === "chat"
-                ? "Multi-Turn Gita Guidance & Reflection"
+                ? "Krishna AI Guidance & Reflection"
                 : "Ask About a Chapter, Shloka, or Life Situation"}
             </h1>
-            <p className="mt-2 max-w-2xl text-sm text-slate-600">
+            <p className="mt-1.5 hidden max-w-2xl text-sm text-slate-600 sm:block">
               {mode === "chat"
                 ? "Have a persistent multi-turn conversation grounded strictly in verified Bhagavad Gita verses with streaming responses."
                 : "Choose whether to ground the AI guide in the entire Bhagavad Gita, a specific chapter, or one exact shloka."}
@@ -138,7 +138,7 @@ export default function TalkPage() {
               { value: "scoped", label: "Scoped Q&A" },
             ]}
             onChange={setMode}
-            size="md"
+            size="sm"
           />
         </div>
 

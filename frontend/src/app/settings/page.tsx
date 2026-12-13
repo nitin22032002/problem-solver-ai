@@ -271,7 +271,7 @@ export default function SettingsPage() {
         </div>
       </form>
 
-      <section className="rounded-2xl border border-stone-200 bg-white p-8 shadow-sm space-y-5">
+      <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm space-y-5 sm:p-8">
         <div>
           <h2 className="font-serif text-xl font-semibold text-slate-900">
             Security, Encryption &amp; Password
@@ -348,7 +348,7 @@ export default function SettingsPage() {
               setPwBusy(false);
             }
           }}
-          className="grid gap-3 sm:grid-cols-3"
+          className="grid grid-cols-1 gap-3 md:grid-cols-3"
         >
           <input
             type="password"
