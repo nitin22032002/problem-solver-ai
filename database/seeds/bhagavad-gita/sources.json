@@ -1,0 +1,178 @@
+[
+  {
+    "key": "local_spine_en",
+    "title": "Bhagavad Gita Multilingual Corpus (EN)",
+    "author_or_translator": "Local Curated Multilingual Edition",
+    "publisher": "Local Verified Corpus",
+    "edition": "Canonical 700-Verse Edition",
+    "language": "en",
+    "license_type": "MIT",
+    "license_details": "MIT-licensed local corpus.",
+    "source_url": null
+  },
+  {
+    "key": "local_spine_hi",
+    "title": "Bhagavad Gita Multilingual Corpus (HI)",
+    "author_or_translator": "Local Curated Multilingual Edition",
+    "publisher": "Local Verified Corpus",
+    "edition": "Canonical 700-Verse Edition",
+    "language": "hi",
+    "license_type": "MIT",
+    "license_details": "MIT-licensed local corpus.",
+    "source_url": null
+  },
+  {
+    "key": "local_spine_hinglish",
+    "title": "Bhagavad Gita Multilingual Corpus (HINGLISH)",
+    "author_or_translator": "Local Curated Multilingual Edition",
+    "publisher": "Local Verified Corpus",
+    "edition": "Canonical 700-Verse Edition",
+    "language": "hinglish",
+    "license_type": "MIT",
+    "license_details": "MIT-licensed local corpus.",
+    "source_url": null
+  },
+  {
+    "key": "classical_sankar_sc",
+    "title": "Classical Sanskrit Bhashya (Adi Shankaracharya)",
+    "author_or_translator": "Adi Shankaracharya",
+    "publisher": "Classical Sanskrit Tradition",
+    "edition": "Sanskrit Source Text Only (sc)",
+    "language": "sa",
+    "license_type": "PublicDomain-Classical-Sanskrit",
+    "license_details": "Pre-modern classical Sanskrit commentary text.",
+    "source_url": null
+  },
+  {
+    "key": "classical_raman_sc",
+    "title": "Classical Sanskrit Bhashya (Shri Ramanuja)",
+    "author_or_translator": "Shri Ramanuja",
+    "publisher": "Classical Sanskrit Tradition",
+    "edition": "Sanskrit Source Text Only (sc)",
+    "language": "sa",
+    "license_type": "PublicDomain-Classical-Sanskrit",
+    "license_details": "Pre-modern classical Sanskrit commentary text.",
+    "source_url": null
+  },
+  {
+    "key": "classical_abhinav_sc",
+    "title": "Classical Sanskrit Bhashya (Shri Abhinavagupta)",
+    "author_or_translator": "Shri Abhinavagupta",
+    "publisher": "Classical Sanskrit Tradition",
+    "edition": "Sanskrit Source Text Only (sc)",
+    "language": "sa",
+    "license_type": "PublicDomain-Classical-Sanskrit",
+    "license_details": "Pre-modern classical Sanskrit commentary text.",
+    "source_url": null
+  },
+  {
+    "key": "classical_madhav_sc",
+    "title": "Classical Sanskrit Bhashya (Shri Madhvacharya)",
+    "author_or_translator": "Shri Madhvacharya",
+    "publisher": "Classical Sanskrit Tradition",
+    "edition": "Sanskrit Source Text Only (sc)",
+    "language": "sa",
+    "license_type": "PublicDomain-Classical-Sanskrit",
+    "license_details": "Pre-modern classical Sanskrit commentary text.",
+    "source_url": null
+  },
+  {
+    "key": "classical_anand_sc",
+    "title": "Classical Sanskrit Bhashya (Shri Anandagiri)",
+    "author_or_translator": "Shri Anandagiri",
+    "publisher": "Classical Sanskrit Tradition",
+    "edition": "Sanskrit Source Text Only (sc)",
+    "language": "sa",
+    "license_type": "PublicDomain-Classical-Sanskrit",
+    "license_details": "Pre-modern classical Sanskrit commentary text.",
+    "source_url": null
+  },
+  {
+    "key": "classical_jaya_sc",
+    "title": "Classical Sanskrit Bhashya (Shri Jayatirtha)",
+    "author_or_translator": "Shri Jayatirtha",
+    "publisher": "Classical Sanskrit Tradition",
+    "edition": "Sanskrit Source Text Only (sc)",
+    "language": "sa",
+    "license_type": "PublicDomain-Classical-Sanskrit",
+    "license_details": "Pre-modern classical Sanskrit commentary text.",
+    "source_url": null
+  },
+  {
+    "key": "classical_vallabh_sc",
+    "title": "Classical Sanskrit Bhashya (Shri Vallabhacharya)",
+    "author_or_translator": "Shri Vallabhacharya",
+    "publisher": "Classical Sanskrit Tradition",
+    "edition": "Sanskrit Source Text Only (sc)",
+    "language": "sa",
+    "license_type": "PublicDomain-Classical-Sanskrit",
+    "license_details": "Pre-modern classical Sanskrit commentary text.",
+    "source_url": null
+  },
+  {
+    "key": "classical_ms_sc",
+    "title": "Classical Sanskrit Bhashya (Shri Madhusudana Saraswati)",
+    "author_or_translator": "Shri Madhusudana Saraswati",
+    "publisher": "Classical Sanskrit Tradition",
+    "edition": "Sanskrit Source Text Only (sc)",
+    "language": "sa",
+    "license_type": "PublicDomain-Classical-Sanskrit",
+    "license_details": "Pre-modern classical Sanskrit commentary text.",
+    "source_url": null
+  },
+  {
+    "key": "classical_srid_sc",
+    "title": "Classical Sanskrit Bhashya (Shri Sridhara Swami)",
+    "author_or_translator": "Shri Sridhara Swami",
+    "publisher": "Classical Sanskrit Tradition",
+    "edition": "Sanskrit Source Text Only (sc)",
+    "language": "sa",
+    "license_type": "PublicDomain-Classical-Sanskrit",
+    "license_details": "Pre-modern classical Sanskrit commentary text.",
+    "source_url": null
+  },
+  {
+    "key": "classical_dhan_sc",
+    "title": "Classical Sanskrit Bhashya (Shri Dhanpati)",
+    "author_or_translator": "Shri Dhanpati",
+    "publisher": "Classical Sanskrit Tradition",
+    "edition": "Sanskrit Source Text Only (sc)",
+    "language": "sa",
+    "license_type": "PublicDomain-Classical-Sanskrit",
+    "license_details": "Pre-modern classical Sanskrit commentary text.",
+    "source_url": null
+  },
+  {
+    "key": "classical_venkat_sc",
+    "title": "Classical Sanskrit Bhashya (Vedantadeshika Venkatanatha)",
+    "author_or_translator": "Vedantadeshika Venkatanatha",
+    "publisher": "Classical Sanskrit Tradition",
+    "edition": "Sanskrit Source Text Only (sc)",
+    "language": "sa",
+    "license_type": "PublicDomain-Classical-Sanskrit",
+    "license_details": "Pre-modern classical Sanskrit commentary text.",
+    "source_url": null
+  },
+  {
+    "key": "classical_puru_sc",
+    "title": "Classical Sanskrit Bhashya (Shri Purushottamji)",
+    "author_or_translator": "Shri Purushottamji",
+    "publisher": "Classical Sanskrit Tradition",
+    "edition": "Sanskrit Source Text Only (sc)",
+    "language": "sa",
+    "license_type": "PublicDomain-Classical-Sanskrit",
+    "license_details": "Pre-modern classical Sanskrit commentary text.",
+    "source_url": null
+  },
+  {
+    "key": "classical_neel_sc",
+    "title": "Classical Sanskrit Bhashya (Shri Neelkanth)",
+    "author_or_translator": "Shri Neelkanth",
+    "publisher": "Classical Sanskrit Tradition",
+    "edition": "Sanskrit Source Text Only (sc)",
+    "language": "sa",
+    "license_type": "PublicDomain-Classical-Sanskrit",
+    "license_details": "Pre-modern classical Sanskrit commentary text.",
+    "source_url": null
+  }
+]

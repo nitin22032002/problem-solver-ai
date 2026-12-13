@@ -1,0 +1,396 @@
+[
+  {
+    "chapter_number": 1,
+    "title_sanskrit": "अर्जुनविषादयोगः",
+    "title_iast": "Arjuna-viṣāda-yogaḥ",
+    "localized_titles": {
+      "sanskrit": "अर्जुनविषादयोगः",
+      "iast": "Arjuna-viṣāda-yogaḥ",
+      "hindi": "अर्जुन विषाद योग",
+      "english": "The Yoga of Arjuna's Grief"
+    },
+    "localized_summaries": {
+      "hindi": "कुरुक्षेत्र के धर्मक्षेत्र में दोनों सेनाएँ युद्ध के लिए तैयार हैं। धृतराष्ट्र, सञ्जय से पूछते हैं कि क्या हो रहा है। सञ्जय दृश्य का वर्णन करते हैं। दुर्योधन अपने गुरु द्रोणाचार्य को पाण्डव सेना की शक्ति दिखाता है। दोनों पक्षों के शंख बजते हैं। अर्जुन श्रीकृष्ण से रथ को दोनों सेनाओं के मध्य खड़ा करने को कहते हैं। वहाँ अर्जुन अपने सगे-सम्बन्धियों को देखकर मोह और करुणा से भर जाते हैं। वे शस्त्र रखकर रथ में बैठ जाते हैं और विलाप करने लगते हैं। यह अध्याय अर्जुन के विषाद — उनकी मानसिक और आध्यात्मिक संकट की स्थिति — का चित्रण करता है, जो सम्पूर्ण गीता-संवाद का आधार बनती है।",
+      "english": "On the battlefield of Kurukshetra, both armies stand ready for war. Dhritarashtra asks Sanjaya what is happening. Sanjaya describes the scene. Duryodhana surveys the Pandava forces and speaks to his teacher Drona. War conches sound on both sides. Arjuna asks Krishna to position his chariot between the armies. Seeing his kinsmen arrayed for battle, Arjuna is overcome by grief and compassion. He lays down his bow and sinks into his chariot in despair. This chapter portrays Arjuna's viṣāda — his psychological and spiritual crisis — which forms the occasion for the entire Bhagavad Gita dialogue."
+    },
+    "colophon": {
+      "sanskrit": "इति श्रीमद्भगवद्गीतासूपनिषत्सु ब्रह्मविद्यायां योगशास्त्रे श्रीकृष्णार्जुनसंवादे अर्जुनविषादयोगो नाम प्रथमोऽध्यायः ॥",
+      "iast": "iti śrīmadbhagavadgītāsūpaniṣatsu brahmavidyāyāṃ yogaśāstre śrīkṛṣṇārjunasaṃvāde arjunaviṣādayogo nāma prathamo 'dhyāyaḥ ||",
+      "hindi": "इस प्रकार श्रीमद्भगवद्गीतारूपी उपनिषद् में, ब्रह्मविद्या और योगशास्त्र विषयक, श्रीकृष्ण और अर्जुन के संवाद में, 'अर्जुनविषादयोग' नामक प्रथम अध्याय समाप्त होता है।",
+      "english": "Thus ends the First Chapter, named 'Arjuna Viṣāda Yoga' (The Yoga of Arjuna's Grief), in the Upaniṣad known as the Śrīmad Bhagavad Gītā, the scripture of Brahma-vidyā (knowledge of Brahman) and Yoga, in the dialogue between Śrī Kṛṣṇa and Arjuna.",
+      "note": "The colophon is not counted as a verse. It is the traditional closing seal appended to each chapter in the Gita Press and most standard editions, affirming the chapter's identity within the larger Upaniṣadic and Yogic tradition. Global verse count after Chapter 1: 47."
+    }
+  },
+  {
+    "chapter_number": 2,
+    "title_sanskrit": "सांख्ययोगः",
+    "title_iast": "Sāṃkhya-yogaḥ",
+    "localized_titles": {
+      "sanskrit": "सांख्ययोगः",
+      "iast": "Sāṃkhya-yogaḥ",
+      "hindi": "सांख्य योग",
+      "english": "Sankhya Yoga — The Yoga of Knowledge"
+    },
+    "localized_summaries": {
+      "hindi": "यह गीता का सबसे दीर्घ और सबसे महत्त्वपूर्ण अध्याय है। जब अर्जुन पूर्णतः विषाद में डूबकर स्वयं को श्रीकृष्ण का शिष्य घोषित करते हैं, तब गीता का वास्तविक उपदेश आरम्भ होता है। प्रथम भाग (श्लोक 11–30) में सांख्यज्ञान है — आत्मा की नित्यता, शरीर की क्षणिकता, और 'नैनं छिन्दन्ति शस्त्राणि' जैसे अमर वाक्य। द्वितीय भाग (31–53) में कृष्ण क्षत्रिय-धर्म और बुद्धियोग का उपदेश देते हैं — 'कर्मण्येवाधिकारस्ते मा फलेषु कदाचन' गीता का सर्वाधिक प्रसिद्ध श्लोक इसी अध्याय में है। तृतीय भाग (54–72) में अर्जुन के प्रश्न पर कृष्ण स्थितप्रज्ञ का लक्षण बताते हैं — वह स्थिरबुद्धि व्यक्ति जो सुख-दुःख में समभाव से रहता है और इन्द्रियों को वश में रखता है।",
+      "english": "This is the longest and philosophically densest chapter of the Gita. When Arjuna fully surrenders as a disciple, the true teaching begins. The first section (verses 11–30) presents Sānkhya-jñāna: the eternal, indestructible nature of the ātman and the perishable nature of the body — including the immortal declaration 'weapons cannot cut it, fire cannot burn it.' The second section (31–53) addresses kṣatriya-dharma and Buddhi-yoga (Karma-yoga): acting without attachment to results, captured in the Gita's most celebrated verse: 'Your right is to action alone, never to its fruits' (2.47). The final section (54–72) answers Arjuna's question about the sthita-prajña — the person of steady wisdom — whose portrait of unshakeable inner equanimity, sense-mastery, and ocean-like stillness forms the Gita's enduring practical ideal."
+    },
+    "colophon": {
+      "sanskrit": "इति श्रीमद्भगवद्गीतासूपनिषत्सु ब्रह्मविद्यायां योगशास्त्रे श्रीकृष्णार्जुनसंवादे सांख्ययोगो नाम द्वितीयोऽध्यायः ॥",
+      "iast": "iti śrīmadbhagavadgītāsūpaniṣatsu brahmavidyāyāṃ yogaśāstre śrīkṛṣṇārjunasaṃvāde sāṃkhyayogo nāma dvitīyo 'dhyāyaḥ ||",
+      "hindi": "इस प्रकार श्रीमद्भगवद्गीतारूपी उपनिषद् में, ब्रह्मविद्या और योगशास्त्र विषयक, श्रीकृष्ण और अर्जुन के संवाद में, 'सांख्ययोग' नामक द्वितीय अध्याय समाप्त होता है।",
+      "english": "Thus ends the Second Chapter, named 'Sāṃkhya-yoga' (The Yoga of Knowledge), in the Upaniṣad known as the Śrīmad Bhagavad Gītā, the scripture of Brahma-vidyā and Yoga, in the dialogue between Śrī Kṛṣṇa and Arjuna.",
+      "note": "The colophon is not counted as a verse. Global verse count after Chapter 2: 119 (Chapter 1: 47 + Chapter 2: 72)."
+    }
+  },
+  {
+    "chapter_number": 3,
+    "title_sanskrit": "कर्मयोगः",
+    "title_iast": "Karma-yogaḥ",
+    "localized_titles": {
+      "sanskrit": "कर्मयोगः",
+      "iast": "Karma-yogaḥ",
+      "hindi": "कर्म योग",
+      "english": "Karma Yoga — The Yoga of Action"
+    },
+    "localized_summaries": {
+      "hindi": "अर्जुन के एक तीक्ष्ण प्रश्न से तीसरा अध्याय आरम्भ होता है: यदि ज्ञान कर्म से श्रेष्ठ है, तो युद्ध के इस भयंकर कर्म में क्यों लगाते हो? कृष्ण उत्तर देते हैं कि निष्क्रियता से कोई भी मुक्त नहीं हो सकता — प्रकृति सबको कर्म में प्रेरित करती है। इसलिए आसक्ति और फलकामना के बिना कर्म करना ही कर्मयोग है। कृष्ण यज्ञ-सिद्धान्त के माध्यम से कर्म का व्यापक कर्तव्य-बोध कराते हैं: सृष्टि एक यज्ञ है जिसमें प्रत्येक प्राणी का योगदान अपेक्षित है। फिर 'लोकसंग्रह' की अवधारणा — समाज को एकजुट रखने का उत्तरदायित्व। कृष्ण स्वयं का उदाहरण देते हैं: उनके लिए कुछ भी करणीय नहीं है, फिर भी वे लोकसंग्रह के लिए कर्म करते हैं। अन्त में अर्जुन का महाप्रश्न: काम (desire) क्या है जो मनुष्य को पाप में धकेलता है? कृष्ण काम को 'महाशत्रु' कहते हैं — अग्नि की भाँति कभी न बुझने वाला, इन्द्रिय-मन-बुद्धि तीनों को अपना निवास बनाने वाला। अन्त में बुद्धि से काम को जीतने का आह्वान।",
+      "english": "Chapter 3 opens with Arjuna's sharp challenge: if knowledge is superior to action, why does Krishna urge him into the violence of battle? Krishna's answer establishes the foundation of Karma-yoga: no one can remain even for a moment without performing action, for prakṛti compels all beings through the three guṇas. The alternative to enslaved action is not inaction but action performed without desire and ego — sacrificial action (yajña). Through the profound yajña-doctrine Krishna reveals that the cosmos itself is a cycle of sacred exchange: beings are sustained by the gods, who are sustained by sacrifice, which is sustained by action grounded in the Vedas. The concept of loka-saṃgraha (holding the world together) introduces a social-ethical dimension: the wise must act for the welfare of all. Krishna then gives himself as example — though nothing remains for him to accomplish, he acts unceasingly for the world's sake. The chapter's climax addresses Arjuna's direct question about the enemy within: desire (kāma), born of rajas, which clouds knowledge as smoke covers fire. Krishna traces kāma's residence through the senses, mind, and intellect, and commands Arjuna to overcome it through the higher Self."
+    },
+    "colophon": {
+      "sanskrit": "इति श्रीमद्भगवद्गीतासूपनिषत्सु ब्रह्मविद्यायां योगशास्त्रे श्रीकृष्णार्जुनसंवादे कर्मयोगो नाम तृतीयोऽध्यायः ॥",
+      "iast": "iti śrīmadbhagavadgītāsūpaniṣatsu brahmavidyāyāṃ yogaśāstre śrīkṛṣṇārjunasaṃvāde karma-yogo nāma tṛtīyo 'dhyāyaḥ ||",
+      "hindi": "इस प्रकार श्रीमद्भगवद्गीतारूपी उपनिषद् में, ब्रह्मविद्या और योगशास्त्र विषयक, श्रीकृष्ण और अर्जुन के संवाद में, 'कर्मयोग' नामक तृतीय अध्याय समाप्त होता है।",
+      "english": "Thus ends the Third Chapter, named 'Karma-yoga' (The Yoga of Action), in the Upaniṣad known as the Śrīmad Bhagavad Gītā, the scripture of Brahma-vidyā and Yoga, in the dialogue between Śrī Kṛṣṇa and Arjuna.",
+      "note": "The colophon is not counted as a verse. Global verse count after Chapter 3: 162 (Ch.1: 47 + Ch.2: 72 + Ch.3: 43)."
+    }
+  },
+  {
+    "chapter_number": 4,
+    "title_sanskrit": "ज्ञानकर्मसंन्यासयोगः",
+    "title_iast": "Jñāna-karma-sannyāsa-yogaḥ",
+    "localized_titles": {
+      "sanskrit": "ज्ञानकर्मसंन्यासयोगः",
+      "iast": "Jñāna-karma-sannyāsa-yogaḥ",
+      "hindi": "ज्ञान-कर्म-संन्यास योग",
+      "english": "The Yoga of Knowledge, Action, and Renunciation"
+    },
+    "localized_summaries": {
+      "hindi": "चतुर्थ अध्याय गीता के दार्शनिक केन्द्र की ओर एक महत्त्वपूर्ण प्रवेश-द्वार है। श्रीकृष्ण इस योग की प्राचीन परम्परा का उद्घाटन करते हैं — सूर्य (विवस्वान्), मनु और इक्ष्वाकु तक जाने वाली परम्परा-श्रृंखला। फिर वे अपने दिव्य जन्म और कर्म का रहस्य खोलते हैं: 'यदा यदा हि धर्मस्य' — यह गीता का सर्वाधिक प्रसिद्ध सन्दर्भ है जिसमें ईश्वर का अवतार-सिद्धान्त प्रतिपादित होता है। फिर ज्ञान, कर्म और अकर्म की गहन विवेचना आती है — कर्म में अकर्म और अकर्म में कर्म देखना ही प्रकृत ज्ञान है। विविध यज्ञों का वर्णन करते हुए कृष्ण बताते हैं कि सभी यज्ञों में ज्ञानयज्ञ सर्वश्रेष्ठ है। ज्ञान प्राप्त करने का मार्ग — प्रणिपात, परिप्रश्न और सेवा। ज्ञान की अग्नि सम्पूर्ण कर्मों को भस्म कर देती है। श्रद्धा और संयम से ज्ञान मिलता है, संशय से पतन होता है। अन्त में कृष्ण का आह्वान: ज्ञान की तलवार से हृदय के अज्ञानजन्य संशय को काटो और योग में स्थित होकर उठ खड़े हो।",
+      "english": "Chapter 4 opens a crucial gateway into the philosophical heart of the Gita. Krishna establishes the ancient lineage of this yoga — traced through Vivasvān (the Sun-god), Manu, and Ikṣvāku — asserting that this timeless wisdom has been periodically lost and must be revived. He then reveals the profound mystery of divine birth and action: the celebrated 'yadā yadā hi dharmasya' verses articulate the doctrine of avatāra — the Lord's deliberate descent whenever dharma declines. The chapter then turns to a subtle philosophical analysis of karma (action), akarma (non-action), and vikarma (forbidden action), culminating in the radical paradox: the wise one sees non-action in action and action in non-action. A catalogue of diverse yajñas (sacrifices) follows — from ritual worship to prāṇāyāma to jñāna-yajña — all forms of the one sacrificial principle that sustains the cosmos. The climactic teaching is the supremacy of jñāna-yajña over all material sacrifices, for all action finds its completion and liberation in knowledge. The chapter ends with the Gita's most urgent existential call: take up the sword of knowledge, cut through the doubt born of ignorance lodged in the heart, and rise."
+    },
+    "colophon": {
+      "sanskrit": "इति श्रीमद्भगवद्गीतासूपनिषत्सु ब्रह्मविद्यायां योगशास्त्रे श्रीकृष्णार्जुनसंवादे ज्ञानकर्मसंन्यासयोगो नाम चतुर्थोऽध्यायः ॥",
+      "iast": "iti śrīmadbhagavadgītāsūpaniṣatsu brahmavidyāyāṃ yogaśāstre śrīkṛṣṇārjunasaṃvāde jñāna-karma-sannyāsa-yogo nāma caturtho 'dhyāyaḥ ||",
+      "hindi": "इस प्रकार श्रीमद्भगवद्गीतारूपी उपनिषद् में, ब्रह्मविद्या और योगशास्त्र विषयक, श्रीकृष्ण-अर्जुन-संवाद में, 'ज्ञान-कर्म-संन्यासयोग' नामक चतुर्थ अध्याय समाप्त होता है।",
+      "english": "Thus ends the Fourth Chapter, named 'Jñāna-karma-sannyāsa Yoga' (The Yoga of Knowledge, Action, and Renunciation), in the Upaniṣad known as the Śrīmad Bhagavad Gītā, the scripture of Brahma-vidyā and Yoga, in the dialogue between Śrī Kṛṣṇa and Arjuna.",
+      "note": "Colophon is not counted as a verse. Global verse count through Chapter 4: 204 (Ch1: 47 + Ch2: 72 + Ch3: 43 + Ch4: 42)."
+    }
+  },
+  {
+    "chapter_number": 5,
+    "title_sanskrit": "कर्मसंन्यासयोगः",
+    "title_iast": "Karma-saṃnyāsa-yogaḥ",
+    "localized_titles": {
+      "sanskrit": "कर्मसंन्यासयोगः",
+      "iast": "Karma-saṃnyāsa-yogaḥ",
+      "hindi": "कर्म संन्यास योग",
+      "english": "The Yoga of Renunciation of Action"
+    },
+    "localized_summaries": {
+      "hindi": "पञ्चम अध्याय गीता के व्यावहारिक दर्शन का एक अत्यन्त महत्त्वपूर्ण आयाम प्रस्तुत करता है। अर्जुन पुनः एक व्यावहारिक प्रश्न उठाते हैं — संन्यास (कर्म-त्याग) और कर्मयोग (फलासक्ति-रहित कर्म) में से कौन श्रेष्ठ है? श्रीकृष्ण स्पष्ट करते हैं कि दोनों मुक्ति के मार्ग हैं, किन्तु योग के बिना संन्यास कठिन है। जो व्यक्ति न द्वेष करता है, न आकांक्षा रखता है, वह नित्यसंन्यासी है — क्रिया करते हुए भी। तत्पश्चात् कृष्ण 'अहं कर्ता नहीं हूँ' की उस गहन अवस्था का वर्णन करते हैं जहाँ ज्ञानी व्यक्ति देखते, सुनते, छूते, खाते हुए भी जानता है कि इन्द्रियाँ ही अपने विषयों में विचरण कर रही हैं। कमल के पत्ते की भाँति जल से अलिप्त रहकर कर्म करना — यही योगी की स्थिति है। अध्याय के उत्तरार्ध में ब्रह्मनिर्वाण — ब्रह्म में स्थित परम शान्ति — का विस्तृत विवेचन है। जो इसी जीवन में काम और क्रोध के वेग को सह सकता है, वही युक्त पुरुष है। अन्तिम श्लोक में कृष्ण स्वयं को समस्त यज्ञों और तपस्याओं का भोक्ता, समस्त लोकों का महेश्वर और सर्वभूतों का सुहृद बताकर शान्ति का रहस्य उद्घाटित करते हैं।",
+      "english": "Chapter 5 presents one of the most practically important dimensions of the Gita's philosophy. Arjuna opens with a pointed question: between sannyāsa (formal renunciation of action) and karma yoga (action without attachment to fruit), which is superior? Krishna's answer is precise — both lead to liberation, but karma yoga is more accessible and direct, for without the inner foundation of yoga, renunciation is difficult to sustain. One who neither craves nor hates is a 'nitya-sannyāsī' (eternal renunciant) — renouncing not through inaction, but through non-attachment while acting. The chapter then unfolds the profound philosophical principle of non-doership: the tattva-vit (knower of truth) acts through all senses and faculties while knowing that 'I do nothing' — the senses merely move among their objects. Like a lotus leaf untouched by water, the yogi remains uncontaminated by action. The latter half of the chapter is devoted to brahma-nirvāṇa — the supreme peace of absorption in Brahman. The one who can withstand the impulses of desire and anger in this very life is the truly happy and integrated person. The chapter closes with Krishna's majestic self-revelation: He is the enjoyer of all sacrifices and austerities, the Great Lord of all worlds, and the eternal friend of all beings — and knowing this brings peace."
+    },
+    "colophon": {
+      "sanskrit": "इति श्रीमद्भगवद्गीतासूपनिषत्सु ब्रह्मविद्यायां योगशास्त्रे श्रीकृष्णार्जुनसंवादे कर्मसंन्यासयोगो नाम पञ्चमोऽध्यायः ॥",
+      "iast": "iti śrīmadbhagavadgītāsūpaniṣatsu brahmavidyāyāṃ yogaśāstre śrīkṛṣṇārjunasaṃvāde karma-saṃnyāsa-yogo nāma pañcamo 'dhyāyaḥ ||",
+      "hindi": "इस प्रकार श्रीमद्भगवद्गीतारूपी उपनिषद् में, ब्रह्मविद्या और योगशास्त्र विषयक, श्रीकृष्ण और अर्जुन के संवाद में, 'कर्मसंन्यासयोग' नामक पञ्चम अध्याय समाप्त होता है।",
+      "english": "Thus ends the Fifth Chapter, named 'Karma Saṃnyāsa Yoga' (The Yoga of Renunciation of Action), in the Upaniṣad known as the Śrīmad Bhagavad Gītā, the scripture of Brahma-vidyā (knowledge of Brahman) and Yoga, in the dialogue between Śrī Kṛṣṇa and Arjuna.",
+      "note": "The colophon is not counted as a verse. It is the traditional closing seal appended to each chapter in the Gita Press and most standard editions, affirming the chapter's identity within the larger Upaniṣadic and Yogic tradition. Global verse count after Chapter 5: 233 (Chapters 1–5 total: 47 + 72 + 43 + 42 + 29 = 233)."
+    }
+  },
+  {
+    "chapter_number": 6,
+    "title_sanskrit": "आत्मसंयमयोगः",
+    "title_iast": "Ātma-saṃyama-yogaḥ",
+    "localized_titles": {
+      "sanskrit": "आत्मसंयमयोगः",
+      "iast": "Ātma-saṃyama-yogaḥ",
+      "hindi": "आत्मसंयम योग",
+      "english": "The Yoga of Self-Restraint and Meditation"
+    },
+    "localized_summaries": {
+      "hindi": "षष्ठ अध्याय गीता के ध्यान-दर्शन का चरमोत्कर्ष है और कर्मयोग की पूर्णता का वर्णन करता है। अध्याय के प्रारम्भ में कृष्ण स्पष्ट करते हैं कि वास्तविक संन्यासी और योगी वे हैं जो कर्म करते हुए भी फल की आकांक्षा नहीं रखते — बाहरी त्याग नहीं, भीतरी वैराग्य। तत्पश्चात् आत्मा को स्वयं का मित्र और शत्रु दोनों बताने वाला महावाक्य आता है: 'उद्धरेदात्मनात्मानम्' — अपने-आप को ऊपर उठाओ, स्वयं को नीचे मत गिराओ। जिसने अपने मन को जीत लिया, उसके लिए मन परम मित्र है; जिसने नहीं जीता, उसके लिए वही शत्रु। अध्याय का मुख्य भाग ध्यानयोग की विस्तृत और व्यावहारिक विधि है: एकान्त स्थान, आसन, भूमि, शरीर-शिर-ग्रीवा की स्थिति, दृष्टि, श्वास, आहार-विहार-निद्रा का संयम — सब कुछ सूक्ष्म विवरण सहित। तदनन्तर वायु-रहित स्थान में दीपक की ज्योति की अत्यन्त प्रसिद्ध उपमा से ध्यानस्थ योगी का चित्रण। समाधि में योगी क्या देखता है, क्या अनुभव करता है — आत्यन्तिक सुख जो बुद्धि से ग्राह्य है किन्तु इन्द्रियों से परे है। इसके बाद अर्जुन का व्यावहारिक प्रश्न: चंचल मन को कैसे वश में करें? कृष्ण का उत्तर: अभ्यास और वैराग्य से। फिर सबसे करुणामय प्रश्न: जो योगी साधना से पतित हो जाए, उसकी क्या गति? और कृष्ण का अभयदान — कल्याण करने वाला कभी दुर्गति को नहीं जाता। पतित योगी पुनः श्रेष्ठ कुल में जन्म लेकर साधना जारी रखता है। अन्त में अध्याय का सर्वोच्च बिन्दु: समस्त योगियों में वह सर्वश्रेष्ठ है जो श्रद्धा से मुझ (कृष्ण) में ध्यान लगाता है — ज्ञान, तप और कर्म से भी बढ़कर।",
+      "english": "Chapter 6 is the crown of the Gita's meditative philosophy and the culmination of karma yoga. It opens by redefining the true sannyāsī and yogī: not one who has abandoned fire and action externally, but one who acts without desire for fruits — inner renunciation, not outer withdrawal. The chapter then delivers one of the Gita's most profound psychological teachings: 'uddhared ātmanātmānam' — let a person lift oneself up by the self; let not the self be degraded. The mind can be one's best friend or one's worst enemy — the conquered mind is a friend, the unconquered mind a foe. The chapter's central section is a detailed, practical manual of dhyāna yoga: solitary place, correct seat and its materials, posture, position of body-head-neck, direction of gaze, regulation of breath, the critical importance of balance in eating, sleep, recreation, and work. Then the famous and luminous simile: a lamp in a windless place that does not flicker — that is the concentrated mind of the meditating yogi. The vision of samādhi is described: a joy that is transcendent, graspable by the intellect yet beyond the senses, in which one neither falls away from truth. Arjuna then raises the most universal and practical of all objections: the mind is restless, turbulent, powerful — how can it be controlled? Krishna's answer: through abhyāsa (repeated practice) and vairāgya (dispassion). Then the most compassionate question in the Gita: what happens to the fallen yogi, the one who strives but fails to reach the goal in this lifetime? Krishna's assurance: no one who has walked the path of good goes to a bad end. The fallen yogi takes a noble rebirth and continues from where they left off — yoga-saṃskāras carry across deaths. The chapter closes with the Gita's supreme declaration: among all yogis, the one who worships Me with inner self absorbed in Me, with faith — that one is most perfectly integrated."
+    },
+    "colophon": {
+      "sanskrit": "इति श्रीमद्भगवद्गीतासूपनिषत्सु ब्रह्मविद्यायां योगशास्त्रे श्रीकृष्णार्जुनसंवादे आत्मसंयमयोगो नाम षष्ठोऽध्यायः ॥",
+      "iast": "iti śrīmadbhagavadgītāsūpaniṣatsu brahmavidyāyāṃ yogaśāstre śrīkṛṣṇārjunasaṃvāde ātma-saṃyama-yogo nāma ṣaṣṭho 'dhyāyaḥ ||",
+      "hindi": "इस प्रकार श्रीमद्भगवद्गीतारूपी उपनिषद् में, ब्रह्मविद्या और योगशास्त्र विषयक, श्रीकृष्ण और अर्जुन के संवाद में, 'आत्मसंयमयोग' नामक षष्ठ अध्याय समाप्त होता है।",
+      "english": "Thus ends the Sixth Chapter, named 'Ātma-saṃyama Yoga' (The Yoga of Self-Restraint and Meditation), in the Upaniṣad known as the Śrīmad Bhagavad Gītā, the scripture of Brahma-vidyā (knowledge of Brahman) and Yoga, in the dialogue between Śrī Kṛṣṇa and Arjuna.",
+      "note": "The colophon is not counted as a verse. It is the traditional closing seal appended to each chapter in the Gita Press and most standard editions. Chapter 6 contains 47 verses total (Part A: verses 1–24, global IDs 234–257; Part B: verses 25–47, global IDs 258–280). Global verse count after Chapter 6: 280 (Chapters 1–6 total: 47 + 72 + 43 + 42 + 29 + 47 = 280)."
+    }
+  },
+  {
+    "chapter_number": 7,
+    "title_sanskrit": "ज्ञानविज्ञानयोगः",
+    "title_iast": "Jñāna-vijñāna-yogaḥ",
+    "localized_titles": {
+      "sanskrit": "ज्ञानविज्ञानयोगः",
+      "iast": "Jñāna-vijñāna-yogaḥ",
+      "hindi": "ज्ञान-विज्ञान योग",
+      "english": "Jnana-Vijnana Yoga — The Yoga of Knowledge and Wisdom"
+    },
+    "localized_summaries": {
+      "hindi": "सातवाँ अध्याय गीता के सबसे रहस्यमय और ऐश्वर्यपूर्ण अध्यायों में से एक है। यहाँ श्रीकृष्ण अपनी दिव्य प्रकृति का विस्तार से उद्घाटन करते हैं। वे अपनी दो प्रकृतियों — अपरा (आठ तत्त्वों वाली भौतिक प्रकृति) और परा (जीवन-शक्ति, चेतना) — का वर्णन करते हैं और कहते हैं कि वे ही इस समस्त सृष्टि का मूल कारण हैं। फिर ईश्वर का विभूति-वर्णन: जल में रस, सूर्य-चन्द्र में प्रकाश, पृथ्वी में गन्ध, अग्नि में तेज — वे सब कुछ में व्याप्त हैं। त्रिगुणात्मक माया के विषय में: तीनों गुणों से निर्मित संसार मनुष्य को मोहित करता है और यह माया दुस्तर है। फिर चार प्रकार के भक्तों का वर्णन और चार प्रकार के अभक्तों का। ज्ञानी भक्त को कृष्ण 'स्वयं अपनी आत्मा' कहते हैं — यह गीता का परमोच्च भक्ति-वचन है। माया के आवरण से देवताओं की ओर जाने वाले भक्तों और उनकी परिणामी सीमाओं का विवरण। अन्त में अधिभूत, अधिदैव और अधियज्ञ का परिचय — जो अगले अध्याय (8) के प्रश्नों का आधार बनेगा।",
+      "english": "Chapter 7 is among the Gita's most majestic and philosophically rich chapters. Krishna here reveals his divine nature comprehensively. He describes his two prakṛtis — the aparā (the eightfold material nature) and the parā (the life-principle, consciousness itself) — and declares himself the single source and ground of all existence. He then maps his presence in creation: the taste of water, the light of sun and moon, the fragrance of earth, the vitality in beings — divinity pervades everything. The analysis of māyā follows: the three-guṇa-constituted world enchants all beings, and this divine illusion is nearly impossible to cross — except by those who take refuge in Krishna alone. Four types of virtuous devotees are described, culminating in the jñānī whom Krishna declares to be 'my very Self' — the Gita's most intimate statement of divine-human identity. The chapter also explains why those in the grip of desire worship other gods and receive finite rewards. It closes with the first introduction of adhibhūta, adhidaiva, and adhiyajña — the cosmological concepts that Arjuna will ask about at the opening of Chapter 8."
+    },
+    "colophon": {
+      "sanskrit": "इति श्रीमद्भगवद्गीतासूपनिषत्सु ब्रह्मविद्यायां योगशास्त्रे श्रीकृष्णार्जुनसंवादे ज्ञानविज्ञानयोगो नाम सप्तमोऽध्यायः ॥",
+      "iast": "iti śrīmadbhagavadgītāsūpaniṣatsu brahmavidyāyāṃ yogaśāstre śrīkṛṣṇārjunasaṃvāde jñāna-vijñāna-yogo nāma saptamo 'dhyāyaḥ ||",
+      "hindi": "इस प्रकार श्रीमद्भगवद्गीतारूपी उपनिषद् में, ब्रह्मविद्या और योगशास्त्र विषयक, श्रीकृष्ण और अर्जुन के संवाद में, 'ज्ञानविज्ञानयोग' नामक सप्तम अध्याय समाप्त होता है।",
+      "english": "Thus ends the Seventh Chapter, named 'Jñāna-vijñāna-yoga' (The Yoga of Knowledge and Wisdom), in the Upaniṣad known as the Śrīmad Bhagavad Gītā, the scripture of Brahma-vidyā and Yoga, in the dialogue between Śrī Kṛṣṇa and Arjuna.",
+      "note": "The colophon is not counted as a verse. Global verse count after Chapter 7: 310 (Ch.1: 47 + Ch.2: 72 + Ch.3: 43 + Ch.4: 42 + Ch.5: 29 + Ch.6: 47 + Ch.7: 30 = 310)."
+    }
+  },
+  {
+    "chapter_number": 8,
+    "title_sanskrit": "अक्षरब्रह्मयोगः",
+    "title_iast": "Akṣara-brahma-yogaḥ",
+    "localized_titles": {
+      "sanskrit": "अक्षरब्रह्मयोगः",
+      "iast": "Akṣara-brahma-yogaḥ",
+      "hindi": "अक्षर-ब्रह्म योग",
+      "english": "Akshara-Brahma Yoga — The Yoga of the Imperishable Brahman"
+    },
+    "localized_summaries": {
+      "hindi": "आठवाँ अध्याय 'मृत्यु और उससे परे' का गहन विवेचन है। अर्जुन सात प्रश्न पूछते हैं — ब्रह्म, अध्यात्म, कर्म, अधिभूत, अधिदैव और अधियज्ञ क्या हैं; और मृत्यु-काल में युक्तचेतस् आपको कैसे जानते हैं? कृष्ण प्रत्येक का उत्तर देते हैं। फिर मृत्यु-काल की अवस्था का वर्णन — जो अन्तिम क्षण में जिसका स्मरण करता है, वह उसी को प्राप्त होता है। इसीलिए 'मामनुस्मर युध्य च' — मेरा स्मरण करते हुए युद्ध करो। फिर ॐकार की महिमा और 'प्रयाण-काल' की साधना। दो मार्गों का वर्णन — शुक्ल (उत्तरायण) और कृष्ण (दक्षिणायन) — जो क्रमशः जन्म-मृत्यु के चक्र से मुक्ति और पुनरावृत्ति की ओर ले जाते हैं। अन्त में परम धाम का वर्णन — वह अव्यक्त, अनादि, अनन्त ब्रह्म-निवास जो न सूर्य से, न चन्द्र से, न अग्नि से प्रकाशित होता — यही 'मम परमं धाम' है।",
+      "english": "Chapter 8 is the Gita's profound meditation on death, the moment of dying, and what lies beyond. Arjuna opens with seven precise questions — on Brahman, adhyātman, karma, adhibhūta, adhidaiva, and adhiyajña, and on how the steadfast-minded know Krishna at the time of death. Krishna answers each with concision and then unfolds the crucial teaching: whatever state of being one remembers at the moment of departure determines one's next destination. Therefore: 'mām anusmara yudhya ca' — remember Me and fight. The sacred syllable Om is introduced as the single-pointed object of meditation at the moment of death. The chapter then explores two ancient paths — the 'bright path' (śukla-gati) of no-return, traversed by those who depart in the northern solstice, and the 'dark path' (kṛṣṇa-gati) of return, traversed under the southern solstice. The chapter closes with the Gita's most exalted cosmological image: the supreme abode (parama dhāma) — the eternal, unmanifest realm that is not illuminated by sun, moon, or fire, from which none return, and which is Krishna's own highest state."
+    },
+    "colophon": {
+      "sanskrit": "इति श्रीमद्भगवद्गीतासूपनिषत्सु ब्रह्मविद्यायां योगशास्त्रे श्रीकृष्णार्जुनसंवादे अक्षरब्रह्मयोगो नाम अष्टमोऽध्यायः ॥",
+      "iast": "iti śrīmadbhagavadgītāsūpaniṣatsu brahmavidyāyāṃ yogaśāstre śrīkṛṣṇārjunasaṃvāde akṣara-brahma-yogo nāma aṣṭamo 'dhyāyaḥ ||",
+      "hindi": "इस प्रकार श्रीमद्भगवद्गीतारूपी उपनिषद् में, ब्रह्मविद्या और योगशास्त्र विषयक, श्रीकृष्ण और अर्जुन के संवाद में, 'अक्षरब्रह्मयोग' नामक अष्टम अध्याय समाप्त होता है।",
+      "english": "Thus ends the Eighth Chapter, named 'Akṣara-brahma-yoga' (The Yoga of the Imperishable Brahman), in the Upaniṣad known as the Śrīmad Bhagavad Gītā, the scripture of Brahma-vidyā and Yoga, in the dialogue between Śrī Kṛṣṇa and Arjuna.",
+      "note": "The colophon is not counted as a verse. Global verse count after Chapter 8: 338 (Ch.1: 47 + Ch.2: 72 + Ch.3: 43 + Ch.4: 42 + Ch.5: 29 + Ch.6: 47 + Ch.7: 30 + Ch.8: 28 = 338)."
+    }
+  },
+  {
+    "chapter_number": 9,
+    "title_sanskrit": "राजविद्याराजगुह्ययोगः",
+    "title_iast": "Rāja-vidyā-rāja-guhya-yogaḥ",
+    "localized_titles": {
+      "sanskrit": "राजविद्याराजगुह्ययोगः",
+      "iast": "Rāja-vidyā-rāja-guhya-yogaḥ",
+      "hindi": "राज विद्या राज गुह्य योग",
+      "english": "The Yoga of Royal Knowledge and Royal Secret"
+    },
+    "localized_summaries": {
+      "hindi": "नवम अध्याय गीता का हृदय-केन्द्र है। श्रीकृष्ण यहाँ अर्जुन को 'राजविद्या' — सर्वोच्च विज्ञान — और 'राजगुह्य' — परम रहस्य — का उपदेश देते हैं। वे अपने अव्यक्त स्वरूप से समस्त जगत को व्याप्त रहने, फिर भी उसमें न रहने के विलक्षण तत्त्व को समझाते हैं। सृष्टि और प्रलय की प्रक्रिया, मूढ़ों द्वारा उनकी मानवीय देह को न पहचानने की भूल, और महात्माओं की भक्ति का वर्णन किया गया है। तीन-वेद-ज्ञान से स्वर्ग पाकर लौट आना और अनन्य भक्ति का योग-क्षेम — इन दोनों की तुलना की गई है। अध्याय का शिखर है वह प्रतिज्ञा कि एक दुराचारी भी यदि अनन्य भाव से भजे, तो वह साधु ही माना जाएगा और उसका पतन न होगा। अन्त में कृष्ण 'मन्मना भव' — मुझमें मन लगाओ — की चतुर्विध साधना बताकर अध्याय समाप्त करते हैं।",
+      "english": "The Ninth Chapter is the philosophical heart of the Bhagavad Gita. Krishna here reveals 'rāja-vidyā' — the sovereign knowledge — and 'rāja-guhyam' — the royal secret — to Arjuna. He explains the paradox of pervading the entire universe through his unmanifest nature while not being contained within it, comparing this to the way the wind pervades space without space being affected. The mechanisms of cosmic creation and dissolution, the error of fools who mistake his human form for ordinary humanity, and the devoted worship of great souls are described. The chapter contrasts those who follow the three Vedas and gain heaven only to return, with those in unbroken devotion for whom Krishna personally ensures welfare and security. The chapter's most revolutionary declaration is that even the worst sinner, if he worships Krishna with undivided devotion, must be considered righteous. The chapter closes with the fourfold discipline: 'Fix your mind on Me, be devoted to Me, worship Me, bow to Me — and you shall come to Me.'"
+    },
+    "colophon": {
+      "sanskrit": "इति श्रीमद्भगवद्गीतासूपनिषत्सु ब्रह्मविद्यायां योगशास्त्रे श्रीकृष्णार्जुनसंवादे राजविद्याराजगुह्ययोगो नाम नवमोऽध्यायः ॥",
+      "iast": "iti śrīmadbhagavadgītāsūpaniṣatsu brahmavidyāyāṃ yogaśāstre śrīkṛṣṇārjunasaṃvāde rājavidyā-rājaguhya-yogo nāma navamo 'dhyāyaḥ ||",
+      "hindi": "इस प्रकार श्रीमद्भगवद्गीतारूपी उपनिषद् में, ब्रह्मविद्या और योगशास्त्र विषयक, श्रीकृष्ण और अर्जुन के संवाद में, 'राजविद्याराजगुह्ययोग' नामक नवम अध्याय समाप्त होता है।",
+      "english": "Thus ends the Ninth Chapter, named 'Rāja-vidyā-rāja-guhya-yoga' (The Yoga of Royal Knowledge and Royal Secret), in the Upaniṣad known as the Śrīmad Bhagavad Gītā, the scripture of Brahma-vidyā and Yoga, in the dialogue between Śrī Kṛṣṇa and Arjuna.",
+      "note": "The colophon is not counted as a verse. Global verse count after Chapter 9: 372 (Ch.1: 47 + Ch.2: 72 + Ch.3: 43 + Ch.4: 42 + Ch.5: 29 + Ch.6: 47 + Ch.7: 30 + Ch.8: 28 + Ch.9: 34 = 372)."
+    }
+  },
+  {
+    "chapter_number": 10,
+    "title_sanskrit": "विभूतियोगः",
+    "title_iast": "Vibhūti-yogaḥ",
+    "localized_titles": {
+      "sanskrit": "विभूतियोगः",
+      "iast": "Vibhūti-yogaḥ",
+      "hindi": "विभूति योग",
+      "english": "The Yoga of Divine Glories"
+    },
+    "localized_summaries": {
+      "hindi": "दशम अध्याय गीता का भव्य ऐश्वर्य-दर्शन है। श्रीकृष्ण पहले बताते हैं कि उनकी उत्पत्ति न देवता जानते हैं, न महर्षि — क्योंकि वे ही सबके आदि-कारण हैं। जो उन्हें अजन्मा, अनादि और लोक-महेश्वर जानता है, वह मुक्त हो जाता है। बुद्धि, ज्ञान, अभय, अहिंसा आदि समस्त भाव ईश्वर से ही प्रकट होते हैं। सात महर्षि और चार मनु — सब उनके मानस-संकल्प से उत्पन्न हुए। अर्जुन प्रेमपूर्वक स्तुति करके विभूतियों का विस्तार जानना चाहता है। कृष्ण घोषणा करते हैं — 'अहं सर्वस्य प्रभवः' — और फिर बीस से अधिक श्लोकों में अपनी दिव्य विभूतियाँ बताते हैं: आदित्यों में विष्णु, ज्योतियों में सूर्य, वेदों में सामवेद, इन्द्रियों में मन, प्राणियों में चेतना, पर्वतों में मेरु, वृक्षों में अश्वत्थ, नदियों में गंगा, अक्षरों में अकार, काल, मृत्यु — और अनगिनत विभूतियाँ। अन्त में घोषणा: जो कुछ भी विभूतिमान्, कान्तिमान् और शक्तिमान् है, वह मेरे तेज के एक अंश से ही उत्पन्न है। और परम सत्य — मैं इस समस्त जगत् को अपने एक अंशमात्र से धारण किए हूँ।",
+      "english": "The Tenth Chapter is the Gita's grand vision of divine sovereignty — the teaching of Vibhūti (divine glory, divine pervasion). Krishna begins by revealing that neither the gods nor the great sages know His origin, for He is the source of them all. Whoever knows Him as the unborn, beginningless, and sovereign Lord of the universe is freed from all sin. All qualities of being — intelligence, knowledge, fearlessness, non-violence, and their opposites — proceed from Him alone. The seven great sages and the four Manus were born from His creative will; from their lineages come all creatures. Arjuna responds with a profound hymn of recognition and praise, then asks Krishna to describe His vibhūtis in full — for hearing about the Divine is an inexhaustible delight. Krishna accepts: 'I am the source of all; everything proceeds from Me.' He then unveils His divine glories across twenty-plus verses — among the Ādityas He is Viṣṇu, among lights the sun, among Vedas the Sāmaveda, among senses the mind, among beings consciousness, among mountains Meru, among trees the aśvattha (peepal), among rivers the Gaṅgā, among letters the syllable A, and on through death, time, speech, silence, and wisdom itself. The chapter's majestic close: whatever being possesses glory, beauty, or power is but a spark of His splendor — and He sustains the entire universe with just one fragment of Himself."
+    },
+    "colophon": {
+      "sanskrit": "इति श्रीमद्भगवद्गीतासूपनिषत्सु ब्रह्मविद्यायां योगशास्त्रे श्रीकृष्णार्जुनसंवादे विभूतियोगो नाम दशमोऽध्यायः ॥",
+      "iast": "iti śrīmadbhagavadgītāsūpaniṣatsu brahmavidyāyāṃ yogaśāstre śrīkṛṣṇārjunasaṃvāde vibhūti-yogo nāma daśamo 'dhyāyaḥ ||",
+      "hindi": "इस प्रकार श्रीमद्भगवद्गीतारूपी उपनिषद् में, ब्रह्मविद्या और योगशास्त्र विषयक, श्रीकृष्ण और अर्जुन के संवाद में, 'विभूतियोग' नामक दशम अध्याय समाप्त होता है।",
+      "english": "Thus ends the Tenth Chapter, named 'Vibhūti-yoga' (The Yoga of Divine Manifestations), in the Upaniṣad known as the Śrīmad Bhagavad Gītā, the scripture of Brahma-vidyā and Yoga, in the dialogue between Śrī Kṛṣṇa and Arjuna.",
+      "note": "The colophon is not counted as a verse. Global verse count after Chapter 10: 414 (Ch.1: 47 + Ch.2: 72 + Ch.3: 43 + Ch.4: 42 + Ch.5: 29 + Ch.6: 47 + Ch.7: 30 + Ch.8: 28 + Ch.9: 34 + Ch.10: 42 = 414)."
+    }
+  },
+  {
+    "chapter_number": 11,
+    "title_sanskrit": "विश्वरूपदर्शनयोगः",
+    "title_iast": "Viśvarūpa-darśana-yogaḥ",
+    "localized_titles": {
+      "sanskrit": "विश्वरूपदर्शनयोगः",
+      "iast": "Viśvarūpa-darśana-yogaḥ",
+      "hindi": "विश्वरूप दर्शन योग",
+      "english": "The Yoga of the Vision of the Cosmic Form"
+    },
+    "localized_summaries": {
+      "hindi": "एकादश अध्याय सम्पूर्ण गीता का दृश्य-केन्द्र और भावनात्मक शिखर है। अध्याय 10 में विभूतियों का श्रवण करने के बाद अर्जुन कृष्ण के विश्वरूप के दर्शन की प्रार्थना करते हैं। कृष्ण उन्हें दिव्य दृष्टि प्रदान करते हैं। सञ्जय धृतराष्ट्र को उस दर्शन का वर्णन करते हैं। अर्जुन अनन्त मुखों, अनगिनत भुजाओं, अग्नि-नेत्रों, और समस्त ब्रह्माण्ड को एक देह में देखते हैं। वे देखते हैं कि सभी योद्धा — कौरव, पाण्डव, द्रोण, भीष्म — कृष्ण के ज्वालामुखी मुखों में खिंचे जा रहे हैं। भय और विस्मय से अभिभूत अर्जुन पूछते हैं: 'आप कौन हैं?' कृष्ण उत्तर देते हैं: 'मैं काल हूँ, लोकों का विनाशकर्ता।' अर्जुन विश्वरूप की स्तुति करते हैं, अपनी ढिठाई के लिए क्षमा माँगते हैं और सौम्य चतुर्भुज रूप के दर्शन की प्रार्थना करते हैं। कृष्ण सामान्य रूप में लौटते हैं और घोषणा करते हैं कि यह दर्शन वेद, तप, दान या यज्ञ से नहीं — केवल अनन्य भक्ति से सम्भव है। अध्याय का अन्तिम श्लोक भक्ति-योग का सार है।",
+      "english": "The Eleventh Chapter is the visual and emotional apex of the entire Bhagavad Gita. Following the vibhūti enumeration of Chapter 10, Arjuna requests to see the cosmic form directly. Krishna grants him a divine eye (divya cakṣus). Sañjaya describes the vision to Dhṛtarāṣṭra in awe-struck narration. Arjuna beholds infinite mouths, countless arms, blazing eyes, and the entire universe contained within a single divine body. He witnesses all the warriors — Kauravas, Pāṇḍavas, Droṇa, Bhīṣma — being drawn into Krishna's flaming mouths like moths into fire or rivers into the ocean. Overwhelmed by terror and wonder, Arjuna cries: 'Who are you?' Krishna answers: 'I am Time, the world-destroyer.' Arjuna praises the cosmic form with magnificent hymns, seeks forgiveness for past familiarities, and begs for the return of the gentle four-armed form. Krishna restores his normal appearance and delivers the chapter's crown jewel: this vision is not achievable by Vedas, austerity, charity, or sacrifice — only by undivided devotion. The final verse is the complete synthesis of bhakti-yoga."
+    },
+    "colophon": {
+      "sanskrit": "इति श्रीमद्भगवद्गीतासूपनिषत्सु ब्रह्मविद्यायां योगशास्त्रे श्रीकृष्णार्जुनसंवादे विश्वरूपदर्शनयोगो नाम एकादशोऽध्यायः ॥",
+      "iast": "iti śrīmadbhagavadgītāsūpaniṣatsu brahmavidyāyāṃ yogaśāstre śrīkṛṣṇārjunasaṃvāde viśvarūpadarśana-yogo nāma ekādaśo 'dhyāyaḥ ||",
+      "hindi": "इस प्रकार श्रीमद्भगवद्गीतारूपी उपनिषद् में, ब्रह्मविद्या और योगशास्त्र विषयक, श्रीकृष्ण और अर्जुन के संवाद में, 'विश्वरूपदर्शनयोग' नामक एकादश अध्याय समाप्त होता है।",
+      "english": "Thus ends the Eleventh Chapter, named 'Viśvarūpa-darśana-yoga' (The Yoga of the Vision of the Universal Form), in the Upaniṣad known as the Śrīmad Bhagavad Gītā, the scripture of Brahma-vidyā and Yoga, in the dialogue between Śrī Kṛṣṇa and Arjuna.",
+      "note": "The colophon is not counted as a verse. Global verse count after Chapter 11: 469 (Ch.1: 47 + Ch.2: 72 + Ch.3: 43 + Ch.4: 42 + Ch.5: 29 + Ch.6: 47 + Ch.7: 30 + Ch.8: 28 + Ch.9: 34 + Ch.10: 42 + Ch.11: 55 = 469)."
+    }
+  },
+  {
+    "chapter_number": 12,
+    "title_sanskrit": "भक्तियोगः",
+    "title_iast": "Bhakti-yogaḥ",
+    "localized_titles": {
+      "sanskrit": "भक्तियोगः",
+      "iast": "Bhakti-yogaḥ",
+      "hindi": "भक्ति योग",
+      "english": "Bhakti Yoga — The Yoga of Devotion"
+    },
+    "localized_summaries": {
+      "hindi": "बारहवाँ अध्याय गीता का सबसे ह्रदयस्पर्शी और सबसे संक्षिप्त पूर्ण अध्याय है। इसे 'भक्तियोग' कहते हैं और यह गीता की भावनात्मक परिणति है। अर्जुन का प्रश्न सीधा है: जो साकार कृष्ण की उपासना करते हैं और जो निराकार अव्यक्त ब्रह्म की — इन दोनों में कौन अधिक योगवेत्ता है? कृष्ण उत्तर देते हैं: जो मुझमें मन लगाकर, परम श्रद्धा से उपासना करते हैं, वे श्रेष्ठ हैं। फिर एक क्रमिक मार्ग दिखाया जाता है — मन लगाओ, अभ्यास करो, कर्मयोग करो, फलत्याग करो। अध्याय का उत्तरार्ध (12.13–20) गीता का सबसे मनोरम भाग है — 'प्रिय भक्त' के लक्षणों का वर्णन। कौन भक्त कृष्ण को प्रिय है — जो द्वेष नहीं करता, करुणामय है, ममता और अहंकार से रहित है, सुख-दुःख में सम है, क्षमाशील है, योगी है, स्थिरबुद्धि है — यह लक्षण-माला अद्वितीय है। कृष्ण बार-बार 'स मे प्रियः' और 'स मे प्रियतरः' कहते हैं — भक्त को दिया यह प्रेम-वचन किसी भी साधक के लिए अमूल्य है।",
+      "english": "Chapter 12 is the most intimate and emotionally resonant chapter of the Gita — the chapter in which the divine speaks most directly as a lover to the beloved. Arjuna opens with a question that has occupied spiritual seekers across all traditions: is it better to worship the personal, manifest divine (saguṇa) or the impersonal, unmanifest Absolute (nirguṇa)? Krishna's answer is unambiguous: those who worship him with supreme faith, with minds fixed in him — they are the best yogīs. But he immediately acknowledges the validity of the other path and describes its greater difficulty for embodied beings. A ladder of practice is then offered for those who cannot immediately fix the mind on the divine: try absorption, then practice, then action, then renunciation of fruits. The chapter's incomparable second half (verses 13–20) is the Gita's portrait of the ideal devotee — a sustained, tender, and extraordinarily precise description of the qualities that make a person dear to Krishna. Each cluster ends with 'sa me priyaḥ' (that person is dear to Me) or 'sa me priyataraḥ' (dearer to Me) — words that turn theology into intimacy."
+    },
+    "colophon": {
+      "sanskrit": "इति श्रीमद्भगवद्गीतासूपनिषत्सु ब्रह्मविद्यायां योगशास्त्रे श्रीकृष्णार्जुनसंवादे भक्तियोगो नाम द्वादशोऽध्यायः ॥",
+      "iast": "iti śrīmadbhagavadgītāsūpaniṣatsu brahmavidyāyāṃ yogaśāstre śrīkṛṣṇārjunasaṃvāde bhakti-yogo nāma dvādaśo 'dhyāyaḥ ||",
+      "hindi": "इस प्रकार श्रीमद्भगवद्गीतारूपी उपनिषद् में, ब्रह्मविद्या और योगशास्त्र विषयक, श्रीकृष्ण और अर्जुन के संवाद में, 'भक्तियोग' नामक द्वादश अध्याय समाप्त होता है।",
+      "english": "Thus ends the Twelfth Chapter, named 'Bhakti-yoga' (The Yoga of Devotion), in the Upaniṣad known as the Śrīmad Bhagavad Gītā, the scripture of Brahma-vidyā and Yoga, in the dialogue between Śrī Kṛṣṇa and Arjuna.",
+      "note": "The colophon is not counted as a verse. Global verse count after Chapter 12: 489 (Ch.1: 47 + Ch.2: 72 + Ch.3: 43 + Ch.4: 42 + Ch.5: 29 + Ch.6: 47 + Ch.7: 30 + Ch.8: 28 + Ch.9: 34 + Ch.10: 42 + Ch.11: 55 + Ch.12: 20 = 489)."
+    }
+  },
+  {
+    "chapter_number": 13,
+    "title_sanskrit": "क्षेत्रक्षेत्रज्ञविभागयोगः",
+    "title_iast": "Kṣetra-kṣetrajña-vibhāga-yogaḥ",
+    "localized_titles": {
+      "sanskrit": "क्षेत्रक्षेत्रज्ञविभागयोगः",
+      "iast": "Kṣetra-kṣetrajña-vibhāga-yogaḥ",
+      "hindi": "क्षेत्र-क्षेत्रज्ञ विभाग योग",
+      "english": "The Yoga of the Distinction between the Field and the Knower of the Field"
+    },
+    "localized_summaries": {
+      "hindi": "त्रयोदश अध्याय गीता के आध्यात्मिक दर्शन का चरमोत्कर्ष है और वेदान्त के सबसे महत्त्वपूर्ण विभागों में से एक — क्षेत्र और क्षेत्रज्ञ का भेद — को विस्तार से प्रतिपादित करता है। अर्जुन के प्रश्न के उत्तर में श्रीकृष्ण पहले क्षेत्र की परिभाषा देते हैं: यह शरीर ही क्षेत्र (भोग-भूमि) है। तदनन्तर क्षेत्र के चौबीस तत्त्वों का वर्णन है — महाभूत, अहंकार, बुद्धि, अव्यक्त, दस इन्द्रियाँ, मन, पाँच इन्द्रिय-विषय, इच्छा, द्वेष, सुख, दुःख, संघात, चेतना और धृति। इसके पश्चात् ज्ञान के बीस लक्षणों का अत्यन्त व्यावहारिक और नैतिक विवेचन है — अमानित्व, अदम्भित्व, अहिंसा, क्षान्ति, आर्जव, आचार्योपासना, शौच, स्थैर्य, आत्मनिग्रह, इन्द्रिय-विषयों में वैराग्य, अहंकार-शून्यता, जन्म-मृत्यु-जरा-व्याधि-दुःखदोषानुदर्शन, अनासक्ति, पुत्र-दार-गृहादि में ममत्वहीनता, नित्य समचित्तता, एकान्त-प्रियता, अध्यात्म-ज्ञान-नित्यता, तत्त्वज्ञान-अर्थ-दर्शन। तत्पश्चात् ज्ञेय (जानने योग्य) ब्रह्म का विस्तृत वर्णन — अनादि, सर्वत्र हस्त-पाद-नेत्र-शिर-मुख-श्रवण-युक्त, सर्व इन्द्रियों के गुणों का आभास देने वाला, किन्तु स्वयं इन्द्रियहीन। प्रकृति और पुरुष का विभेद और उनका परस्पर सम्बन्ध। महत्-पुरुष (परमात्मा) जो उपद्रष्टा, अनुमन्ता, भर्ता, भोक्ता, महेश्वर और परमात्मा है — यह गीता का सर्वोच्च ब्रह्म-वाक्य है। अन्त में क्षेत्र-क्षेत्रज्ञ के भेद को जानने वाला मोक्ष को प्राप्त होता है — यही इस अध्याय का महावाक्य है।",
+      "english": "Chapter 13 is the philosophical summit of the Gita's Vedāntic teaching and constitutes one of the most rigorous expositions of the distinction between kṣetra (the field — matter, body, mind, the entire phenomenal world) and kṣetrajña (the knower of the field — pure consciousness, the Self). In response to Arjuna's question about the nature of kṣetra, kṣetrajña, jñāna, and jñeya, Krishna first defines the kṣetra: this body is the field of experience. He then enumerates the twenty-four elements that constitute the kṣetra — the five great elements, ego, intellect, the unmanifest, the ten senses, the mind, the five sense-objects, desire, aversion, pleasure, pain, the bodily aggregate, consciousness, and steadiness. Next follows one of the Gita's most practically ethical passages: the twenty qualities that constitute jñāna itself — humility, unpretentiousness, non-violence, patience, uprightness, service to the teacher, purity, steadiness, self-control, dispassion for sense-objects, freedom from ego, constant awareness of the pain inherent in birth-death-old age-disease, non-attachment, equanimity, devotion to solitude, constancy in self-knowledge, and philosophical inquiry into truth. The jñeya (the object of knowledge, Brahman) is then described with extraordinary richness — beginningless, equipped with all hands and feet and eyes and heads, grasping everything, illuminating all senses yet beyond the senses. The analysis of Prakṛti and Puruṣa — their distinct natures and their necessary co-existence — constitutes the chapter's metaphysical core. The supreme Puruṣa is described as the witness, permitter, sustainer, experiencer, the Great Lord, and the Supreme Self — the Gita's highest Brahma-vākya. The chapter closes with the liberating insight: one who knows the distinction between kṣetra and kṣetrajña is liberated."
+    },
+    "colophon": {
+      "sanskrit": "इति श्रीमद्भगवद्गीतासूपनिषत्सु ब्रह्मविद्यायां योगशास्त्रे श्रीकृष्णार्जुनसंवादे क्षेत्रक्षेत्रज्ञविभागयोगो नाम त्रयोदशोऽध्यायः ॥",
+      "iast": "iti śrīmadbhagavadgītāsūpaniṣatsu brahmavidyāyāṃ yogaśāstre śrīkṛṣṇārjunasaṃvāde kṣetra-kṣetrajña-vibhāga-yogo nāma trayodaśo 'dhyāyaḥ ||",
+      "hindi": "इस प्रकार श्रीमद्भगवद्गीतारूपी उपनिषद् में, ब्रह्मविद्या और योगशास्त्र विषयक, श्रीकृष्ण और अर्जुन के संवाद में, 'क्षेत्रक्षेत्रज्ञविभागयोग' नामक त्रयोदश अध्याय समाप्त होता है।",
+      "english": "Thus ends the Thirteenth Chapter, named 'Kṣetra-kṣetrajña-vibhāga Yoga' (The Yoga of the Distinction Between the Field and the Knower of the Field), in the Upaniṣad known as the Śrīmad Bhagavad Gītā, the scripture of Brahma-vidyā (knowledge of Brahman) and Yoga, in the dialogue between Śrī Kṛṣṇa and Arjuna.",
+      "editorial_note": "This 34-verse edition merges the traditional verses 1 and 2 into a single dialogue-unit (verse 1), reducing the chapter from 35 to 34 verses to align with the universal 700-verse Gita count. Global verse IDs for Chapter 13 run from 490 to 523 (34 verses). Cumulative global count after Chapter 13: 523. Chapters 1–13 total: 47+72+43+42+29+47+30+28+34+42+55+20+34 = 523."
+    }
+  },
+  {
+    "chapter_number": 14,
+    "title_sanskrit": "गुणत्रयविभागयोगः",
+    "title_iast": "Guṇatraya-vibhāga-yogaḥ",
+    "localized_titles": {
+      "sanskrit": "गुणत्रयविभागयोगः",
+      "iast": "Guṇatraya-vibhāga-yogaḥ",
+      "hindi": "गुणत्रय विभाग योग",
+      "english": "The Yoga of the Distinction of the Three Guṇas"
+    },
+    "localized_summaries": {
+      "hindi": "चतुर्दश अध्याय गीता के त्रिगुणात्मक विश्वदर्शन का सर्वाधिक व्यवस्थित और गहन विवेचन है। यह अध्याय प्रकृति के तीन गुणों — सत्त्व, रजस् और तमस् — की उत्पत्ति, स्वभाव, बन्धन-शक्ति, फल और अन्तिम अतिक्रमण का सम्पूर्ण दार्शनिक मानचित्र प्रस्तुत करता है। श्रीकृष्ण पहले घोषणा करते हैं कि यह ज्ञान परम उत्कृष्ट है और इसे जानने वाले मुनि मोक्ष को प्राप्त हुए हैं। फिर महद् ब्रह्म (माया, प्रकृति) को अपनी योनि और स्वयं को बीजप्रद पिता बताकर सृष्टि का मूलभूत द्वैत — पुरुष और प्रकृति — स्थापित करते हैं। तत्पश्चात् तीनों गुणों का विस्तृत विश्लेषण है: सत्त्व सुख और ज्ञान में बाँधता है, रजस् कर्म और तृष्णा में, तमस् प्रमाद और निद्रा में। गुणों के वृद्धि-क्षय के क्रम, उनके बाह्य लक्षण, मृत्युकाल में किस गुण की प्रधानता से किस लोक में जन्म होता है — इन सबका सुस्पष्ट वर्णन है। अर्जुन के प्रश्न पर कि गुणातीत के लक्षण क्या हैं — श्रीकृष्ण उस अवस्था का वर्णन करते हैं जहाँ साधक प्रकाश, प्रवृत्ति और मोह में न द्वेष करता है न आकाँक्षा। अन्त में अव्यभिचारिणी भक्ति को गुणातीत होने का मार्ग बताया गया है और ब्रह्म की प्रतिष्ठा स्वयं श्रीकृष्ण में घोषित की गई है।",
+      "english": "Chapter 14 is the most systematically analytical chapter in the Bhagavad Gita, presenting a comprehensive metaphysical cartography of Prakṛti's three constituent forces — Sattva, Rajas, and Tamas — known as the three Guṇas. Krishna opens by declaring this the supreme knowledge by which all sages have attained liberation. He then establishes the primal cosmological duality: Mahad Brahma (the great Prakṛti, primal matter) is his womb, and he himself is the seed-giving father of all beings. Each Guṇa is then examined with surgical precision: Sattva, born of purity, binds through attachment to happiness and knowledge; Rajas, born of passion and desire, binds through compulsive activity; Tamas, born of ignorance, binds through delusion, laziness, and sleep. Krishna describes the external signs by which each Guṇa's predominance is known, the fruits each Guṇa produces, and the post-mortem destinations each Guṇa leads to. When Arjuna asks for the characteristics of one who has transcended all three Guṇas, Krishna describes the Guṇātīta: one who neither resists the arising of illumination, activity, or delusion, nor craves their absence — who stands unmoved, knowing 'the Guṇas alone move.' The chapter's supreme culmination is Krishna's declaration that unswerving devotion (avyabhicāriṇī bhakti) is the direct path to transcending the Guṇas and attaining Brahman — and that he himself is the very foundation of Brahman, of immortality, of eternal dharma, and of absolute bliss."
+    },
+    "colophon": {
+      "sanskrit": "इति श्रीमद्भगवद्गीतासूपनिषत्सु ब्रह्मविद्यायां योगशास्त्रे श्रीकृष्णार्जुनसंवादे गुणत्रयविभागयोगो नाम चतुर्दशोऽध्यायः ॥",
+      "iast": "iti śrīmadbhagavadgītāsūpaniṣatsu brahmavidyāyāṃ yogaśāstre śrīkṛṣṇārjunasaṃvāde guṇatraya-vibhāga-yogo nāma caturdaśo 'dhyāyaḥ ||",
+      "hindi": "इस प्रकार श्रीमद्भगवद्गीतारूपी उपनिषद् में, ब्रह्मविद्या और योगशास्त्र विषयक, श्रीकृष्ण और अर्जुन के संवाद में, 'गुणत्रयविभागयोग' नामक चतुर्दश अध्याय समाप्त होता है।",
+      "english": "Thus ends the Fourteenth Chapter, named 'Guṇatraya-vibhāga Yoga' (The Yoga of the Distinction of the Three Guṇas), in the Upaniṣad known as the Śrīmad Bhagavad Gītā, the scripture of Brahma-vidyā (knowledge of Brahman) and Yoga, in the dialogue between Śrī Kṛṣṇa and Arjuna.",
+      "note": "The colophon is not counted as a verse. Chapter 14 contains exactly 27 verses (global IDs 525–551). Global verse count after Chapter 14: 550 (Chapters 1–14 cumulative: 47+72+43+42+29+47+30+28+34+42+55+20+34+27 = 550)."
+    }
+  },
+  {
+    "chapter_number": 15,
+    "title_sanskrit": "पुरुषोत्तमयोगः",
+    "title_iast": "Puruṣottama-yogaḥ",
+    "localized_titles": {
+      "sanskrit": "पुरुषोत्तमयोगः",
+      "iast": "Puruṣottama-yogaḥ",
+      "hindi": "पुरुषोत्तम योग",
+      "english": "The Yoga of the Supreme Person"
+    },
+    "localized_summaries": {
+      "hindi": "पञ्चदश अध्याय गीता का सबसे केन्द्रीय आध्यात्मिक घोषणापत्र है। इसे 'गीता-हृदयम्' — गीता का हृदय — कहा जाता है, क्योंकि यह समस्त उपनिषदिक ज्ञान का सार 'पुरुषोत्तम' की एक अवधारणा में समेट देता है। अध्याय का आरम्भ उस अश्वत्थ वृक्ष के रूपक से होता है जिसकी जड़ें ऊपर हैं और शाखाएँ नीचे — यह संसार का प्रतीक है जो मायामय, अनादि और अनन्त प्रतीत होता है, किन्तु जिसका यथार्थ स्वरूप यहाँ नहीं जाना जा सकता। इस वृक्ष को असङ्ग (अनासक्ति) रूपी शस्त्र से काटकर, उस परम पद की खोज करनी चाहिए जहाँ से लौटना नहीं होता। वह परम पद किन गुणों से प्राप्त होता है — यह श्लोक ५ में स्पष्ट किया गया है। श्लोक ६ में उस परम धाम का वर्णन है जिसे सूर्य, चन्द्र और अग्नि भी प्रकाशित नहीं कर सकते — वह आत्म-प्रकाशित परम ब्रह्म है। श्लोक ७–११ में जीवात्मा के स्वरूप का सूक्ष्म विवेचन है: वह परमेश्वर का सनातन अंश है, किन्तु प्रकृति में स्थित होकर षट् इन्द्रियों को आकर्षित करता है; जैसे वायु गन्ध को एक स्थान से दूसरे स्थान ले जाती है, वैसे ही यह जीव शरीरों में संक्रमण करता है। अज्ञानी इस जीव को न जाते हुए, न स्थित रहते हुए और न भोग करते हुए देख पाते — केवल ज्ञान-नेत्रधारी योगी ही इसे देखते हैं। श्लोक १२–१५ में श्रीकृष्ण ब्रह्माण्डीय विभूतियों को अपना ही प्रकाश बताते हैं: सूर्य का तेज, चन्द्र का रस, अग्नि का ताप — सब मेरे हैं। पृथ्वी को धारण करना, ओषधियों का पोषण, शरीर में वैश्वानर (जठराग्नि) बनकर चार प्रकार के अन्न को पचाना — ये सब मेरी ही क्रियाएँ हैं। सबसे महत्त्वपूर्ण: मैं सबके हृदय में विराजमान हूँ — स्मृति, ज्ञान और उनका अपोहन (विस्मरण) भी मुझसे ही है; समस्त वेदों द्वारा जाननेयोग्य मैं ही हूँ। श्लोक १६–१८ में इस अध्याय का केन्द्रीय त्रिभाजन प्रस्तुत होता है: (१) क्षर — नाशवान्, समस्त प्राणी; (२) अक्षर — अविनाशी, कूटस्थ माया; (३) पुरुषोत्तम — उत्तम पुरुष, परमात्मा, जो इन दोनों से परे होकर त्रिलोक को व्याप्त और धारण करता है। चूँकि मैं क्षर से अतीत हूँ और अक्षर से भी उत्तम हूँ, इसलिए लोक और वेद दोनों में पुरुषोत्तम कहलाता हूँ। अन्तिम दो श्लोकों में इस ज्ञान का फल घोषित है: जो मुझे पुरुषोत्तम जानता है, वह सर्वज्ञ है और सर्वभाव से मेरी भक्ति करता है। यह गुह्यतम शास्त्र है — इसे जानकर मनुष्य बुद्धिमान् और कृतकृत्य हो जाता है।",
+      "english": "Chapter 15 is the spiritual epicentre of the entire Bhagavad Gita — so central that the tradition calls it 'Gītā-hṛdayam,' the Heart of the Gita. It distils the entire Upaniṣadic wisdom into a single, luminous concept: Puruṣottama — the Supreme Person, who transcends both the perishable and the imperishable, and who is the ultimate ground of all existence. The chapter opens with one of scripture's most evocative metaphors: the Aśvattha tree (the sacred fig, symbol of the cosmos) with roots above and branches below — eternally flourishing, sustained by the three Guṇas, extending its subsidiary roots downward into the world of human action. This tree, however, cannot be perceived in its true form here; it has no real beginning, middle, or end in the phenomenal world. The seeker must cut it down with the firm sword of non-attachment (asaṅga) and then seek the primal state from which none returns. Verse 5 enumerates the inner qualifications for reaching that state: freedom from pride and delusion, conquest of attachment, constant abidance in the Self, extinguished desire, and liberation from the pairs of opposites. Verse 6 delivers one of the Gita's most celebrated descriptions of the Supreme Abode — a realm beyond all phenomenal light, beyond sun, moon, and fire, self-luminous by its own Consciousness — once reached, one never returns. Verses 7–11 turn to the individual soul (jīvātman): it is an eternal fragment of the Divine, yet bound by the six-fold instruments of Prakṛti (the five senses and mind); it migrates from body to body as wind carries fragrance; it experiences the entire sensory world through these instruments. The deluded cannot perceive the departing, dwelling, or enjoying soul — only those with the inner eye of wisdom can. Verses 12–15 reveal Krishna as the cosmic indweller sustaining all phenomena: the luminosity in the sun illumining the entire universe, the nectarean quality in the moon nourishing all plants, the fire in Agni — all are his radiance. He enters the earth and sustains all beings by his energy; he becomes Soma (the moon-essence) and nourishes all herbs; he becomes Vaiśvānara (the universal digestive fire) in all living bodies and digests the four types of food. Most profoundly: he dwells in every heart — and from him arise memory, knowledge, and their absence; he is what all the Vedas seek to know; he is the author of Vedānta and the knower of the Vedas. Verses 16–18 deliver the chapter's metaphysical apex — the three-tier doctrine of Puruṣas: (1) Kṣara — the perishable, all embodied beings; (2) Akṣara — the imperishable, the unmanifest, the Kūṭastha; (3) Puruṣottama — the Supreme Person, who pervades and sustains all three worlds, utterly beyond both Kṣara and Akṣara. Since Krishna transcends the perishable and is higher than the imperishable, he is celebrated in both world and scripture as Puruṣottama. The final two verses announce the liberating fruit: whoever knows Krishna as Puruṣottama, without confusion, knows everything and worships him with undivided being. This most secret teaching (guhyatamam śāstram), when understood, makes one truly wise and wholly fulfilled — kṛtakṛtya, one for whom all duties are accomplished."
+    },
+    "colophon": {
+      "sanskrit": "इति श्रीमद्भगवद्गीतासूपनिषत्सु ब्रह्मविद्यायां योगशास्त्रे श्रीकृष्णार्जुनसंवादे पुरुषोत्तमयोगो नाम पञ्चदशोऽध्यायः ॥",
+      "iast": "iti śrīmadbhagavadgītāsūpaniṣatsu brahmavidyāyāṃ yogaśāstre śrīkṛṣṇārjunasaṃvāde puruṣottamayogo nāma pañcadaśo 'dhyāyaḥ ||",
+      "hindi": "इस प्रकार श्रीमद्भगवद्गीतारूपी उपनिषद् में, ब्रह्मविद्या और योगशास्त्र विषयक, श्रीकृष्ण और अर्जुन के संवाद में, 'पुरुषोत्तमयोग' नामक पञ्चदश अध्याय समाप्त होता है।",
+      "english": "Thus ends the Fifteenth Chapter, named 'Puruṣottama Yoga' (The Yoga of the Supreme Person), in the Upaniṣad known as the Śrīmad Bhagavad Gītā, the scripture of Brahma-vidyā (knowledge of Brahman) and Yoga, in the dialogue between Śrī Kṛṣṇa and Arjuna.",
+      "note": "The colophon is not counted as a verse. Chapter 15 contains exactly 20 verses (global IDs 551–570). Global verse count after Chapter 15: 571 (Chapters 1–15 cumulative: 47+72+43+42+29+47+30+28+34+42+55+20+34+27+20 = 570)."
+    }
+  },
+  {
+    "chapter_number": 16,
+    "title_sanskrit": "दैवासुरसम्पद्विभागयोगः",
+    "title_iast": "Daivāsura-sampadvibhāga-yogaḥ",
+    "localized_titles": {
+      "sanskrit": "दैवासुरसम्पद्विभागयोगः",
+      "iast": "Daivāsura-sampadvibhāga-yogaḥ",
+      "hindi": "दैवासुर सम्पद् विभाग योग",
+      "english": "The Yoga of the Division between Divine and Demoniac Endowments"
+    },
+    "localized_summaries": {
+      "hindi": "षोडश अध्याय गीता का नैतिक-मनोवैज्ञानिक विश्लेषण का शिखर है। यह अध्याय मानव-चरित्र के दो मूलभूत प्रकारों — दैवी सम्पद् (दिव्य स्वभाव) और आसुरी सम्पद् (राक्षसी स्वभाव) — का सम्पूर्ण, व्यावहारिक और दार्शनिक विवरण प्रस्तुत करता है। यह विभाजन बाह्य धर्म-जाति-कुल का नहीं है — यह आन्तरिक चेतना, मूल्य-प्रणाली और जीवन-दृष्टि का है। प्रथम तीन श्लोकों (१-३) में श्रीकृष्ण दैवी सम्पद् के छब्बीस (२६) गुणों की विस्तृत सूची देते हैं: अभय, सत्त्व-शुद्धि, ज्ञान-योग में निष्ठा, दान, दम, यज्ञ, स्वाध्याय, तप, आर्जव, अहिंसा, सत्य, अक्रोध, त्याग, शान्ति, अपैशुन (चुगली न करना), दया, अलोलुपता, मार्दव, लज्जा, अचापलता, तेज, क्षमा, धृति, शौच, अद्रोह और नातिमानिता। ये सभी गुण मिलकर मोक्ष की ओर ले जाते हैं — यही इनकी अनिवार्य उपादेयता है। चौथे श्लोक में आसुरी सम्पद् के छः गुणों का संक्षिप्त किन्तु तीव्र वर्णन है: दम्भ, दर्प, अभिमान, क्रोध, पारुष्य और अज्ञान। पाँचवें श्लोक में अर्जुन को आश्वासन दिया गया है कि वह दैवी सम्पद् में उत्पन्न हुआ है — उसे दुःख नहीं करना चाहिए। छठे श्लोक में इस द्विविभाजन की ब्रह्माण्डीय व्याप्ति घोषित होती है: इस लोक में दो प्रकार की सृष्टियाँ हैं — दैव और आसुर। सातवें और आठवें श्लोक आसुरी दृष्टिकोण की दार्शनिक नींव उजागर करते हैं: ये लोग प्रवृत्ति-निवृत्ति नहीं जानते, न शौच-आचार-सत्य उनमें है। वे मानते हैं कि यह जगत् असत्य है, अप्रतिष्ठित है, ईश्वर-रहित है — केवल काम-वासना से उत्पन्न। श्लोक ९-२० में आसुरी स्वभाव का पूर्ण मनोवैज्ञानिक चित्रण है: इस दृष्टि को दृढ़ पकड़ कर ये लोग घोर कर्म करते हैं (श्लोक ९); दुष्पूर कामना और दम्भ-मद से भरे होकर मिथ्या धारणाएँ ग्रहण करते हैं (श्लोक १०); मृत्युपर्यन्त चिन्ताओं में डूबे रहते हैं और भोग को ही परम मानते हैं (श्लोक ११); सैकड़ों आशा-पाशों में बँधे कामना-क्रोध के परायण होकर अन्यायपूर्ण धन-संग्रह करते हैं (श्लोक १२); मैंने यह पाया, यह पाऊँगा, यह मेरा है — इस अहंकारी आत्म-कथन में डूबे हैं (श्लोक १३); मैंने शत्रु को मारा, मैं ईश्वर हूँ, मैं भोगी हूँ, मैं सिद्ध हूँ — इस भ्रान्ति में (श्लोक १४); मैं धनवान् हूँ, कुलीन हूँ, यज्ञ करूँगा, दान दूँगा — ऐसे अज्ञान-विमोहित हैं (श्लोक १५); अनेक विचारों में भटके हुए, मोह-जाल में फँसे हुए, अशुचि नरक में गिरते हैं (श्लोक १६); आत्माभिमानी, हठी, धन-मद से भरे, दम्भपूर्वक नाम-मात्र के यज्ञ करते हैं (श्लोक १७); अहंकार, बल, दर्प, काम, क्रोध के आश्रित होकर — स्वयं के और दूसरों के शरीर में स्थित मुझे (परमेश्वर को) द्वेष करते हैं (श्लोक १८)। इन्हें परमेश्वर बार-बार आसुरी योनियों में फेंकते हैं (श्लोक १९-२०)। श्लोक २१ गीता का सबसे व्यावहारिक और तात्कालिक उपदेश देता है: नरक के तीन द्वार हैं — काम, क्रोध और लोभ। इन तीनों को त्यागना चाहिए। श्लोक २२ में इनसे मुक्ति का फल घोषित है: ये तीन तमः-द्वार छोड़ने पर साधक अपना श्रेय करता है और परम गति को प्राप्त होता है। अन्तिम दो श्लोकों (२३-२४) में श्रीकृष्ण शास्त्र की सर्वोच्च प्रामाणिकता घोषित करते हैं: जो शास्त्र-विधि को छोड़कर काम-प्रेरित होकर वर्तता है, उसे न सिद्धि मिलती है, न सुख, न परम गति। इसीलिए तुम्हारे लिए शास्त्र ही कार्य-अकार्य का निर्णायक प्रमाण है — शास्त्र-विधि को जानकर कर्म करो।",
+      "english": "Chapter 16 is the Bhagavad Gita's masterwork of moral psychology — a precise, unflinching, and deeply compassionate analysis of the two fundamental orientations of human character: Daivī Sampad (divine endowment) and Āsurī Sampad (demoniac endowment). This is not a classification by birth, caste, religion, or ethnicity — it is a classification by inner constitution, values, metaphysical assumptions, and behavioural patterns. Krishna enumerates with extraordinary precision the qualities that constitute each type, traces their inevitable consequences, identifies the three root causes of the demoniac descent, and concludes with one of the Gita's most consequential teachings: the supreme authority of śāstra (scripture) as the standard of right action. Verses 1–3 list the twenty-six qualities of the divine endowment (daivī sampad): fearlessness (abhaya), purity of being (sattva-saṃśuddhi), steadfastness in the yoga of knowledge (jñāna-yoga-vyavasthiti), charity (dāna), self-restraint (dama), sacrifice (yajña), scriptural study (svādhyāya), austerity (tapa), straightforwardness (ārjava), non-violence (ahiṃsā), truthfulness (satya), freedom from anger (akrodha), renunciation (tyāga), tranquility (śānti), absence of malicious gossip (apaiśuna), compassion to all beings (dayā bhūteṣu), freedom from covetousness (aloluptva), gentleness (mārdava), modesty (hrī), absence of fickleness (acāpala), vigour (tejas), forgiveness (kṣamā), fortitude (dhṛti), cleanliness (śauca), absence of malice (adroha), and absence of excessive pride (nātimānitā). These qualities collectively constitute the inner equipment for liberation. Verse 4 lists the six qualities of the demoniac endowment: ostentation (dambha), arrogance (darpa), excessive pride (abhimāna), anger (krodha), harshness (pāruṣya), and ignorance (ajñāna). Verse 5 closes the classification with reassurance: divine endowment leads to liberation, demoniac to bondage — and Arjuna belongs to the divine. Verse 6 declares this binary division to be cosmologically universal: two orders of beings exist in this world, the divine and the demoniac. Verses 7–8 expose the demoniac worldview at its philosophical root: they know neither pravṛtti (what ought to be done) nor nivṛtti (what ought not to be done), possess neither purity, right conduct, nor truth. Their metaphysics is nihilistic — the world has no foundation, no Lord, no moral order; it arose from nothing more than mutual desire (kāmahaitukam). This philosophical root — denial of cosmic order, denial of the Divine — generates all the moral pathologies that follow. Verses 9–20 trace the complete trajectory of demoniac psychology with clinical precision: clinging to the nihilistic view, the self-ruined perform destructive acts (v.9); insatiable desire, pride, and delusion produce impure resolves (v.10); anxiety unto death with sense-pleasure as the supreme goal (v.11); bound by hundreds of hopes, amassing wealth unjustly (v.12); the relentless internal monologue of acquisition and self-aggrandisement (vv.13–15); confused by thoughts, ensnared by delusion, they fall into foul hell (v.16); self-worshipping sacrifices performed without scriptural order (v.17); hatred of the Divine within themselves and others (v.18); the Supreme hurls them into demoniac wombs birth after birth (v.19–20). Verse 21 delivers the Gita's most urgently practical teaching: three are the gates of hell — desire (kāma), anger (krodha), and greed (lobha). These three destroy the self. Therefore, abandon all three. Verse 22 announces the positive counterpart: freed from these three gates of darkness, the person practises what is truly good and attains the supreme goal. The chapter's magnificent conclusion (vv.23–24) establishes śāstra (scripture) as the supreme epistemological and ethical authority: one who abandons scriptural injunction and acts on impulse of desire attains neither perfection, nor happiness, nor the supreme goal. Therefore, let scripture be your standard (pramāṇa) in determining what is and is not to be done — knowing the scriptural ordinance, perform your action."
+    },
+    "colophon": {
+      "sanskrit": "ॐ तत्सदिति श्रीमद्भगवद्गीतासूपनिषत्सु ब्रह्मविद्यायां योगशास्त्रे श्रीकृष्णार्जुनसंवादे दैवासुरसम्पद्विभागयोगो नाम षोडशोऽध्यायः ॥ १६ ॥",
+      "iast": "oṃ tat sad iti śrīmad bhagavad gītāsūpaniṣatsu brahma-vidyāyāṃ yoga-śāstre śrī-kṛṣṇārjuna-saṃvāde daivāsura-sampadvibhāga-yogo nāma ṣoḍaśo'dhyāyaḥ ||16||",
+      "hindi": "इस प्रकार श्रीमद्भगवद्गीतारूपी उपनिषद् में, ब्रह्मविद्या और योगशास्त्र-विषयक, श्रीकृष्ण और अर्जुन के संवाद में, 'दैवासुर-सम्पद्-विभाग-योग' नामक सोलहवाँ अध्याय सम्पन्न हुआ।",
+      "english": "Thus, in the Upaniṣad known as the Śrīmad Bhagavad Gītā — the science of the Eternal, the scripture of Yoga — in the dialogue between Śrī Kṛṣṇa and Arjuna, ends the sixteenth chapter, designated 'Daivāsura-sampadvibhāga Yoga' — the Yoga of the Division between Divine and Demoniac Endowments.",
+      "note": "Colophon is not counted as a verse. Chapter 16 total: 24 verses (global IDs 571–594)."
+    }
+  },
+  {
+    "chapter_number": 17,
+    "title_sanskrit": "श्रद्धात्रयविभागयोगः",
+    "title_iast": "Śraddhātraya-vibhāga-yogaḥ",
+    "localized_titles": {
+      "sanskrit": "श्रद्धात्रयविभागयोगः",
+      "iast": "Śraddhātraya-vibhāga-yogaḥ",
+      "hindi": "श्रद्धात्रय विभाग योग",
+      "english": "The Yoga of the Threefold Division of Faith"
+    },
+    "localized_summaries": {
+      "hindi": "सप्तदश अध्याय गीता के सूक्ष्म मनोवैज्ञानिक-आध्यात्मिक विश्लेषण का एक अनुपम रत्न है। यह अध्याय सोलहवें अध्याय के अन्तिम श्लोक (जो शास्त्र को प्रमाण मानने का निर्देश देता था) के परिप्रेक्ष्य में अर्जुन के एक महत्त्वपूर्ण प्रश्न से आरम्भ होता है: 'जो लोग शास्त्र-विधि को छोड़कर भी श्रद्धापूर्वक पूजा करते हैं — वे किस गुण में हैं?' यह प्रश्न केवल कर्मकाण्ड का नहीं, बल्कि सम्पूर्ण मानव-आचरण का मूलभूत प्रश्न है। श्रीकृष्ण का उत्तर त्रिगुण-सिद्धान्त की पृष्ठभूमि में 'श्रद्धा' की अवधारणा को केन्द्र में रखकर दिया गया है। सम्पूर्ण अध्याय में त्रिगुणात्मक विभाजन (सात्त्विक, राजसिक, तामसिक) को जीवन के चार मूलभूत क्षेत्रों में दर्शाया गया है: श्रद्धा, आहार, यज्ञ, तप और दान। श्रद्धा (श्लोक १-४): प्रत्येक मनुष्य की श्रद्धा उसके स्वभाव से उत्पन्न होती है — यह सात्त्विक, राजसिक या तामसिक हो सकती है। 'श्रद्धामयोऽयं पुरुषः' — मनुष्य वही है जो उसकी श्रद्धा है। आहार (श्लोक ७-१०): खान-पान की प्राथमिकताएँ भी गुण-निर्धारित हैं। सात्त्विक आहार आयु, बल, आरोग्य और सुख बढ़ाता है; राजसिक आहार दुःख-शोक देता है; तामसिक आहार जीर्ण, बासी और अपवित्र होता है। यज्ञ (श्लोक ११-१३): विधिपूर्वक, फलरहित भाव से किया गया यज्ञ सात्त्विक है; फल की आकांक्षा से किया राजसिक; विधिरहित, भावशून्य किया तामसिक। तप (श्लोक १४-१९): तप के तीन भेद — शारीरिक, वाचिक और मानसिक — का विस्तृत विश्लेषण। दान (श्लोक २०-२२): देश, काल और पात्र के अनुसार, बिना प्रतिफल की अपेक्षा के दिया गया दान सात्त्विक; प्रतिफल की आशा से दिया राजसिक; अपमानपूर्वक अयोग्य को दिया तामसिक। अध्याय का समापन 'ॐ तत् सत्' के महत्त्व (श्लोक २३-२७) और अश्रद्धा से किए सभी कर्मों की निरर्थकता (श्लोक २८) से होता है। यह अध्याय सिद्ध करता है कि बाह्य कर्म से अधिक महत्त्वपूर्ण है वह आन्तरिक भाव (श्रद्धा, गुण) जिससे वह कर्म किया जाता है।",
+      "english": "Chapter Seventeen is one of the Gītā's most refined explorations of human psychology through the lens of the three guṇas. It arises from a question that is simultaneously simple and profound: Arjuna asks about those who worship with faith (śraddhā) but without following scriptural ordinance — what is their condition, their guṇa? This question, prompted by the previous chapter's concluding instruction to take śāstra as one's authority, opens a wide-ranging inquiry into the nature of faith itself and into how the three guṇas express themselves across the full spectrum of human life. The chapter's organizing principle is the tripartite guṇa-framework (sāttvika, rājasa, tāmasa) applied systematically to four domains of human experience: Faith (verses 1–6): Every person's śraddhā (faith, deepest conviction) is generated by and reflects their inner guṇa-constitution. Crucially, 'śraddhāmayo'yaṃ puruṣaḥ' — a person IS their faith; faith is not merely one attribute among many but the very substance of one's being. Food (verses 7–10): Even dietary preferences are guṇa-conditioned. Sāttvika food promotes life, vitality, health, and happiness; rājasa food causes pain, grief, and disease; tāmasa food is stale, impure, and decayed. Sacrifice / Yajña (verses 11–13): Yajña performed in accordance with scripture, without desire for fruit, is sāttvika; performed for reward, rājasa; performed without care, rules, or faith, tāmasa. Austerity / Tapas (verses 14–19): A remarkable threefold analysis of tapas — physical (śārīra), verbal (vāṅmaya), and mental (mānasa) — each assessed across the three guṇas. Charity / Dāna (verses 20–22): The three types of dāna based on recipient, motive, and manner. The chapter culminates with the sacred formulation 'Oṃ Tat Sat' (verses 23–27) — the three-syllabled designation of Brahman which sanctifies all righteous action — and concludes with the definitive statement (verse 28) that all action performed without śraddhā is 'asat' (unreal, null) — bearing fruit neither here nor hereafter."
+    },
+    "colophon": {
+      "sanskrit": "इति श्रीमद्भगवद्गीतासूपनिषत्सु ब्रह्मविद्यायां योगशास्त्रे श्रीकृष्णार्जुनसंवादे श्रद्धात्रयविभागयोगो नाम सप्तदशोऽध्यायः ॥",
+      "iast": "iti śrīmadbhagavadgītāsūpaniṣatsu brahmavidyāyāṃ yogaśāstre śrīkṛṣṇārjunasaṃvāde śraddhātraya-vibhāga-yogo nāma saptadaśo 'dhyāyaḥ ||",
+      "hindi": "इस प्रकार श्रीमद्भगवद्गीतारूपी उपनिषद् में, ब्रह्मविद्या और योगशास्त्र विषयक, श्रीकृष्ण और अर्जुन के संवाद में, 'श्रद्धात्रयविभागयोग' नामक सत्रहवाँ अध्याय समाप्त होता है।",
+      "english": "Thus ends the Seventeenth Chapter, entitled 'Śraddhā-traya-vibhāga-yoga' (The Yoga of the Threefold Division of Faith), in the Upaniṣad known as the Śrīmad Bhagavad Gītā, the scripture of Brahma-vidyā and Yoga, in the dialogue between Śrī Kṛṣṇa and Arjuna."
+    }
+  },
+  {
+    "chapter_number": 18,
+    "title_sanskrit": "मोक्षसंन्यासयोगः",
+    "title_iast": "Mokṣa-sannyāsa-yogaḥ",
+    "localized_titles": {
+      "sanskrit": "मोक्षसंन्यासयोगः",
+      "iast": "Mokṣa-sannyāsa-yogaḥ",
+      "hindi": "मोक्ष संन्यास योग",
+      "english": "The Yoga of Liberation through Renunciation"
+    },
+    "localized_summaries": {
+      "hindi": "अष्टादश अध्याय — गीता का उपसंहार, समापन और सारसर्वस्व — सम्पूर्ण भगवद्गीता का सर्वाधिक विस्तृत (७८ श्लोक) और सर्वाधिक गहन अध्याय है। यह अध्याय न केवल पूर्ववर्ती सत्रह अध्यायों का सारसंग्रह है, बल्कि स्वयं में एक स्वतन्त्र दार्शनिक महाकाव्य है जो मोक्ष-मार्ग को उसकी सम्पूर्ण व्यापकता में उद्घाटित करता है। अध्याय की आरम्भिक प्रश्न-भूमि (श्लोक १-३): अर्जुन संन्यास और त्याग के भेद को पृथक्-पृथक् जानना चाहता है। यह प्रश्न तृतीय अध्याय की उस मूलभूत जिज्ञासा की परिणति है जहाँ अर्जुन ने पूछा था — 'ज्ञान श्रेष्ठ है या कर्म?' त्याग के तीन स्वरूप (श्लोक ४-१२): श्रीकृष्ण स्पष्ट करते हैं कि यज्ञ, दान और तप के कर्म कभी त्याज्य नहीं हैं, केवल उनका फल और आसक्ति त्यागनी है। त्याग भी त्रिगुणात्मक है — सात्त्विक, राजसिक और तामसिक। पाँच कारण-तत्त्व (श्लोक १३-१८): सांख्य-दर्शन के अनुसार प्रत्येक कर्म के पाँच हेतु हैं — अधिष्ठान, कर्ता, करण, चेष्टाएँ और दैव। यह विश्लेषण 'अहंकार-मुक्त कर्म' की आधारशिला है। ज्ञान, कर्म और कर्ता के तीन-तीन भेद (श्लोक १९-२८): त्रिगुणात्मक वर्गीकरण का विस्तार — ज्ञान, कर्म और कर्ता — तीनों के तीन-तीन स्वरूप। बुद्धि और धृति के भेद (श्लोक २९-३५): सात्त्विक, राजसिक और तामसिक बुद्धि तथा धृति का तुलनात्मक विश्लेषण। सुख के तीन भेद (श्लोक ३६-३९): तीन प्रकार के सुख और उनकी प्रकृति। सार्वभौम सत्य (श्लोक ४०): कोई भी प्राणी त्रिगुण से मुक्त नहीं। वर्णधर्म और स्वधर्म (श्लोक ४१-४८): चारों वर्णों के स्वाभाविक कर्म और स्वधर्म-पालन की श्रेष्ठता। नैष्कर्म्य-सिद्धि और ब्रह्म-प्राप्ति का मार्ग (श्लोक ४९-५३): आसक्ति-रहित बुद्धि से नैष्कर्म्य-सिद्धि और फिर ब्रह्म-भूत अवस्था का विस्तृत निरूपण। भक्ति और ज्ञान की परमोच्च सिद्धि (श्लोक ५४-५५): ब्रह्म-भूत अवस्था में परा भक्ति उत्पन्न होती है और उसी से परमात्मा का तत्त्वतः ज्ञान। ईश्वर-शरण: गीता का समापन-संदेश (श्लोक ५६-६६): 'सर्वधर्मान् परित्यज्य मामेकं शरणं व्रज' — गीता का सर्वोच्च और सर्वाधिक प्रसिद्ध श्लोक (१८.६६)। यह चरमोपदेश है। ज्ञान-वितरण के नियम (श्लोक ६७-७१): यह परम ज्ञान किसे देना चाहिए, किसे नहीं — और इसके प्रचार का महाफल। अर्जुन की प्रतिज्ञा (श्लोक ७२-७३): 'नष्टो मोहः स्मृतिर्लब्धा' — अर्जुन का मोह नष्ट हुआ, स्मृति प्राप्त हुई, वह युद्ध के लिए तैयार है। संजय का उपसंहार (श्लोक ७४-७८): 'यत्र योगेश्वरः कृष्णः' — जहाँ योगेश्वर कृष्ण हैं और धनुर्धर अर्जुन हैं, वहीं श्री, विजय, विभूति और अचल नीति है। यह अध्याय सिद्ध करता है कि गीता का अन्तिम सन्देश न केवल ज्ञान है, न केवल कर्म है, न केवल भक्ति है — बल्कि इन तीनों का समन्वय और अन्ततः सम्पूर्ण ईश्वर-शरणागति है।",
+      "english": "Chapter Eighteen is the Gītā's grand finale — simultaneously its longest chapter (78 verses), its most comprehensive philosophical synthesis, and its most personal spiritual declaration. It is not merely a summary of what has come before but a final, definitive statement of the Gītā's complete teaching. The chapter opens with Arjuna's question about the distinction between sannyāsa (renunciation) and tyāga (relinquishment), which echoes the foundational tension of Chapter 3 between action and knowledge. Kṛṣṇa's answer establishes that yajña, dāna, and tapas must never be abandoned — only their fruits and the attachment to them. The chapter then deploys the tri-guṇa framework one final time across all domains: knowledge, action, doer, intellect, fortitude, and happiness — producing a comprehensive psychological and ethical taxonomy. The Sāṃkhya analysis of the five causes of action (verses 13–18) deconstructs the ego's claim to doership and lays the philosophical ground for selfless action. The svadharma teaching (verses 41–48) insists that each person's highest duty lies in the faithful performance of their nature-born obligations — imperfect though they may be — rather than in the imitation of another's path. The chapter's most exalted passages describe the ascent from naiṣkarmya-siddhi (the perfection of non-doership) through brahma-bhūta (identity with Brahman) to supreme devotion and direct knowledge of God (verses 50–55). The final revelation — 'sarva-dharmān parityajya mām ekaṃ śaraṇaṃ vraja' (18.66) — is the Gītā's supreme and most celebrated teaching: abandon all dharmas (all partial allegiances, all ego-constructed obligations) and take refuge in Me alone; I shall release you from all sins. Arjuna's response — 'naṣṭo mohaḥ smṛtir labdhā' (My delusion is destroyed, my memory is restored) — confirms that the Gītā's purpose has been accomplished. Sañjaya's closing verses complete the frame narrative and deliver the Gītā's final assurance: wherever there is Kṛṣṇa the lord of yoga and Arjuna the archer, there victory, prosperity, and right conduct are certain."
+    },
+    "colophon": {
+      "sanskrit": "इति श्रीमद्भगवद्गीतासूपनिषत्सु ब्रह्मविद्यायां योगशास्त्रे श्रीकृष्णार्जुनसंवादे मोक्षसंन्यासयोगो नामाष्टादशोऽध्यायः ॥",
+      "iast": "iti śrīmadbhagavadgītāsūpaniṣatsu brahmavidyāyāṃ yogaśāstre śrīkṛṣṇārjunasaṃvāde mokṣa-sannyāsa-yogo nāmāṣṭādaśo 'dhyāyaḥ ||",
+      "hindi": "इस प्रकार श्रीमद्भगवद्गीतारूपी उपनिषद् में, ब्रह्मविद्या और योगशास्त्र विषयक, श्रीकृष्ण और अर्जुन के संवाद में, 'मोक्षसंन्यासयोग' नामक अठारहवाँ अध्याय समाप्त होता है।",
+      "english": "Thus ends the Eighteenth Chapter, entitled 'Mokṣa-sannyāsa-yoga' (The Yoga of Liberation through Renunciation), in the Upaniṣad known as the Śrīmad Bhagavad Gītā, the scripture of Brahma-vidyā and Yoga, in the dialogue between Śrī Kṛṣṇa and Arjuna."
+    }
+  }
+]

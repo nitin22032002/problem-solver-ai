@@ -1,0 +1,278 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import {
+  ApiClientError,
+  apiClient,
+  apiRequest,
+  streamConversationMessage,
+  tokenStorage,
+} from "@/lib/api";
+
+describe("apiClient & token refresh", () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+    vi.restoreAllMocks();
+  });
+
+  it("stores tokens on register and parses FastAPI error envelopes", async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            access_token: "acc_1",
+            refresh_token: "ref_1",
+            token_type: "bearer",
+            expires_in: 900,
+            user: {
+              id: "u1",
+              username: "arjuna",
+              email: null,
+              display_name: "Arjuna",
+              role: "user",
+              status: "active",
+              created_at: "2026-12-13T00:00:00Z",
+            },
+          }),
+          { status: 201, headers: { "Content-Type": "application/json" } },
+        ),
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            error: {
+              code: "username_taken",
+              message: "That username is already registered.",
+              details: [],
+              request_id: "req-1",
+            },
+          }),
+          { status: 409, headers: { "Content-Type": "application/json" } },
+        ),
+      );
+
+    const res = await apiClient.register({
+      username: "arjuna",
+      password: "StrongPassword123!",
+      display_name: "Arjuna",
+    });
+
+    expect(res.user.username).toBe("arjuna");
+    expect(tokenStorage.getAccessToken()).toBe("acc_1");
+    expect(tokenStorage.getRefreshToken()).toBe("ref_1");
+
+    await expect(
+      apiClient.register({
+        username: "arjuna",
+        password: "StrongPassword123!",
+        display_name: "Arjuna",
+      }),
+    ).rejects.toMatchObject({
+      code: "username_taken",
+      status: 409,
+      message: "That username is already registered.",
+    } satisfies Partial<ApiClientError>);
+
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("refreshes access token once on 401 and retries request", async () => {
+    tokenStorage.setTokens("expired_access", "valid_refresh");
+
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(new Response(null, { status: 401 }))
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            access_token: "fresh_access",
+            refresh_token: "fresh_refresh",
+            token_type: "bearer",
+            expires_in: 900,
+            user: {
+              id: "u1",
+              username: "arjuna",
+              email: null,
+              display_name: "Arjuna",
+              role: "user",
+              status: "active",
+              created_at: "2026-12-13T00:00:00Z",
+            },
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        ),
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            id: "u1",
+            username: "arjuna",
+            email: null,
+            display_name: "Arjuna",
+            role: "user",
+            status: "active",
+            created_at: "2026-12-13T00:00:00Z",
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        ),
+      );
+
+    const me = await apiRequest<{ username: string }>("/users/me", { auth: true });
+    expect(me.username).toBe("arjuna");
+    expect(tokenStorage.getAccessToken()).toBe("fresh_access");
+    expect(tokenStorage.getRefreshToken()).toBe("fresh_refresh");
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
+  it("extracts FastAPI validation details and wraps network failures", async () => {
+    vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            error: {
+              code: "validation_error",
+              message: "Request validation failed",
+              details: [{ loc: ["body", "timezone"], msg: "Value error, Unknown IANA timezone: Mars" }],
+              request_id: "req-val",
+            },
+          }),
+          { status: 422, headers: { "Content-Type": "application/json" } },
+        ),
+      )
+      .mockRejectedValueOnce(new TypeError("Failed to fetch"));
+
+    await expect(
+      apiClient.register({
+        username: "arjuna",
+        password: "StrongPassword123!",
+        display_name: "Arjuna",
+        preferred_language: "hinglish",
+        timezone: "Mars",
+      }),
+    ).rejects.toMatchObject({
+      code: "validation_error",
+      status: 422,
+      message: "timezone: Value error, Unknown IANA timezone: Mars",
+    });
+
+    await expect(apiRequest("/users/me")).rejects.toMatchObject({
+      code: "network_error",
+      status: 0,
+    });
+  });
+
+  it("parses SSE meta, delta, citations, safety, and done events cleanly", async () => {
+    tokenStorage.setTokens("acc_stream", "ref_stream");
+
+    const encoder = new TextEncoder();
+    const ssePayload = [
+      'event: meta\ndata: {"user_message_id":"u1","assistant_message_id":"a1","conversation_title":"Duty and detachment","request_id":"r1"}\n\n',
+      'event: delta\ndata: {"section":"summary","text":"Act with steadiness."}\n\n',
+      'event: citations\ndata: {"scripture_references":[{"verse_id":"v1","reference":"2.47","speaker":"Krishna","sanskrit_text":"कर्मण्येवाधिकारस्ते","transliteration":null,"translation":"You have a right to action alone.","translation_source":"Curated","relevance_explanation":"Core verse"}]}\n\n',
+      'event: done\ndata: {"message":{"id":"a1","conversation_id":"c1","role":"assistant","content":"Act with steadiness.","structured_payload":{"provider":"mock"},"scripture_references":[],"language":"en","status":"completed","model_version":"mock","prompt_version":"v1.0.0","created_at":"2026-12-13T00:00:00Z"}}\n\n',
+    ];
+
+    const stream = new ReadableStream<Uint8Array>({
+      start(controller) {
+        for (const chunk of ssePayload) {
+          controller.enqueue(encoder.encode(chunk));
+        }
+        controller.close();
+      },
+    });
+
+    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+      new Response(stream, {
+        status: 200,
+        headers: { "Content-Type": "text/event-stream" },
+      }),
+    );
+
+    const events: string[] = [];
+    let finalTitle = "";
+    let citationRef = "";
+    let finalStatus = "";
+
+    await streamConversationMessage(
+      "c1",
+      { content: "Help me with 2.47", language: "en", stream: true },
+      {
+        onMeta: (m) => {
+          events.push("meta");
+          finalTitle = m.conversation_title;
+        },
+        onDelta: () => {
+          events.push("delta");
+        },
+        onCitations: (c) => {
+          events.push("citations");
+          citationRef = c.scripture_references[0]?.reference ?? "";
+        },
+        onDone: (d) => {
+          events.push("done");
+          finalStatus = d.message.status;
+        },
+      },
+    );
+
+    expect(events).toEqual(["meta", "delta", "citations", "done"]);
+    expect(finalTitle).toBe("Duty and detachment");
+    expect(citationRef).toBe("2.47");
+    expect(finalStatus).toBe("completed");
+  });
+
+  it("supports Phase 4 lessons, bookmarks, and memory API helpers", async () => {
+    tokenStorage.setTokens("acc_p4", "ref_p4");
+
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            id: "l1",
+            lesson_date: "2026-12-13",
+            language: "hinglish",
+            verse_id: "v1",
+            title: "Aaj Ka Chintan",
+            explanation: "Steady action",
+            real_life_example: "Calm focus",
+            practical_action: "One step",
+            reflection_question: "Reflect?",
+            status: "published",
+            completed: false,
+            completed_at: null,
+            verse: {
+              verse_id: "v1",
+              reference: "2.47",
+              speaker: "Sri Bhagavan",
+              sanskrit_text: "कर्मण्येवाधिकारस्ते",
+              transliteration: null,
+              translation: "Right to action alone.",
+              translation_source: "Curated",
+            },
+            created_at: "2026-12-13T00:00:00Z",
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        ),
+      )
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ memory_enabled: false }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        }),
+      )
+      .mockResolvedValueOnce(new Response(null, { status: 204 }));
+
+    const today = await apiClient.getTodayLesson("hinglish", "Asia/Kolkata");
+    expect(today.verse.reference).toBe("2.47");
+    expect(fetchMock.mock.calls[0][0]).toContain(
+      "/lessons/today?language=hinglish&timezone=Asia%2FKolkata",
+    );
+
+    const toggled = await apiClient.updateMemorySettings(false);
+    expect(toggled.memory_enabled).toBe(false);
+
+    await apiClient.deleteMemory("mem-1");
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+});

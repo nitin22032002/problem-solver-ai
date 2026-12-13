@@ -1,0 +1,687 @@
+openapi: 3.1.0
+info:
+  title: System Problem Solver by Krishna API
+  version: 1.0.0
+  description: >
+    Modular monolith FastAPI backend API for System Problem Solver by Krishna.
+    All endpoints are versioned under /api/v1.
+servers:
+  - url: http://localhost:8000/api/v1
+    description: Local development server
+
+tags:
+  - name: Health
+  - name: Auth
+  - name: Users
+  - name: Conversations
+  - name: Lessons
+  - name: Scriptures
+  - name: Memories
+  - name: Voice
+  - name: Admin
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    ErrorEnvelope:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, request_id]
+          properties:
+            code:
+              type: string
+              example: validation_error
+            message:
+              type: string
+            details:
+              type: array
+              items:
+                type: object
+            request_id:
+              type: string
+
+    PaginationMeta:
+      type: object
+      required: [limit, offset, total]
+      properties:
+        limit: { type: integer }
+        offset: { type: integer }
+        total: { type: integer }
+
+    HealthResponse:
+      type: object
+      required: [status, database, redis]
+      properties:
+        status: { type: string, enum: [ok, degraded] }
+        database: { type: string, enum: [ok, down] }
+        redis: { type: string, enum: [ok, down] }
+        version: { type: string }
+
+    RegisterRequest:
+      type: object
+      required: [username, password, display_name]
+      properties:
+        username: { type: string, minLength: 3, maxLength: 64, pattern: "^[a-zA-Z0-9_.-]+$" }
+        password: { type: string, minLength: 8, maxLength: 128 }
+        display_name: { type: string, minLength: 1, maxLength: 120 }
+        email: { type: string, format: email, nullable: true }
+        preferred_language: { type: string, enum: [en, hi, sa, hinglish], default: en }
+        timezone: { type: string, default: Asia/Kolkata }
+
+    LoginRequest:
+      type: object
+      required: [username, password]
+      properties:
+        username: { type: string }
+        password: { type: string }
+
+    RefreshRequest:
+      type: object
+      required: [refresh_token]
+      properties:
+        refresh_token: { type: string }
+
+    AuthTokenResponse:
+      type: object
+      required: [access_token, refresh_token, token_type, expires_in, user]
+      properties:
+        access_token: { type: string }
+        refresh_token: { type: string }
+        token_type: { type: string, example: bearer }
+        expires_in: { type: integer, example: 900 }
+        user: { $ref: "#/components/schemas/UserProfile" }
+
+    UserProfile:
+      type: object
+      required: [id, username, display_name, role, status, created_at]
+      properties:
+        id: { type: string, format: uuid }
+        username: { type: string }
+        email: { type: string, nullable: true }
+        display_name: { type: string }
+        role: { type: string, enum: [user, admin] }
+        status: { type: string, enum: [active, disabled] }
+        created_at: { type: string, format: date-time }
+
+    UpdateUserProfileRequest:
+      type: object
+      properties:
+        display_name: { type: string, minLength: 1, maxLength: 120 }
+        email: { type: string, format: email, nullable: true }
+
+    UserPreferences:
+      type: object
+      required:
+        - preferred_language
+        - timezone
+        - voice_input_enabled
+        - voice_output_enabled
+        - memory_enabled
+      properties:
+        preferred_language: { type: string, enum: [en, hi, sa, hinglish] }
+        timezone: { type: string }
+        voice_input_enabled: { type: boolean }
+        voice_output_enabled: { type: boolean }
+        memory_enabled: { type: boolean }
+
+    UpdateUserPreferencesRequest:
+      type: object
+      properties:
+        preferred_language: { type: string, enum: [en, hi, sa, hinglish] }
+        timezone: { type: string }
+        voice_input_enabled: { type: boolean }
+        voice_output_enabled: { type: boolean }
+        memory_enabled: { type: boolean }
+
+    ConversationSummaryItem:
+      type: object
+      required: [id, title, status, language, created_at, updated_at]
+      properties:
+        id: { type: string, format: uuid }
+        title: { type: string }
+        status: { type: string, enum: [active, archived] }
+        language: { type: string, enum: [en, hi] }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+        last_message_at: { type: string, format: date-time, nullable: true }
+
+    CreateMessageRequest:
+      type: object
+      required: [content]
+      properties:
+        content: { type: string, minLength: 1, maxLength: 4000 }
+        language: { type: string, enum: [en, hi] }
+        stream: { type: boolean, default: true }
+
+    ScriptureReferenceCard:
+      type: object
+      required: [verse_id, reference, sanskrit_text, translation, translation_source]
+      properties:
+        verse_id: { type: string, format: uuid }
+        reference: { type: string, example: "2.47" }
+        sanskrit_text: { type: string }
+        transliteration: { type: string, nullable: true }
+        translation: { type: string }
+        translation_source: { type: string }
+        relevance_explanation: { type: string, nullable: true }
+
+    MessageItem:
+      type: object
+      required: [id, conversation_id, role, content, language, status, created_at]
+      properties:
+        id: { type: string, format: uuid }
+        conversation_id: { type: string, format: uuid }
+        role: { type: string, enum: [user, assistant, system] }
+        content: { type: string }
+        structured_payload: { type: object, nullable: true }
+        scripture_references:
+          type: array
+          items: { $ref: "#/components/schemas/ScriptureReferenceCard" }
+        language: { type: string }
+        status: { type: string, enum: [pending, completed, failed] }
+        created_at: { type: string, format: date-time }
+
+    UserMemoryItem:
+      type: object
+      required: [id, memory_type, content, user_approved, created_at, updated_at]
+      properties:
+        id: { type: string, format: uuid }
+        memory_type: { type: string, enum: [preference, goal, ongoing_context] }
+        content: { type: string }
+        source_conversation_id: { type: string, format: uuid, nullable: true }
+        user_approved: { type: boolean }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+
+paths:
+  /health:
+    get:
+      tags: [Health]
+      summary: Service and dependency health check
+      responses:
+        "200":
+          description: Service health status
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/HealthResponse" }
+
+  /auth/register:
+    post:
+      tags: [Auth]
+      summary: Register a new user with username and password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RegisterRequest" }
+      responses:
+        "201":
+          description: User registered and authenticated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AuthTokenResponse" }
+        "409":
+          description: Username or email already exists
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Authenticate with username and password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/LoginRequest" }
+      responses:
+        "200":
+          description: Authenticated session tokens
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AuthTokenResponse" }
+        "401":
+          description: Invalid credentials
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+
+  /auth/refresh:
+    post:
+      tags: [Auth]
+      summary: Rotate refresh token and issue a new access token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RefreshRequest" }
+      responses:
+        "200":
+          description: Refreshed tokens
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AuthTokenResponse" }
+
+  /auth/logout:
+    post:
+      tags: [Auth]
+      summary: Revoke refresh token
+      security: [{ BearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RefreshRequest" }
+      responses:
+        "204": { description: Logged out }
+
+  /users/me:
+    get:
+      tags: [Users]
+      summary: Get current authenticated user profile
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200":
+          description: User profile
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/UserProfile" }
+    patch:
+      tags: [Users]
+      summary: Update current user profile
+      security: [{ BearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/UpdateUserProfileRequest" }
+      responses:
+        "200":
+          description: Updated user profile
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/UserProfile" }
+
+  /users/me/preferences:
+    get:
+      tags: [Users]
+      summary: Get current user preferences
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200":
+          description: Preferences
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/UserPreferences" }
+    patch:
+      tags: [Users]
+      summary: Update user preferences
+      security: [{ BearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/UpdateUserPreferencesRequest" }
+      responses:
+        "200":
+          description: Updated preferences
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/UserPreferences" }
+
+  /conversations:
+    post:
+      tags: [Conversations]
+      summary: Create a conversation
+      security: [{ BearerAuth: [] }]
+      responses:
+        "201":
+          description: Created conversation
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ConversationSummaryItem" }
+    get:
+      tags: [Conversations]
+      summary: List current user conversations
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Paginated list of conversations }
+
+  /conversations/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      tags: [Conversations]
+      summary: Get conversation metadata
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200":
+          description: Conversation detail
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ConversationSummaryItem" }
+    patch:
+      tags: [Conversations]
+      summary: Rename or archive conversation
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Updated conversation }
+    delete:
+      tags: [Conversations]
+      summary: Delete conversation
+      security: [{ BearerAuth: [] }]
+      responses:
+        "204": { description: Deleted }
+
+  /conversations/{id}/messages:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      tags: [Conversations]
+      summary: Paginated conversation message history
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Paginated messages }
+    post:
+      tags: [Conversations]
+      summary: Send a message and stream or return the grounded assistant response
+      security: [{ BearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CreateMessageRequest" }
+      responses:
+        "200":
+          description: JSON response (stream=false) or SSE event stream (stream=true)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MessageItem" }
+            text/event-stream:
+              schema: { type: string }
+
+  /lessons/today:
+    get:
+      tags: [Lessons]
+      summary: Get today's lesson based on user timezone and language
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Today's published lesson }
+
+  /lessons:
+    get:
+      tags: [Lessons]
+      summary: Browse published lessons
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Paginated lesson list }
+
+  /lessons/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      tags: [Lessons]
+      summary: Get lesson details
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Lesson detail }
+
+  /lessons/{id}/complete:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    post:
+      tags: [Lessons]
+      summary: Idempotently mark lesson complete
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Lesson progress recorded }
+
+  /users/me/lesson-progress:
+    get:
+      tags: [Lessons]
+      summary: List user lesson completion history
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Progress records }
+
+  /scriptures:
+    get:
+      tags: [Scriptures]
+      summary: List available scriptures
+      responses:
+        "200": { description: Scriptures list }
+
+  /scriptures/{id}/chapters:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      tags: [Scriptures]
+      summary: List chapters for a scripture
+      responses:
+        "200": { description: Chapter list }
+
+  /chapters/{id}/verses:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      tags: [Scriptures]
+      summary: List verified verses in a chapter
+      responses:
+        "200": { description: Verse list }
+
+  /verses/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      tags: [Scriptures]
+      summary: Get verse detail with translations and source attribution
+      responses:
+        "200": { description: Verse detail }
+
+  /scriptures/search:
+    get:
+      tags: [Scriptures]
+      summary: Hybrid keyword and semantic search over verified scripture records
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema: { type: string }
+        - name: language
+          in: query
+          schema: { type: string, enum: [en, hi, sa], default: en }
+      responses:
+        "200": { description: Ranked verse search results }
+
+  /users/me/memories:
+    get:
+      tags: [Memories]
+      summary: List saved personal memories
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200":
+          description: Saved memories
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/UserMemoryItem" }
+
+  /users/me/memories/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    patch:
+      tags: [Memories]
+      summary: Edit or approve a saved memory
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Updated memory }
+    delete:
+      tags: [Memories]
+      summary: Permanently delete a saved memory
+      security: [{ BearerAuth: [] }]
+      responses:
+        "204": { description: Memory deleted }
+
+  /users/me/memory-settings:
+    patch:
+      tags: [Memories]
+      summary: Enable or disable personal memory injection
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Updated memory setting }
+
+  /voice/transcribe:
+    post:
+      tags: [Voice]
+      summary: Speech-to-text transcription
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Transcribed text }
+
+  /voice/synthesize:
+    post:
+      tags: [Voice]
+      summary: Text-to-speech synthesis
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Audio stream or signed asset URL }
+
+  /admin/source-documents:
+    post:
+      tags: [Admin]
+      summary: Register/upload source document (admin only)
+      security: [{ BearerAuth: [] }]
+      responses:
+        "201": { description: Source document registered }
+    get:
+      tags: [Admin]
+      summary: List source documents (admin only)
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Source documents }
+
+  /admin/source-documents/{id}/ingest:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    post:
+      tags: [Admin]
+      summary: Run idempotent ingestion for source document (admin only)
+      security: [{ BearerAuth: [] }]
+      responses:
+        "202": { description: Ingestion report/job started }
+
+  /admin/verses/review:
+    get:
+      tags: [Admin]
+      summary: List verses/translations awaiting verification
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Review queue }
+
+  /admin/verses/{id}/verification:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    patch:
+      tags: [Admin]
+      summary: Verify or reject extracted verse/translation
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Verification status updated }
+
+  /admin/embeddings/rebuild:
+    post:
+      tags: [Admin]
+      summary: Rebuild verse embeddings idempotently
+      security: [{ BearerAuth: [] }]
+      responses:
+        "202": { description: Rebuild started }
+
+  /admin/lessons:
+    post:
+      tags: [Admin]
+      summary: Create daily lesson (admin only)
+      security: [{ BearerAuth: [] }]
+      responses:
+        "201": { description: Lesson created }
+
+  /admin/lessons/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    patch:
+      tags: [Admin]
+      summary: Update lesson (admin only)
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Lesson updated }
+
+  /admin/lessons/{id}/publish:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    post:
+      tags: [Admin]
+      summary: Publish or unpublish daily lesson (admin only)
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Lesson publish state updated }
+
+  /admin/ai/retrieval-debug:
+    get:
+      tags: [Admin]
+      summary: Inspect retrieval candidates, scores, and filters for a test query
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Retrieval diagnostic output }
+
+  /admin/ai/evaluations:
+    get:
+      tags: [Admin]
+      summary: View AI benchmark evaluation runs
+      security: [{ BearerAuth: [] }]
+      responses:
+        "200": { description: Evaluation metrics }
