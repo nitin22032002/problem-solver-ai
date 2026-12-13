@@ -8,7 +8,7 @@ from app.core.config import get_settings
 logger = logging.getLogger(__name__)
 
 
-def create_redis_client(redis_url: str | None = None) -> Redis[str]:
+def create_redis_client(redis_url: str | None = None) -> Redis:
     url = redis_url or get_settings().redis_url
     return Redis.from_url(
         url,
