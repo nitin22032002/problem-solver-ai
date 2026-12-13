@@ -231,6 +231,18 @@ export const apiClient = {
     return data;
   },
 
+  async changePassword(
+    payload: import("@/types/api").ChangePasswordPayload,
+  ): Promise<AuthTokenResponse> {
+    const data = await apiRequest<AuthTokenResponse>("/auth/change-password", {
+      method: "POST",
+      body: JSON.stringify(payload),
+      auth: true,
+    });
+    tokenStorage.setTokens(data.access_token, data.refresh_token);
+    return data;
+  },
+
   async logout(): Promise<void> {
     const refreshToken = tokenStorage.getRefreshToken();
     try {

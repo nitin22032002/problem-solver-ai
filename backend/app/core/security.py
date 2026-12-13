@@ -1,4 +1,5 @@
 import hashlib
+import hmac
 import secrets
 from datetime import UTC, datetime, timedelta
 from typing import Any
@@ -12,12 +13,41 @@ from app.core.config import Settings
 password_hasher = PasswordHash.recommended()
 
 
-def hash_password(plain_password: str) -> str:
-    return password_hasher.hash(plain_password)
+def _apply_pepper(plain_password: str, pepper: str = "") -> str:
+    cleaned_pepper = (pepper or "").strip()
+    if not cleaned_pepper or cleaned_pepper.startswith("change_me"):
+        return plain_password
+    return hmac.new(
+        cleaned_pepper.encode("utf-8"),
+        plain_password.encode("utf-8"),
+        hashlib.sha256,
+    ).hexdigest()
 
 
-def verify_password(plain_password: str, hashed_password: str) -> bool:
-    return password_hasher.verify(plain_password, hashed_password)
+def hash_password(plain_password: str, *, pepper: str = "") -> str:
+    return password_hasher.hash(_apply_pepper(plain_password, pepper))
+
+
+def verify_password(plain_password: str, hashed_password: str, *, pepper: str = "") -> bool:
+    prepared = _apply_pepper(plain_password, pepper)
+    if password_hasher.verify(prepared, hashed_password):
+        return True
+    # Backward compatibility for accounts created before pepper configuration
+    if prepared != plain_password:
+        return password_hasher.verify(plain_password, hashed_password)
+    return False
+
+
+def verify_and_update_password(
+    plain_password: str, hashed_password: str, *, pepper: str = ""
+) -> tuple[bool, str | None]:
+    prepared = _apply_pepper(plain_password, pepper)
+    verified, updated = password_hasher.verify_and_update(prepared, hashed_password)
+    if verified:
+        return True, updated
+    if prepared != plain_password and password_hasher.verify(plain_password, hashed_password):
+        return True, hash_password(plain_password, pepper=pepper)
+    return False, None
 
 
 def generate_refresh_token() -> str:

@@ -16,6 +16,12 @@ from app.ai.pipeline import (
     run_grounded_chat_pipeline,
 )
 from app.core.config import Settings
+from app.core.crypto import (
+    decrypt_user_json,
+    decrypt_user_text,
+    encrypt_user_json,
+    encrypt_user_text,
+)
 from app.core.errors import AppError
 from app.core.logging import request_id_ctx
 from app.modules.audit.service import record_audit_event
@@ -78,6 +84,8 @@ async def _hydrate_message_items(
     *,
     messages: list[Message],
     fallback_language: str,
+    user_id: UUID,
+    settings: Settings,
 ) -> list[MessageItem]:
     all_verse_ids = list(
         {
@@ -126,13 +134,29 @@ async def _hydrate_message_items(
                 )
             )
 
+        plain_content = (
+            decrypt_user_text(
+                msg.content,
+                settings=settings,
+                user_id=user_id,
+                purpose="msg_content",
+            )
+            if msg.content
+            else ""
+        )
+        plain_payload = decrypt_user_json(
+            msg.structured_payload,
+            settings=settings,
+            user_id=user_id,
+            purpose="msg_payload",
+        )
         items.append(
             MessageItem(
                 id=msg.id,
                 conversation_id=msg.conversation_id,
                 role=msg.role,  # type: ignore[arg-type]
-                content=msg.content,
-                structured_payload=msg.structured_payload,
+                content=plain_content,
+                structured_payload=plain_payload,
                 scripture_references=refs,
                 language=msg.language,
                 status=msg.status,  # type: ignore[arg-type]
@@ -144,11 +168,32 @@ async def _hydrate_message_items(
     return items
 
 
+def _to_conversation_item(
+    conv: Conversation, *, settings: Settings
+) -> ConversationItem:
+    plain_title = decrypt_user_text(
+        conv.title,
+        settings=settings,
+        user_id=conv.user_id,
+        purpose="conv_title",
+    )
+    return ConversationItem(
+        id=conv.id,
+        title=plain_title,
+        status=conv.status,  # type: ignore[arg-type]
+        language=conv.language,
+        created_at=conv.created_at,
+        updated_at=conv.updated_at,
+        last_message_at=conv.last_message_at,
+    )
+
+
 async def create_conversation(
     db: AsyncSession,
     *,
     user: User,
     payload: CreateConversationRequest,
+    settings: Settings,
 ) -> ConversationItem:
     title = (
         payload.title.strip()
@@ -157,20 +202,26 @@ async def create_conversation(
     )
     conv = Conversation(
         user_id=user.id,
-        title=title,
+        title=encrypt_user_text(
+            title,
+            settings=settings,
+            user_id=user.id,
+            purpose="conv_title",
+        ),
         language=payload.language,
         status="active",
     )
     db.add(conv)
     await db.commit()
     await db.refresh(conv)
-    return ConversationItem.model_validate(conv)
+    return _to_conversation_item(conv, settings=settings)
 
 
 async def list_conversations(
     db: AsyncSession,
     *,
     user: User,
+    settings: Settings,
     limit: int = 30,
     offset: int = 0,
 ) -> PaginatedConversations:
@@ -193,7 +244,7 @@ async def list_conversations(
         )
     ).scalars().all()
     return PaginatedConversations(
-        items=[ConversationItem.model_validate(r) for r in rows],
+        items=[_to_conversation_item(r, settings=settings) for r in rows],
         total=total,
         limit=limit,
         offset=offset,
@@ -205,9 +256,10 @@ async def get_conversation(
     *,
     user: User,
     conversation_id: UUID,
+    settings: Settings,
 ) -> ConversationItem:
     conv = await _get_owned_conversation(db, conversation_id=conversation_id, user_id=user.id)
-    return ConversationItem.model_validate(conv)
+    return _to_conversation_item(conv, settings=settings)
 
 
 async def update_conversation(
@@ -216,15 +268,21 @@ async def update_conversation(
     user: User,
     conversation_id: UUID,
     payload: UpdateConversationRequest,
+    settings: Settings,
 ) -> ConversationItem:
     conv = await _get_owned_conversation(db, conversation_id=conversation_id, user_id=user.id)
     if payload.title is not None:
-        conv.title = payload.title
+        conv.title = encrypt_user_text(
+            payload.title,
+            settings=settings,
+            user_id=user.id,
+            purpose="conv_title",
+        )
     if payload.status is not None:
         conv.status = payload.status
     await db.commit()
     await db.refresh(conv)
-    return ConversationItem.model_validate(conv)
+    return _to_conversation_item(conv, settings=settings)
 
 
 async def delete_conversation(
@@ -232,6 +290,7 @@ async def delete_conversation(
     *,
     user: User,
     conversation_id: UUID,
+    settings: Settings,
 ) -> None:
     conv = await _get_owned_conversation(db, conversation_id=conversation_id, user_id=user.id)
     await record_audit_event(
@@ -240,6 +299,7 @@ async def delete_conversation(
         action="conversations.deleted",
         target_type="conversation",
         target_id=str(conv.id),
+        settings=settings,
     )
     await db.delete(conv)
     await db.commit()
@@ -250,6 +310,7 @@ async def list_messages(
     *,
     user: User,
     conversation_id: UUID,
+    settings: Settings,
     limit: int = 50,
     offset: int = 0,
 ) -> PaginatedMessages:
@@ -271,7 +332,13 @@ async def list_messages(
             .limit(limit)
         )
     ).scalars().all()
-    items = await _hydrate_message_items(db, messages=list(rows), fallback_language=conv.language)
+    items = await _hydrate_message_items(
+        db,
+        messages=list(rows),
+        fallback_language=conv.language,
+        user_id=user.id,
+        settings=settings,
+    )
     return PaginatedMessages(items=items, total=total, limit=limit, offset=offset)
 
 
@@ -303,7 +370,18 @@ async def _prepare_turn(
         )
     ).scalars().all()
     recent_context = [
-        ChatTurnContext(role=m.role, content=m.content) for m in reversed(recent_rows)
+        ChatTurnContext(
+            role=m.role,
+            content=decrypt_user_text(
+                m.content,
+                settings=settings,
+                user_id=user.id,
+                purpose="msg_content",
+            )
+            if m.content
+            else "",
+        )
+        for m in reversed(recent_rows)
     ]
 
     summary_row = (
@@ -311,16 +389,38 @@ async def _prepare_turn(
             select(ConversationSummary).where(ConversationSummary.conversation_id == conv.id)
         )
     ).scalar_one_or_none()
-    summary_text = summary_row.summary if summary_row else None
+    summary_text = (
+        decrypt_user_text(
+            summary_row.summary,
+            settings=settings,
+            user_id=user.id,
+            purpose="conv_summary",
+        )
+        if summary_row
+        else None
+    )
 
-    if conv.title == DEFAULT_CONVERSATION_TITLE:
-        conv.title = _derive_title(payload.content)
+    current_title = decrypt_user_text(
+        conv.title, settings=settings, user_id=user.id, purpose="conv_title"
+    )
+    if current_title == DEFAULT_CONVERSATION_TITLE:
+        conv.title = encrypt_user_text(
+            _derive_title(payload.content),
+            settings=settings,
+            user_id=user.id,
+            purpose="conv_title",
+        )
 
     now = datetime.now(UTC)
     user_msg = Message(
         conversation_id=conv.id,
         role="user",
-        content=payload.content,
+        content=encrypt_user_text(
+            payload.content,
+            settings=settings,
+            user_id=user.id,
+            purpose="msg_content",
+        ),
         language=effective_lang,
         status="completed",
         created_at=now,
@@ -350,8 +450,18 @@ async def _finalize_assistant_success(
     result: GroundedAssistantResult,
     settings: Settings,
 ) -> MessageItem:
-    assistant_msg.content = result.to_display_markdown()
-    assistant_msg.structured_payload = result.model_dump(mode="json")
+    assistant_msg.content = encrypt_user_text(
+        result.to_display_markdown(),
+        settings=settings,
+        user_id=conv.user_id,
+        purpose="msg_content",
+    )
+    assistant_msg.structured_payload = encrypt_user_json(
+        result.model_dump(mode="json"),
+        settings=settings,
+        user_id=conv.user_id,
+        purpose="msg_payload",
+    )
     assistant_msg.status = "completed"
     assistant_msg.model_version = result.model_version
     assistant_msg.prompt_version = result.prompt_version
@@ -380,10 +490,22 @@ async def _finalize_assistant_success(
     ).scalars().all()
     if len(completed_msgs) > settings.conversation_context_window:
         older = completed_msgs[: -settings.conversation_context_window]
-        summary_lines = [
-            f"{m.role}: {' '.join(m.content.split())[:140]}" for m in older[-6:]
-        ]
+        summary_lines = []
+        for m in older[-6:]:
+            plain_msg = decrypt_user_text(
+                m.content,
+                settings=settings,
+                user_id=conv.user_id,
+                purpose="msg_content",
+            )
+            summary_lines.append(f"{m.role}: {' '.join(plain_msg.split())[:140]}")
         summary_text = " | ".join(summary_lines)
+        encrypted_summary = encrypt_user_text(
+            summary_text,
+            settings=settings,
+            user_id=conv.user_id,
+            purpose="conv_summary",
+        )
         existing_sum = (
             await db.execute(
                 select(ConversationSummary).where(
@@ -395,12 +517,12 @@ async def _finalize_assistant_success(
             db.add(
                 ConversationSummary(
                     conversation_id=conv.id,
-                    summary=summary_text,
+                    summary=encrypted_summary,
                     through_message_id=older[-1].id,
                 )
             )
         else:
-            existing_sum.summary = summary_text
+            existing_sum.summary = encrypted_summary
             existing_sum.through_message_id = older[-1].id
 
     await db.commit()
@@ -411,7 +533,15 @@ async def _finalize_assistant_success(
             .options(selectinload(Message.sources))
         )
     ).scalar_one()
-    return (await _hydrate_message_items(db, messages=[loaded], fallback_language=conv.language))[0]
+    return (
+        await _hydrate_message_items(
+            db,
+            messages=[loaded],
+            fallback_language=conv.language,
+            user_id=conv.user_id,
+            settings=settings,
+        )
+    )[0]
 
 
 async def _mark_assistant_failed(db: AsyncSession, *, assistant_msg: Message, reason: str) -> None:
@@ -490,12 +620,18 @@ async def stream_message_sse(
         settings=settings,
     )
 
+    plain_conv_title = decrypt_user_text(
+        conv.title,
+        settings=settings,
+        user_id=user.id,
+        purpose="conv_title",
+    )
     yield _sse_event(
         "meta",
         {
             "user_message_id": str(user_msg.id),
             "assistant_message_id": str(assistant_msg.id),
-            "conversation_title": conv.title,
+            "conversation_title": plain_conv_title,
             "request_id": request_id_ctx.get(),
         },
     )

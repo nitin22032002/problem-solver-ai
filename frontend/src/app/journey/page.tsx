@@ -6,6 +6,11 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { ToggleSwitch } from "@/components/ui/ToggleSwitch";
 import { useAuth } from "@/features/auth/AuthContext";
 import { ApiClientError, apiClient } from "@/lib/api";
+import {
+  isClientSealed,
+  sealClientSecret,
+  unsealClientSecret,
+} from "@/lib/cryptoVault";
 import type {
   BookmarkItem,
   MemoryType,
@@ -28,6 +33,9 @@ export default function JourneyPage() {
 
   const [memoryType, setMemoryType] = useState<MemoryType>("goal");
   const [memoryContent, setMemoryContent] = useState("");
+  const [sealWithVault, setSealWithVault] = useState(false);
+  const [vaultPassphrase, setVaultPassphrase] = useState("");
+  const [unsealedMap, setUnsealedMap] = useState<Record<string, string>>({});
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editingText, setEditingText] = useState("");
 
@@ -132,17 +140,26 @@ export default function JourneyPage() {
     setError(null);
     setNotice(null);
     try {
+      const finalContent = sealWithVault
+        ? await sealClientSecret(cleaned, vaultPassphrase)
+        : cleaned;
       const created = await apiClient.createMemory({
         memory_type: memoryType,
-        content: cleaned,
+        content: finalContent,
         user_approved: true,
       });
       setMemories((prev) => [created, ...prev]);
       setMemoryContent("");
-      setNotice("Saved approved personal memory.");
+      setNotice(
+        sealWithVault
+          ? "Saved browser-encrypted (zero-knowledge e2ee:v1) note."
+          : "Saved approved personal memory.",
+      );
     } catch (err) {
       setError(
-        err instanceof ApiClientError ? err.message : "Could not save memory.",
+        err instanceof ApiClientError || err instanceof Error
+          ? err.message
+          : "Could not save memory.",
       );
     } finally {
       setBusy(false);
@@ -299,34 +316,87 @@ export default function JourneyPage() {
           </div>
         </div>
 
-        <form onSubmit={(e) => void handleCreateMemory(e)} className="grid gap-3 sm:grid-cols-[190px_minmax(0,1fr)_auto]">
-          <select
-            suppressHydrationWarning
-            value={memoryType}
-            onChange={(e) => setMemoryType(e.target.value as MemoryType)}
-            className="rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-medium text-slate-800 focus:border-amber-600 focus:outline-none"
-          >
-            <option value="goal">Goal</option>
-            <option value="preference">Preference</option>
-            <option value="ongoing_context">Ongoing Context</option>
-          </select>
-          <input
-            type="text"
-            suppressHydrationWarning
-            value={memoryContent}
-            onChange={(e) => setMemoryContent(e.target.value)}
-            placeholder="e.g. Preparing for exams calmly while balancing family responsibilities"
-            maxLength={500}
-            className="rounded-xl border border-stone-300 px-3.5 py-2 text-xs text-slate-900 focus:border-amber-600 focus:outline-none"
-          />
-          <button
-            type="submit"
-            suppressHydrationWarning
-            disabled={busy || !memoryContent.trim()}
-            className="rounded-xl bg-amber-700 px-4 py-2 text-xs font-semibold text-white hover:bg-amber-800 disabled:opacity-50"
-          >
-            Add Memory
-          </button>
+        <form onSubmit={(e) => void handleCreateMemory(e)} className="space-y-2.5">
+          <div className="grid gap-3 sm:grid-cols-[190px_minmax(0,1fr)_auto]">
+            <select
+              suppressHydrationWarning
+              value={memoryType}
+              onChange={(e) => setMemoryType(e.target.value as MemoryType)}
+              className="rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-medium text-slate-800 focus:border-amber-600 focus:outline-none"
+            >
+              <option value="goal">Goal</option>
+              <option value="preference">Preference</option>
+              <option value="ongoing_context">Ongoing Context</option>
+            </select>
+            <input
+              type="text"
+              suppressHydrationWarning
+              value={memoryContent}
+              onChange={(e) => setMemoryContent(e.target.value)}
+              placeholder="e.g. Preparing for exams calmly while balancing family responsibilities"
+              maxLength={500}
+              className="rounded-xl border border-stone-300 px-3.5 py-2 text-xs text-slate-900 focus:border-amber-600 focus:outline-none"
+            />
+            <button
+              type="submit"
+              suppressHydrationWarning
+              disabled={busy || !memoryContent.trim()}
+              className="rounded-xl bg-amber-700 px-4 py-2 text-xs font-semibold text-white hover:bg-amber-800 disabled:opacity-50"
+            >
+              Add Memory
+            </button>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600">
+            <label className="inline-flex items-center gap-2 font-medium">
+              <input
+                type="checkbox"
+                suppressHydrationWarning
+                checked={sealWithVault}
+                onChange={(e) => setSealWithVault(e.target.checked)}
+                className="rounded border-stone-300 accent-amber-700"
+              />
+              <span>Lock in Browser Vault (Zero-Knowledge E2EE, excluded from AI prompts)</span>
+            </label>
+            {(sealWithVault || memories.some((m) => isClientSealed(m.content))) && (
+              <div className="flex items-center gap-2">
+                <input
+                  type="password"
+                  suppressHydrationWarning
+                  value={vaultPassphrase}
+                  onChange={(e) => setVaultPassphrase(e.target.value)}
+                  placeholder="Vault passphrase (min 6 chars)…"
+                  className="rounded-lg border border-stone-300 px-2.5 py-1 text-xs text-slate-900 focus:border-amber-600 focus:outline-none"
+                />
+                {memories.some((m) => isClientSealed(m.content)) && (
+                  <button
+                    type="button"
+                    suppressHydrationWarning
+                    onClick={async () => {
+                      setError(null);
+                      const next: Record<string, string> = {};
+                      try {
+                        for (const m of memories) {
+                          if (isClientSealed(m.content)) {
+                            next[m.id] = await unsealClientSecret(
+                              m.content,
+                              vaultPassphrase,
+                            );
+                          }
+                        }
+                        setUnsealedMap(next);
+                        setNotice("Unlocked sealed browser-vault memories.");
+                      } catch {
+                        setError("Incorrect vault passphrase for one or more sealed memories.");
+                      }
+                    }}
+                    className="rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 font-semibold text-amber-900 hover:bg-amber-100"
+                  >
+                    Unlock Sealed
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
         </form>
 
         <div className="space-y-2.5">
@@ -424,7 +494,11 @@ export default function JourneyPage() {
                     </button>
                   </form>
                 ) : (
-                  <p className="mt-2 text-sm text-slate-800">{mem.content}</p>
+                  <p className="mt-2 text-sm text-slate-800">
+                    {isClientSealed(mem.content)
+                      ? unsealedMap[mem.id] || "🔒 Sealed in Browser Vault (enter passphrase and click Unlock Sealed)"
+                      : mem.content}
+                  </p>
                 )}
               </div>
             ))

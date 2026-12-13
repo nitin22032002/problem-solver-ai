@@ -16,3 +16,5 @@ This directory holds SQL migrations and database documentation for **PostgreSQL 
 - `migrations/0003_conversations.sql`: `conversations`, `messages`, `message_sources`, `conversation_summaries`.
 
 - `migrations/0004_lessons_bookmarks_memory.sql`: `daily_lessons`, `lesson_progress`, `bookmarks`, `user_memories`.
+
+- `migrations/0005_security_encryption.sql`: Widens `conversations.title` to `TEXT` for per-user AES-256-GCM ciphertext storage.

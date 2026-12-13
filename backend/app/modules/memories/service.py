@@ -7,6 +7,7 @@ from sqlalchemy import delete, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import Settings
+from app.core.crypto import decrypt_user_text, encrypt_user_text
 from app.core.errors import AppError
 from app.modules.audit.service import record_audit_event
 from app.modules.auth.models import User
@@ -53,7 +54,28 @@ async def _get_owned_memory(
     return mem
 
 
-async def list_memories(db: AsyncSession, *, user: User) -> list[UserMemoryItem]:
+def _to_memory_item(row: UserMemory, *, settings: Settings) -> UserMemoryItem:
+    plain_content = decrypt_user_text(
+        row.content,
+        settings=settings,
+        user_id=row.user_id,
+        purpose="user_memory",
+    )
+    return UserMemoryItem(
+        id=row.id,
+        memory_type=row.memory_type,  # type: ignore[arg-type]
+        content=plain_content,
+        source_conversation_id=row.source_conversation_id,
+        user_approved=row.user_approved,
+        expires_at=row.expires_at,
+        created_at=row.created_at,
+        updated_at=row.updated_at,
+    )
+
+
+async def list_memories(
+    db: AsyncSession, *, user: User, settings: Settings
+) -> list[UserMemoryItem]:
     rows = (
         await db.execute(
             select(UserMemory)
@@ -61,7 +83,7 @@ async def list_memories(db: AsyncSession, *, user: User) -> list[UserMemoryItem]
             .order_by(UserMemory.updated_at.desc(), UserMemory.created_at.desc())
         )
     ).scalars().all()
-    return [UserMemoryItem.model_validate(row) for row in rows]
+    return [_to_memory_item(row, settings=settings) for row in rows]
 
 
 async def create_memory(
@@ -93,10 +115,20 @@ async def create_memory(
         if payload.user_approved is not None
         else (not settings.memory_require_user_approval or payload.source_conversation_id is None)
     )
+    stored_content = (
+        payload.content
+        if payload.content.startswith("e2ee:v1:")
+        else encrypt_user_text(
+            payload.content,
+            settings=settings,
+            user_id=user.id,
+            purpose="user_memory",
+        )
+    )
     mem = UserMemory(
         user_id=user.id,
         memory_type=payload.memory_type,
-        content=payload.content,
+        content=stored_content,
         source_conversation_id=payload.source_conversation_id,
         user_approved=approved,
         expires_at=payload.expires_at,
@@ -110,11 +142,12 @@ async def create_memory(
         target_type="user_memory",
         target_id=str(mem.id),
         metadata={"memory_type": mem.memory_type, "user_approved": mem.user_approved},
+        settings=settings,
     )
     await db.commit()
     await db.refresh(mem)
     await _clear_memory_cache(redis_client, user.id)
-    return UserMemoryItem.model_validate(mem)
+    return _to_memory_item(mem, settings=settings)
 
 
 async def update_memory(
@@ -123,13 +156,23 @@ async def update_memory(
     user: User,
     memory_id: UUID,
     payload: UpdateMemoryRequest,
+    settings: Settings,
     redis_client: Any | None = None,
 ) -> UserMemoryItem:
     mem = await _get_owned_memory(db, user_id=user.id, memory_id=memory_id)
     if payload.memory_type is not None:
         mem.memory_type = payload.memory_type
     if payload.content is not None:
-        mem.content = payload.content
+        mem.content = (
+            payload.content
+            if payload.content.startswith("e2ee:v1:")
+            else encrypt_user_text(
+                payload.content,
+                settings=settings,
+                user_id=user.id,
+                purpose="user_memory",
+            )
+        )
     if payload.user_approved is not None:
         mem.user_approved = payload.user_approved
     if payload.expires_at is not None:
@@ -142,11 +185,12 @@ async def update_memory(
         target_type="user_memory",
         target_id=str(mem.id),
         metadata={"user_approved": mem.user_approved},
+        settings=settings,
     )
     await db.commit()
     await db.refresh(mem)
     await _clear_memory_cache(redis_client, user.id)
-    return UserMemoryItem.model_validate(mem)
+    return _to_memory_item(mem, settings=settings)
 
 
 async def delete_memory(
@@ -232,4 +276,16 @@ async def get_approved_prompt_memories(
             .limit(settings.memory_prompt_limit)
         )
     ).scalars().all()
-    return [f"[{m.memory_type}] {m.content}" for m in rows]
+    result: list[str] = []
+    for m in rows:
+        plain = decrypt_user_text(
+            m.content,
+            settings=settings,
+            user_id=user_id,
+            purpose="user_memory",
+        )
+        # Client-sealed e2ee memories stay strictly unreadable by server/LLM
+        if plain.startswith("e2ee:v1:"):
+            continue
+        result.append(f"[{m.memory_type}] {plain}")
+    return result

@@ -28,7 +28,7 @@ class Conversation(Base):
     user_id: Mapped[UUID] = mapped_column(
         Uuid, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
     )
-    title: Mapped[str] = mapped_column(String(200), nullable=False, default="New Reflection")
+    title: Mapped[str] = mapped_column(Text, nullable=False, default="New Reflection")
     status: Mapped[str] = mapped_column(String(24), nullable=False, default="active")
     language: Mapped[str] = mapped_column(String(16), nullable=False, default="en")
     created_at: Mapped[datetime] = mapped_column(

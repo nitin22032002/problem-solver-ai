@@ -484,3 +484,9 @@ export interface AdminCreateLessonPayload {
   reflection_question: string;
   status?: LessonStatus;
 }
+
+
+export interface ChangePasswordPayload {
+  current_password: string;
+  new_password: string;
+}

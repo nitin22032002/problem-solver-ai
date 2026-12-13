@@ -11,6 +11,11 @@ import {
   streamConversationMessage,
   tokenStorage,
 } from "@/lib/api";
+import {
+  isClientSealed,
+  sealClientSecret,
+  unsealClientSecret,
+} from "@/lib/cryptoVault";
 
 describe("apiClient & token refresh", () => {
   beforeEach(() => {
@@ -314,5 +319,52 @@ describe("apiClient & token refresh", () => {
       process.env.NEXT_PUBLIC_API_BASE_URL = "https://custom.example.com/api/v1/";
       expect(getApiBaseUrl()).toBe("https://custom.example.com/api/v1");
     });
+  });
+
+  it("seals and unseals zero-knowledge client vault notes via WebCrypto", async () => {
+    const secretNote = "Private exam anxiety reflection";
+    const sealed = await sealClientSecret(secretNote, "my-secret-pass-2026");
+
+    expect(isClientSealed(sealed)).toBe(true);
+    expect(sealed).not.toContain("Private exam");
+
+    const decrypted = await unsealClientSecret(sealed, "my-secret-pass-2026");
+    expect(decrypted).toBe(secretNote);
+
+    await expect(
+      unsealClientSecret(sealed, "wrong-passphrase"),
+    ).rejects.toThrow();
+  });
+
+  it("rotates tokens cleanly when changing password", async () => {
+    tokenStorage.setTokens("old_acc", "old_ref");
+    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+      new Response(
+        JSON.stringify({
+          access_token: "new_acc",
+          refresh_token: "new_ref",
+          token_type: "bearer",
+          expires_in: 900,
+          user: {
+            id: "u1",
+            username: "arjuna",
+            email: null,
+            display_name: "Arjuna",
+            role: "user",
+            status: "active",
+            created_at: "2026-12-13T00:00:00Z",
+          },
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } },
+      ),
+    );
+
+    const res = await apiClient.changePassword({
+      current_password: "OldPassword123!",
+      new_password: "NewPassword456!",
+    });
+    expect(res.access_token).toBe("new_acc");
+    expect(tokenStorage.getAccessToken()).toBe("new_acc");
+    expect(tokenStorage.getRefreshToken()).toBe("new_ref");
   });
 });

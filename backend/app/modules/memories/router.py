@@ -30,8 +30,9 @@ router = APIRouter(prefix="/users/me", tags=["Memories"])
 async def get_my_memories(
     current_user: Annotated[User, Depends(get_current_user)],
     db: Annotated[AsyncSession, Depends(get_db)],
+    settings: Annotated[Settings, Depends(get_settings)],
 ) -> list[UserMemoryItem]:
-    return await list_memories(db, user=current_user)
+    return await list_memories(db, user=current_user, settings=settings)
 
 
 @router.post("/memories", response_model=UserMemoryItem, status_code=status.HTTP_201_CREATED)
@@ -58,12 +59,14 @@ async def patch_my_memory(
     request: Request,
     current_user: Annotated[User, Depends(get_current_user)],
     db: Annotated[AsyncSession, Depends(get_db)],
+    settings: Annotated[Settings, Depends(get_settings)],
 ) -> UserMemoryItem:
     return await update_memory(
         db,
         user=current_user,
         memory_id=memory_id,
         payload=payload,
+        settings=settings,
         redis_client=get_redis_from_request(request),
     )
 

@@ -10,6 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.core.config import Settings
+from app.core.crypto import decrypt_user_text, encrypt_user_text
 from app.core.errors import AppError
 from app.modules.audit.service import record_audit_event
 from app.modules.auth.models import User
@@ -483,6 +484,7 @@ async def list_bookmarks(
     db: AsyncSession,
     *,
     user: User,
+    settings: Settings,
     preferred_language: str = "en",
 ) -> list[BookmarkItem]:
     rows = (
@@ -503,6 +505,16 @@ async def list_bookmarks(
         if row.verse is None:
             continue
         vp = _format_verse_payload(row.verse, preferred_language)
+        plain_note = (
+            decrypt_user_text(
+                row.note,
+                settings=settings,
+                user_id=user.id,
+                purpose="bookmark_note",
+            )
+            if row.note
+            else None
+        )
         items.append(
             BookmarkItem(
                 id=row.id,
@@ -513,7 +525,7 @@ async def list_bookmarks(
                 transliteration=vp.transliteration,
                 translation=vp.translation,
                 translation_source=vp.translation_source,
-                note=row.note,
+                note=plain_note,
                 created_at=row.created_at,
             )
         )
@@ -525,6 +537,7 @@ async def upsert_bookmark(
     *,
     user: User,
     payload: CreateBookmarkRequest,
+    settings: Settings,
     preferred_language: str = "en",
 ) -> BookmarkItem:
     verse = (
@@ -544,20 +557,41 @@ async def upsert_bookmark(
             status_code=status.HTTP_404_NOT_FOUND,
         )
 
+    encrypted_note = (
+        encrypt_user_text(
+            payload.note,
+            settings=settings,
+            user_id=user.id,
+            purpose="bookmark_note",
+        )
+        if payload.note is not None
+        else None
+    )
+
     existing = (
         await db.execute(
             select(Bookmark).where(Bookmark.user_id == user.id, Bookmark.verse_id == verse.id)
         )
     ).scalar_one_or_none()
     if existing is None:
-        existing = Bookmark(user_id=user.id, verse_id=verse.id, note=payload.note)
+        existing = Bookmark(user_id=user.id, verse_id=verse.id, note=encrypted_note)
         db.add(existing)
     elif payload.note is not None:
-        existing.note = payload.note
+        existing.note = encrypted_note
 
     await db.commit()
     await db.refresh(existing)
     vp = _format_verse_payload(verse, preferred_language)
+    plain_note = (
+        decrypt_user_text(
+            existing.note,
+            settings=settings,
+            user_id=user.id,
+            purpose="bookmark_note",
+        )
+        if existing.note
+        else None
+    )
     return BookmarkItem(
         id=existing.id,
         verse_id=verse.id,
@@ -567,7 +601,7 @@ async def upsert_bookmark(
         transliteration=vp.transliteration,
         translation=vp.translation,
         translation_source=vp.translation_source,
-        note=existing.note,
+        note=plain_note,
         created_at=existing.created_at,
     )
 

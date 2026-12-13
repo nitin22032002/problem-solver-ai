@@ -8,6 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import Settings, get_settings
+from app.core.crypto import pseudonymize_tracking_value
 from app.core.database import get_db
 from app.core.errors import AppError
 from app.core.rate_limit import client_ip, rate_limiter
@@ -26,9 +27,12 @@ async def enforce_auth_rate_limit(
     settings: Annotated[Settings, Depends(get_settings)],
 ) -> None:
     redis_client = get_redis_from_request(request)
+    ip_hash = pseudonymize_tracking_value(
+        client_ip(request), settings=settings, namespace="rate_limit_auth"
+    )
     await rate_limiter.check(
         redis_client=redis_client,
-        key=f"auth:{client_ip(request)}",
+        key=f"auth:{ip_hash}",
         limit=settings.rate_limit_auth_per_minute,
         window_seconds=60,
     )
@@ -39,9 +43,12 @@ async def enforce_chat_rate_limit(
     settings: Annotated[Settings, Depends(get_settings)],
 ) -> None:
     redis_client = get_redis_from_request(request)
+    ip_hash = pseudonymize_tracking_value(
+        client_ip(request), settings=settings, namespace="rate_limit_chat"
+    )
     await rate_limiter.check(
         redis_client=redis_client,
-        key=f"chat:{client_ip(request)}",
+        key=f"chat:{ip_hash}",
         limit=settings.rate_limit_chat_per_minute,
         window_seconds=60,
     )

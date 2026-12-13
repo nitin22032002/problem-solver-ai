@@ -100,7 +100,9 @@ async def read_my_bookmarks(
         await db.execute(select(UserPreferences).where(UserPreferences.user_id == current_user.id))
     ).scalar_one_or_none()
     lang = prefs.preferred_language if prefs else settings.default_language
-    return await list_bookmarks(db, user=current_user, preferred_language=lang)
+    return await list_bookmarks(
+        db, user=current_user, settings=settings, preferred_language=lang
+    )
 
 
 @router.post(
@@ -118,7 +120,13 @@ async def create_my_bookmark(
         await db.execute(select(UserPreferences).where(UserPreferences.user_id == current_user.id))
     ).scalar_one_or_none()
     lang = prefs.preferred_language if prefs else settings.default_language
-    return await upsert_bookmark(db, user=current_user, payload=payload, preferred_language=lang)
+    return await upsert_bookmark(
+        db,
+        user=current_user,
+        payload=payload,
+        settings=settings,
+        preferred_language=lang,
+    )
 
 
 @router.delete("/users/me/bookmarks/{verse_id}", status_code=status.HTTP_204_NO_CONTENT)

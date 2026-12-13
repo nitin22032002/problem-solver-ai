@@ -13,11 +13,17 @@ from app.core.security import (
     generate_refresh_token,
     hash_password,
     hash_refresh_token,
+    verify_password,
 )
 from app.modules.audit.service import record_audit_event
 from app.modules.auth.models import RefreshToken, User
 from app.modules.auth.provider import get_auth_provider
-from app.modules.auth.schemas import AuthTokenResponse, LoginRequest, RegisterRequest
+from app.modules.auth.schemas import (
+    AuthTokenResponse,
+    ChangePasswordRequest,
+    LoginRequest,
+    RegisterRequest,
+)
 from app.modules.users.models import UserPreferences
 from app.modules.users.schemas import UserProfile
 
@@ -87,7 +93,7 @@ async def register_user(
     user = User(
         username=payload.username.strip(),
         email=normalized_email,
-        password_hash=hash_password(payload.password),
+        password_hash=hash_password(payload.password, pepper=settings.password_pepper),
         auth_provider=provider.provider_name,
         display_name=payload.display_name.strip(),
         role="user",
@@ -239,3 +245,51 @@ async def logout_user(
             target_id=str(user_id),
         )
         await db.commit()
+
+
+async def change_password(
+    db: AsyncSession,
+    *,
+    user: User,
+    payload: ChangePasswordRequest,
+    settings: Settings,
+) -> AuthTokenResponse:
+    if not user.password_hash or not verify_password(
+        payload.current_password,
+        user.password_hash,
+        pepper=settings.password_pepper,
+    ):
+        raise AppError(
+            code="invalid_current_password",
+            message="Current password is incorrect.",
+            status_code=status.HTTP_401_UNAUTHORIZED,
+        )
+
+    if payload.current_password == payload.new_password:
+        raise AppError(
+            code="password_reuse_forbidden",
+            message="New password must be different from your current password.",
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+        )
+
+    now = datetime.now(UTC)
+    user.password_hash = hash_password(payload.new_password, pepper=settings.password_pepper)
+    await db.execute(
+        update(RefreshToken)
+        .where(RefreshToken.user_id == user.id, RefreshToken.revoked_at.is_(None))
+        .values(revoked_at=now)
+    )
+    tokens = await _issue_session_tokens(db, user=user, settings=settings)
+    await record_audit_event(
+        db,
+        actor_user_id=user.id,
+        action="auth.password_changed",
+        target_type="user",
+        target_id=str(user.id),
+        metadata={"sessions_revoked": True},
+        settings=settings,
+    )
+    await db.commit()
+    await db.refresh(user)
+    tokens.user = UserProfile.model_validate(user)
+    return tokens

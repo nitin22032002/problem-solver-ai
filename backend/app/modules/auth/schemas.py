@@ -49,6 +49,18 @@ class RefreshRequest(BaseModel):
     refresh_token: str = Field(min_length=16, max_length=512)
 
 
+class ChangePasswordRequest(BaseModel):
+    current_password: str = Field(min_length=1, max_length=128)
+    new_password: str = Field(min_length=8, max_length=128)
+
+    @field_validator("new_password")
+    @classmethod
+    def check_new_password(cls, v: str) -> str:
+        if not v.strip() or len(v) < 8:
+            raise ValueError("new_password must be at least 8 non-space characters")
+        return v
+
+
 class AuthTokenResponse(BaseModel):
     access_token: str
     refresh_token: str
