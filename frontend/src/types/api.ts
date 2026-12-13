@@ -253,6 +253,12 @@ export interface ScriptureReferenceCard {
 }
 
 export interface MessageStructuredPayload {
+  acknowledgement?: string;
+  understanding?: string;
+  teaching?: string;
+  practical_guidance?: string[];
+  reflection_question?: string | null;
+  abstained_from_citation?: boolean;
   summary?: string;
   reflection?: string;
   action_step?: string;

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { KrishnaAvatar } from "@/components/KrishnaAvatar";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { useAuth } from "@/features/auth/AuthContext";
 import { ApiClientError, apiClient, streamConversationMessage } from "@/lib/api";
@@ -19,7 +20,7 @@ const STARTER_PROMPTS = [
   "I feel overwhelmed by expectations and fear of failure.",
   "What does Bhagavad Gita 2.47 teach about duty and outcomes?",
   "How can I steady a restless or anxious mind?",
-  "Why does Krishna emphasize equanimity in Chapter 2?",
+  "Why should I keep doing good even if others respond poorly?",
 ];
 
 const SUPPORTED_LANGS: PreferredLanguage[] = ["en", "hi", "hinglish", "sa"];
@@ -29,6 +30,43 @@ function normalizeLang(lang?: string | null): PreferredLanguage {
     return lang as PreferredLanguage;
   }
   return "en";
+}
+
+function stripMarkdown(raw: string): string {
+  return raw
+    .replace(/\*\*(.*?)\*\*/g, "$1")
+    .replace(/__(.*?)__/g, "$1")
+    .replace(/\*\*/g, "")
+    .replace(/^#{1,4}\s+/gm, "")
+    .trim();
+}
+
+function parseLegacyContent(rawContent: string): {
+  lead: string;
+  steps: string[];
+  reflect: string | null;
+} {
+  const cleaned = stripMarkdown(rawContent);
+  let lead = cleaned;
+  let steps: string[] = [];
+  let reflect: string | null = null;
+
+  const reflectSplit = cleaned.split(/\n+Reflect:\s*/i);
+  if (reflectSplit.length > 1) {
+    lead = reflectSplit[0].trim();
+    reflect = reflectSplit.slice(1).join(" ").trim();
+  }
+
+  const stepsSplit = lead.split(/\n+Practical Steps:\s*\n?/i);
+  if (stepsSplit.length > 1) {
+    lead = stepsSplit[0].trim();
+    steps = stepsSplit[1]
+      .split("\n")
+      .map((line) => line.replace(/^[-•*]\s*/, "").trim())
+      .filter(Boolean);
+  }
+
+  return { lead, steps, reflect };
 }
 
 export function ConversationWorkspace() {
@@ -48,6 +86,9 @@ export function ConversationWorkspace() {
   const [streamingCitations, setStreamingCitations] = useState<ScriptureReferenceCard[]>([]);
   const [streamingSafety, setStreamingSafety] = useState<SafetyAssessment | null>(null);
 
+  const [expandedVerses, setExpandedVerses] = useState<Record<string, boolean>>({});
+  const [checkedSteps, setCheckedSteps] = useState<Record<string, boolean>>({});
+
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [failedPrompt, setFailedPrompt] = useState<string | null>(null);
 
@@ -55,7 +96,8 @@ export function ConversationWorkspace() {
   const [editingTitle, setEditingTitle] = useState("");
 
   const abortRef = useRef<AbortController | null>(null);
-  const endOfMessagesRef = useRef<HTMLDivElement>(null);
+  const messagesScrollRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     if (preferences?.preferred_language) {
@@ -120,7 +162,10 @@ export function ConversationWorkspace() {
   }, [activeId, user, loadMessages, conversations]);
 
   useEffect(() => {
-    endOfMessagesRef.current?.scrollIntoView({ behavior: "smooth" });
+    const el = messagesScrollRef.current;
+    if (el) {
+      el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+    }
   }, [messages.length, streamingText]);
 
   const handleNewConversation = async () => {
@@ -233,8 +278,9 @@ export function ConversationWorkspace() {
             );
           },
           onDelta: (delta) => {
+            const cleanDelta = stripMarkdown(delta.text);
             setStreamingText((prev) =>
-              prev ? `${prev}\n\n${delta.text}` : delta.text,
+              prev ? `${prev} ${cleanDelta}` : cleanDelta,
             );
           },
           onCitations: (cit) => {
@@ -245,10 +291,9 @@ export function ConversationWorkspace() {
           },
           onDone: (doneEvent) => {
             receivedDone = true;
-            setMessages((prev) => {
-              const filtered = prev.filter((m) => m.id !== optimisticUserMessage.id);
-              return filtered;
-            });
+            setMessages((prev) =>
+              prev.filter((m) => m.id !== optimisticUserMessage.id),
+            );
             void loadMessages(targetId!);
             void loadConversations();
             if (doneEvent.message.status === "failed") {
@@ -295,6 +340,19 @@ export function ConversationWorkspace() {
     abortRef.current?.abort();
   };
 
+  const toggleVerseExpand = (key: string) => {
+    setExpandedVerses((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const toggleStepDone = (key: string) => {
+    setCheckedSteps((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const handleReplyToReflection = (question: string) => {
+    setInput(`Reflecting on "${question}": `);
+    inputRef.current?.focus();
+  };
+
   if (authLoading) {
     return (
       <div className="rounded-2xl border border-stone-200 bg-white p-8 text-center text-sm text-slate-500">
@@ -306,9 +364,12 @@ export function ConversationWorkspace() {
   if (!user) {
     return (
       <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-6 sm:p-8">
-        <span className="inline-flex rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">
-          AI Guidance Grounded in Scripture
-        </span>
+        <div className="flex items-center gap-2.5">
+          <KrishnaAvatar size="sm" />
+          <span className="inline-flex rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">
+            Krishna AI · Grounded in Bhagavad Gita
+          </span>
+        </div>
         <h2 className="mt-3 font-serif text-xl font-bold text-slate-900">
           Sign in for multi-turn persistent conversations
         </h2>
@@ -337,12 +398,15 @@ export function ConversationWorkspace() {
   const activeConversation = conversations.find((c) => c.id === activeId) ?? null;
 
   return (
-    <div className="space-y-4">
-      <div className="rounded-xl border border-amber-200/80 bg-amber-50/70 px-4 py-2.5 text-xs text-amber-950">
-        <span className="font-semibold">AI Transparency Notice:</span> Responses are generated by an AI reflection assistant grounded in verified Bhagavad Gita verses — not a divine voice, medical authority, or human counselor.
+    <div className="space-y-3">
+      <div className="flex items-center gap-2.5 rounded-xl border border-amber-200/80 bg-amber-50/70 px-4 py-2 text-xs text-amber-950">
+        <KrishnaAvatar size="sm" />
+        <span>
+          <span className="font-semibold">Krishna AI Notice:</span> Guidance is generated by an AI reflection assistant grounded in verified Bhagavad Gita verses — not a divine voice or human counselor.
+        </span>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[290px_minmax(0,1fr)]">
+      <div className="grid gap-5 lg:grid-cols-[270px_minmax(0,1fr)]">
         {/* Sidebar */}
         <aside className="flex flex-col rounded-2xl border border-stone-200 bg-white p-4 shadow-xs">
           <div className="flex items-center justify-between gap-2">
@@ -358,7 +422,7 @@ export function ConversationWorkspace() {
             </button>
           </div>
 
-          <div className="mt-3 max-h-[420px] space-y-1.5 overflow-y-auto pr-1">
+          <div className="mt-3 max-h-[520px] space-y-1.5 overflow-y-auto pr-1">
             {loadingList && conversations.length === 0 ? (
               <p className="py-4 text-center text-xs text-slate-500">Loading history…</p>
             ) : conversations.length === 0 ? (
@@ -451,17 +515,20 @@ export function ConversationWorkspace() {
           </div>
         </aside>
 
-        {/* Chat Area */}
-        <section className="flex min-h-[540px] flex-col rounded-2xl border border-stone-200 bg-white shadow-xs">
-          {/* Chat Header */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 px-5 py-3.5">
-            <div className="min-w-0">
-              <h2 className="truncate font-serif text-base font-bold text-slate-900">
-                {activeConversation ? activeConversation.title : "New Grounded Reflection"}
-              </h2>
-              <p className="text-xs text-slate-500">
-                Citations are strictly verified against the local Bhagavad Gita corpus.
-              </p>
+        {/* Bounded Interactive Chat Area */}
+        <section className="flex flex-col rounded-2xl border border-stone-200 bg-white shadow-xs">
+          {/* Pinned Chat Header */}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 px-5 py-3">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <KrishnaAvatar size="sm" />
+              <div className="min-w-0">
+                <h2 className="truncate font-serif text-sm font-bold text-slate-900 sm:text-base">
+                  {activeConversation ? activeConversation.title : "Krishna AI"}
+                </h2>
+                <p className="text-[11px] text-slate-500">
+                  {streaming ? "Krishna AI is typing…" : "Grounded in verified Bhagavad Gita verses"}
+                </p>
+              </div>
             </div>
             <SegmentedControl
               ariaLabel="Conversation response language"
@@ -472,19 +539,25 @@ export function ConversationWorkspace() {
             />
           </div>
 
-          {/* Messages */}
-          <div className="flex-1 space-y-4 overflow-y-auto p-5">
+          {/* Internally Scrollable Message Window (prevents whole-page scroll) */}
+          <div
+            ref={messagesScrollRef}
+            className="h-[440px] space-y-4 overflow-y-auto p-4 sm:h-[500px] sm:p-5"
+          >
             {loadingMessages && messages.length === 0 ? (
               <p className="py-12 text-center text-sm text-slate-500">
                 Loading messages…
               </p>
             ) : messages.length === 0 && !streaming ? (
-              <div className="mx-auto max-w-xl py-8 text-center">
+              <div className="mx-auto max-w-xl py-6 text-center">
+                <div className="mx-auto mb-3 flex justify-center">
+                  <KrishnaAvatar size="md" />
+                </div>
                 <p className="font-serif text-lg font-semibold text-slate-900">
-                  What is weighing on your mind today?
+                  What is on your mind today?
                 </p>
-                <p className="mt-1.5 text-sm text-slate-600">
-                  Share a dilemma, life question, or ask about any Bhagavad Gita teaching.
+                <p className="mt-1 text-xs text-slate-600 sm:text-sm">
+                  Share a dilemma in English, Hindi, or Hinglish for concise Gita guidance.
                 </p>
                 <div className="mt-5 grid gap-2 text-left sm:grid-cols-2">
                   {STARTER_PROMPTS.map((prompt) => (
@@ -493,7 +566,7 @@ export function ConversationWorkspace() {
                       type="button"
                       suppressHydrationWarning
                       onClick={() => void submitPrompt(prompt)}
-                      className="rounded-xl border border-stone-200 bg-stone-50/70 p-3 text-xs leading-relaxed text-slate-700 transition hover:border-amber-300 hover:bg-amber-50/60"
+                      className="rounded-xl border border-stone-200 bg-stone-50/80 p-3 text-xs leading-relaxed text-slate-700 transition hover:border-amber-300 hover:bg-amber-50/70"
                     >
                       {prompt}
                     </button>
@@ -503,39 +576,60 @@ export function ConversationWorkspace() {
             ) : (
               messages.map((msg) => {
                 const isUser = msg.role === "user";
-                const safety = msg.structured_payload?.safety;
-                return (
-                  <div
-                    key={msg.id}
-                    className={`flex ${isUser ? "justify-end" : "justify-start"}`}
-                  >
-                    <div
-                      className={`max-w-[92%] rounded-2xl px-4 py-3 sm:max-w-[85%] ${
-                        isUser
-                          ? "bg-amber-700 text-white"
-                          : "border border-stone-200 bg-[#FAF7F2] text-slate-800"
-                      }`}
-                    >
-                      {!isUser && (
-                        <div className="mb-2 flex flex-wrap items-center gap-2">
-                          <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-900">
-                            AI Explanation
-                          </span>
-                          {msg.structured_payload?.abstained && (
-                            <span className="rounded-full bg-stone-200 px-2.5 py-0.5 text-[11px] font-medium text-slate-700">
-                              Honest Abstention
-                            </span>
-                          )}
-                          {msg.status === "failed" && (
-                            <span className="rounded-full bg-rose-100 px-2.5 py-0.5 text-[11px] font-semibold text-rose-800">
-                              Incomplete / Failed
-                            </span>
-                          )}
-                        </div>
-                      )}
+                if (isUser) {
+                  return (
+                    <div key={msg.id} className="flex justify-end">
+                      <div className="max-w-[85%] rounded-2xl rounded-br-sm bg-amber-700 px-4 py-2.5 text-sm leading-relaxed text-white shadow-xs">
+                        {msg.content}
+                      </div>
+                    </div>
+                  );
+                }
 
-                      {!isUser && safety?.requires_real_world_support && (
-                        <div className="mb-3 rounded-xl border border-rose-300 bg-rose-50 px-3 py-2 text-xs text-rose-900">
+                const sp = msg.structured_payload;
+                const safety = sp?.safety;
+                const parsed = parseLegacyContent(msg.content);
+                const ackText = sp?.acknowledgement ? stripMarkdown(sp.acknowledgement) : "";
+                const teachText = sp?.teaching ? stripMarkdown(sp.teaching) : "";
+                const mainBody =
+                  ackText || teachText
+                    ? [ackText, teachText].filter(Boolean).join(" ")
+                    : parsed.lead;
+                const steps =
+                  Array.isArray(sp?.practical_guidance) && sp.practical_guidance.length > 0
+                    ? sp.practical_guidance.map((s) => stripMarkdown(String(s)))
+                    : parsed.steps;
+                const reflectionQuestion = sp?.reflection_question
+                  ? stripMarkdown(String(sp.reflection_question))
+                  : parsed.reflect;
+
+                return (
+                  <div key={msg.id} className="flex items-start gap-2.5">
+                    <div className="mt-1">
+                      <KrishnaAvatar size="sm" />
+                    </div>
+                    <div className="min-w-0 max-w-[90%] flex-1 rounded-2xl rounded-tl-sm border border-stone-200 bg-[#FAF7F2] px-4 py-3 text-slate-800 shadow-xs">
+                      <div className="mb-1.5 flex flex-wrap items-center gap-2">
+                        <span className="text-xs font-bold text-amber-950">
+                          Krishna AI
+                        </span>
+                        <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-900">
+                          AI Explanation
+                        </span>
+                        {sp?.abstained_from_citation && (
+                          <span className="rounded-full bg-stone-200 px-2 py-0.5 text-[10px] font-medium text-slate-700">
+                            No Direct Verse Forced
+                          </span>
+                        )}
+                        {msg.status === "failed" && (
+                          <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-semibold text-rose-800">
+                            Incomplete
+                          </span>
+                        )}
+                      </div>
+
+                      {safety?.requires_real_world_support && (
+                        <div className="mb-2.5 rounded-xl border border-rose-300 bg-rose-50 px-3 py-2 text-xs text-rose-900">
                           <p className="font-semibold">Support &amp; Safety Notice</p>
                           <p className="mt-0.5">
                             {safety.message ||
@@ -544,47 +638,131 @@ export function ConversationWorkspace() {
                         </div>
                       )}
 
-                      <div className="whitespace-pre-line text-sm leading-relaxed">
-                        {msg.content}
-                      </div>
+                      <p className="text-sm leading-relaxed text-slate-800">
+                        {mainBody}
+                      </p>
 
-                      {!isUser && msg.scripture_references.length > 0 && (
-                        <div className="mt-4 space-y-2 border-t border-stone-200/80 pt-3">
+                      {/* Interactive Action Checklist */}
+                      {steps.length > 0 && (
+                        <div className="mt-3 space-y-1.5 rounded-xl border border-stone-200/80 bg-white/80 p-3">
                           <p className="text-[11px] font-semibold uppercase tracking-wider text-amber-900">
-                            Verified Bhagavad Gita Citations
+                            Try Today
                           </p>
-                          <div className="grid gap-2">
-                            {msg.scripture_references.map((ref) => (
-                              <Link
-                                key={ref.verse_id}
-                                href={`/gita/verses/${ref.verse_id}`}
-                                className="block rounded-xl border border-stone-200 bg-white p-3 transition hover:border-amber-300"
+                          {steps.map((step, idx) => {
+                            const stepKey = `${msg.id}-${idx}`;
+                            const done = Boolean(checkedSteps[stepKey]);
+                            return (
+                              <button
+                                key={stepKey}
+                                type="button"
+                                suppressHydrationWarning
+                                onClick={() => toggleStepDone(stepKey)}
+                                className={`flex w-full items-start gap-2 rounded-lg px-2 py-1.5 text-left text-xs transition ${
+                                  done
+                                    ? "bg-emerald-50 text-emerald-800 line-through"
+                                    : "text-slate-700 hover:bg-amber-50/70"
+                                }`}
                               >
-                                <div className="flex items-center justify-between gap-2">
-                                  <span className="text-xs font-bold text-amber-900">
-                                    Bhagavad Gita {ref.reference}
-                                  </span>
-                                  {ref.speaker && (
-                                    <span className="text-[11px] text-slate-500">
-                                      {ref.speaker}
-                                    </span>
+                                <span
+                                  className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border text-[10px] font-bold ${
+                                    done
+                                      ? "border-emerald-600 bg-emerald-600 text-white"
+                                      : "border-amber-400 bg-white text-transparent"
+                                  }`}
+                                >
+                                  ✓
+                                </span>
+                                <span>{step}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+
+                      {/* Clickable Reflection Prompt Pill */}
+                      {reflectionQuestion && (
+                        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200/80 bg-amber-50/70 px-3 py-2 text-xs">
+                          <span className="text-amber-950">
+                            <span className="font-semibold">Reflect:</span>{" "}
+                            {reflectionQuestion}
+                          </span>
+                          <button
+                            type="button"
+                            suppressHydrationWarning
+                            onClick={() => handleReplyToReflection(reflectionQuestion)}
+                            className="shrink-0 rounded-lg bg-white px-2.5 py-1 text-[11px] font-semibold text-amber-900 shadow-xs ring-1 ring-amber-200 hover:bg-amber-100"
+                          >
+                            Reply →
+                          </button>
+                        </div>
+                      )}
+
+                      {/* Compact Expandable Shloka Citation Pills */}
+                      {msg.scripture_references.length > 0 && (
+                        <div className="mt-3 space-y-1.5 border-t border-stone-200/80 pt-2.5">
+                          <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                            Grounded Shlokas ({msg.scripture_references.length})
+                          </p>
+                          <div className="space-y-1.5">
+                            {msg.scripture_references.map((ref) => {
+                              const cardKey = `${msg.id}-${ref.verse_id}`;
+                              const isExpanded = Boolean(expandedVerses[cardKey]);
+                              return (
+                                <div
+                                  key={ref.verse_id}
+                                  className="rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs"
+                                >
+                                  <div className="flex flex-wrap items-center justify-between gap-2">
+                                    <button
+                                      type="button"
+                                      suppressHydrationWarning
+                                      onClick={() => toggleVerseExpand(cardKey)}
+                                      className="flex items-center gap-2 text-left font-bold text-amber-900 hover:text-amber-700"
+                                    >
+                                      <span className="rounded-md bg-amber-100 px-2 py-0.5 text-[11px]">
+                                        BG {ref.reference}
+                                      </span>
+                                      <span className="text-[11px] font-medium text-slate-600">
+                                        {isExpanded ? "Hide Shloka ▴" : "View Shloka ▾"}
+                                      </span>
+                                    </button>
+                                    <Link
+                                      href={`/gita/verses/${ref.verse_id}`}
+                                      className="text-[11px] font-semibold text-amber-800 hover:underline"
+                                    >
+                                      Full Verse →
+                                    </Link>
+                                  </div>
+                                  {ref.translation && !isExpanded && (
+                                    <p className="mt-1 line-clamp-2 text-[11px] text-slate-600">
+                                      {ref.translation}
+                                    </p>
+                                  )}
+                                  {isExpanded && (
+                                    <div className="mt-2 space-y-1.5 border-t border-stone-100 pt-2">
+                                      <p className="font-devanagari text-sm text-slate-900">
+                                        {ref.sanskrit_text}
+                                      </p>
+                                      {ref.transliteration && (
+                                        <p className="text-[11px] italic text-slate-500">
+                                          {ref.transliteration}
+                                        </p>
+                                      )}
+                                      {ref.translation && (
+                                        <p className="text-xs leading-relaxed text-slate-700">
+                                          {ref.translation}
+                                        </p>
+                                      )}
+                                      {ref.relevance_explanation && (
+                                        <p className="text-[11px] text-amber-900">
+                                          {ref.relevance_explanation}
+                                        </p>
+                                      )}
+                                    </div>
                                   )}
                                 </div>
-                                <p className="font-devanagari mt-1.5 text-sm text-slate-900">
-                                  {ref.sanskrit_text}
-                                </p>
-                                {ref.translation && (
-                                  <p className="mt-1.5 text-xs leading-relaxed text-slate-700">
-                                    {ref.translation}
-                                  </p>
-                                )}
-                                {ref.relevance_explanation && (
-                                  <p className="mt-1 text-[11px] text-amber-900/90">
-                                    {ref.relevance_explanation}
-                                  </p>
-                                )}
-                              </Link>
-                            ))}
+                              );
+                            })}
                           </div>
                         </div>
                       )}
@@ -594,26 +772,34 @@ export function ConversationWorkspace() {
               })
             )}
 
-            {/* Active Streaming Bubble */}
+            {/* Active Krishna AI Typing & Streaming Bubble */}
             {streaming && (
-              <div className="flex justify-start">
-                <div className="max-w-[92%] rounded-2xl border border-amber-200 bg-[#FAF7F2] px-4 py-3 text-slate-800 sm:max-w-[85%]">
-                  <div className="mb-2 flex items-center gap-2">
-                    <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-900">
-                      AI Explanation · Streaming
+              <div className="flex items-start gap-2.5">
+                <div className="mt-1 animate-pulse">
+                  <KrishnaAvatar size="sm" />
+                </div>
+                <div className="max-w-[90%] flex-1 rounded-2xl rounded-tl-sm border border-amber-300 bg-[#FAF7F2] px-4 py-3 text-slate-800 shadow-xs">
+                  <div className="mb-1.5 flex items-center gap-2">
+                    <span className="text-xs font-bold text-amber-950">
+                      Krishna AI is typing
+                    </span>
+                    <span className="inline-flex items-center gap-1" aria-hidden="true">
+                      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-amber-700 [animation-delay:-0.2s]" />
+                      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-amber-700 [animation-delay:-0.1s]" />
+                      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-amber-700" />
                     </span>
                   </div>
                   {streamingSafety?.requires_real_world_support && (
-                    <div className="mb-3 rounded-xl border border-rose-300 bg-rose-50 px-3 py-2 text-xs text-rose-900">
+                    <div className="mb-2 rounded-xl border border-rose-300 bg-rose-50 px-3 py-2 text-xs text-rose-900">
                       {streamingSafety.message ||
                         "Please seek immediate crisis or emergency support if you or someone else is at risk."}
                     </div>
                   )}
-                  <div className="whitespace-pre-line text-sm leading-relaxed">
-                    {streamingText || "Reflecting on relevant Bhagavad Gita verses…"}
-                  </div>
+                  <p className="text-sm leading-relaxed text-slate-700">
+                    {streamingText || "Finding matching Bhagavad Gita shlokas for your situation…"}
+                  </p>
                   {streamingCitations.length > 0 && (
-                    <div className="mt-3 flex flex-wrap gap-1.5 border-t border-stone-200 pt-2">
+                    <div className="mt-2 flex flex-wrap gap-1.5 border-t border-stone-200 pt-2">
                       {streamingCitations.map((c) => (
                         <span
                           key={c.verse_id}
@@ -627,8 +813,6 @@ export function ConversationWorkspace() {
                 </div>
               </div>
             )}
-
-            <div ref={endOfMessagesRef} />
           </div>
 
           {/* Error / Retry Strip */}
@@ -648,16 +832,17 @@ export function ConversationWorkspace() {
             </div>
           )}
 
-          {/* Composer */}
+          {/* Pinned Composer */}
           <form
             onSubmit={(e) => {
               e.preventDefault();
               void submitPrompt(input);
             }}
-            className="border-t border-stone-200 p-4"
+            className="border-t border-stone-200 p-3.5 sm:p-4"
           >
             <div className="flex flex-col gap-2 sm:flex-row">
               <textarea
+                ref={inputRef}
                 rows={2}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
@@ -667,8 +852,8 @@ export function ConversationWorkspace() {
                     void submitPrompt(input);
                   }
                 }}
-                placeholder="Ask a question or describe a situation you'd like to reflect on…"
-                className="min-h-[52px] flex-1 resize-none rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-amber-600 focus:outline-none"
+                placeholder="Ask a question or describe a situation (English, Hindi, or Hinglish)…"
+                className="min-h-[48px] flex-1 resize-none rounded-xl border border-stone-300 px-3.5 py-2 text-sm text-slate-900 focus:border-amber-600 focus:outline-none"
                 disabled={streaming}
               />
               <div className="flex items-end gap-2">
@@ -677,7 +862,7 @@ export function ConversationWorkspace() {
                     type="button"
                     suppressHydrationWarning
                     onClick={handleStop}
-                    className="h-[52px] rounded-xl border border-rose-300 bg-rose-50 px-4 text-sm font-semibold text-rose-800 hover:bg-rose-100"
+                    className="h-[48px] rounded-xl border border-rose-300 bg-rose-50 px-4 text-sm font-semibold text-rose-800 hover:bg-rose-100"
                   >
                     Stop
                   </button>
@@ -686,7 +871,7 @@ export function ConversationWorkspace() {
                     type="submit"
                     suppressHydrationWarning
                     disabled={!input.trim()}
-                    className="h-[52px] rounded-xl bg-amber-700 px-5 text-sm font-semibold text-white hover:bg-amber-800 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="h-[48px] rounded-xl bg-amber-700 px-5 text-sm font-semibold text-white hover:bg-amber-800 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     Send
                   </button>

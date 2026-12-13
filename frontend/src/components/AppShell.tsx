@@ -21,11 +21,6 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-slate-900">
-      <div className="bg-amber-50 border-b border-amber-200/80 px-4 py-2 text-center text-xs text-amber-950">
-        An AI guide inspired by the teachings of the Bhagavad Gita — not Lord
-        Krishna or a divine authority.
-      </div>
-
       <header className="sticky top-0 z-20 border-b border-stone-200/80 bg-white/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <Link

@@ -207,7 +207,7 @@ async def _load_scoped_context(
             # General chapter question (e.g., summarize chapter): take opening + key verses
             selected = chapter_verses[:5]
 
-        lang_key = "hindi" if req.language in ("hi", "hinglish") else "english"
+        lang_key = "hindi" if req.language == "hi" else "english"
         ch_title = (
             chapter.localized_titles.get(lang_key)
             or chapter.localized_titles.get("english")

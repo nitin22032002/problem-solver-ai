@@ -6,7 +6,7 @@ import { AuthProvider } from "@/features/auth/AuthContext";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "System Problem Solver by Krishna",
+  title: "Problem Solver by Krishna",
   description:
     "Compassionate AI reflection guide grounded in verified Bhagavad Gita teachings.",
 };

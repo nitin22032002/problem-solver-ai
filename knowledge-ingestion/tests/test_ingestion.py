@@ -1,7 +1,11 @@
 import json
 from pathlib import Path
 
-from sps_ingestion.ingest import DEFAULT_SEED_DIR, build_local_bundle
+from sps_ingestion.ingest import (
+    DEFAULT_SEED_DIR,
+    _prepare_async_database_url,
+    build_local_bundle,
+)
 from sps_ingestion.normalizers.text import is_colophon_slok, strip_verse_number_prefix
 from sps_ingestion.parsers.local_seed import parse_local_seed_corpus
 from sps_ingestion.validators.corpus import EXPECTED_GITA_VERSE_COUNTS, validate_corpus_bundle
@@ -95,3 +99,11 @@ def test_committed_local_seed_corpus_validates_700_verses() -> None:
     assert report.commentary_count == 10500
     for src in bundle.sources.values():
         assert src.source_url is None
+
+
+def test_prepare_async_database_url_normalizes_neon_url() -> None:
+    url, connect_args = _prepare_async_database_url(
+        "postgresql://user:pass@ep-host.neon.tech/neondb?sslmode=require&channel_binding=require"
+    )
+    assert url == "postgresql+asyncpg://user:pass@ep-host.neon.tech/neondb"
+    assert connect_args == {"ssl": "require"}

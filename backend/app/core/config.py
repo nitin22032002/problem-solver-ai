@@ -28,6 +28,7 @@ class Settings(BaseSettings):
     database_url: str = (
         "postgresql+asyncpg://postgres:change_me_local_postgres_password@localhost:5432/krishna_problem_solver"
     )
+    database_url_unpooled: str | None = None
     redis_url: str = "redis://localhost:6380/0"
 
     # Auth

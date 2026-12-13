@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 
+import { KrishnaAvatar } from "@/components/KrishnaAvatar";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { ApiClientError, apiClient } from "@/lib/api";
 import { LANGUAGE_SEGMENTS } from "@/lib/constants";
@@ -184,9 +185,12 @@ export function ScriptureAskPanel({
       {answer && (
         <div className="mt-5 space-y-4 rounded-2xl border border-stone-200 bg-white p-5">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
-            <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-900">
-              AI Guide Explanation · Inspired by Bhagavad Gita
-            </span>
+            <div className="flex items-center gap-2">
+              <KrishnaAvatar size="sm" />
+              <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-900">
+                Krishna AI · AI Explanation
+              </span>
+            </div>
             <span className="text-[11px] text-slate-400">
               {answer.scope_label} · {answer.provider}/{answer.model_version}
             </span>

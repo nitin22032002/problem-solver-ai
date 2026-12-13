@@ -235,26 +235,48 @@ export default function GitaExplorerPage() {
   const selectedChapter =
     selectedChapterIndex >= 0 ? chapters[selectedChapterIndex] : null;
   const summaryLanguageKey =
-    language === "hi" || language === "hinglish" ? "hindi" : "english";
+    language === "hi" ? "hindi" : language === "sa" ? "sanskrit" : "english";
+
+  function resolveChapterName(ch: ChapterItem): string {
+    if (language === "hi") {
+      return (
+        ch.localized_titles?.hindi ||
+        ch.localized_titles?.english ||
+        ch.title_iast ||
+        `Chapter ${ch.chapter_number}`
+      );
+    }
+    if (language === "sa") {
+      return (
+        ch.localized_titles?.sanskrit ||
+        ch.title_sanskrit ||
+        ch.localized_titles?.hindi ||
+        ch.title_iast ||
+        `Chapter ${ch.chapter_number}`
+      );
+    }
+    // Both "en" and "hinglish" use Roman script titles (English + IAST, never Devanagari Hindi)
+    return (
+      ch.localized_titles?.english ||
+      ch.title_iast ||
+      `Chapter ${ch.chapter_number}`
+    );
+  }
+
   const selectedChapterTitle = selectedChapter
-    ? `Chapter ${selectedChapter.chapter_number}: ${
-        selectedChapter.localized_titles?.[summaryLanguageKey] ||
-        selectedChapter.localized_titles?.english ||
-        selectedChapter.title_iast ||
-        ""
-      }`
+    ? `Chapter ${selectedChapter.chapter_number}: ${resolveChapterName(selectedChapter)}`
     : "";
 
   const chapterSelectOptions: SelectOption<string>[] = chapters.map((ch) => {
-    const title =
-      ch.localized_titles?.[summaryLanguageKey] ||
-      ch.localized_titles?.english ||
-      ch.title_iast ||
-      `Chapter ${ch.chapter_number}`;
+    const title = resolveChapterName(ch);
+    const sublabel =
+      language === "hi" || language === "sa"
+        ? ch.title_sanskrit || undefined
+        : ch.title_iast || undefined;
     return {
       value: ch.id,
       label: `Chapter ${ch.chapter_number} · ${title}`,
-      sublabel: ch.title_sanskrit || undefined,
+      sublabel,
       badge: `${ch.verse_count} v.`,
     };
   });
@@ -526,11 +548,7 @@ export default function GitaExplorerPage() {
               <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                 {chapters.map((ch) => {
                   const active = ch.id === selectedChapterId;
-                  const title =
-                    ch.localized_titles?.[summaryLanguageKey] ||
-                    ch.localized_titles?.english ||
-                    ch.title_iast ||
-                    `Chapter ${ch.chapter_number}`;
+                  const title = resolveChapterName(ch);
                   return (
                     <button
                       key={ch.id}
@@ -562,8 +580,14 @@ export default function GitaExplorerPage() {
 
             {showSummary && selectedChapter && (
               <div className="mt-4 rounded-xl bg-amber-50/50 p-4 text-sm text-slate-700">
-                <p className="font-devanagari text-base font-semibold text-amber-950">
-                  {selectedChapter.title_sanskrit}
+                <p
+                  className={`text-base font-semibold text-amber-950 ${
+                    language === "hi" || language === "sa" ? "font-devanagari" : ""
+                  }`}
+                >
+                  {language === "hi" || language === "sa"
+                    ? selectedChapter.title_sanskrit
+                    : selectedChapter.title_iast || resolveChapterName(selectedChapter)}
                 </p>
                 <p className="mt-2 leading-relaxed">
                   {selectedChapter.localized_summaries?.[summaryLanguageKey] ||
