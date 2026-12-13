@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     api_v1_prefix: str = "/api/v1"
     app_version: str = "0.1.0"
+    enable_docs: bool = True
 
     # CORS
     backend_cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000"

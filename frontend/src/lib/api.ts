@@ -18,9 +18,14 @@ import type {
   VerseSummaryItem,
 } from "@/types/api";
 
-const DEFAULT_API_BASE = "/api/v1";
+export const DEFAULT_API_BASE = "/api/v1";
+export const SERVER_BACKEND_ORIGIN = "https://problem-solver-ai-api.onrender.com";
+export const SERVER_API_BASE = `${SERVER_BACKEND_ORIGIN}/api/v1`;
 const ACCESS_TOKEN_KEY = "sps_access_token";
 const REFRESH_TOKEN_KEY = "sps_refresh_token";
+const LOCAL_HOSTNAMES = new Set(["localhost", "127.0.0.1", "::1", "[::1]"]);
+
+export type RunningMode = "local" | "server";
 
 export class ApiClientError extends Error {
   readonly code: string;
@@ -36,8 +41,28 @@ export class ApiClientError extends Error {
   }
 }
 
+export function getRunningMode(): RunningMode {
+  const explicitMode = process.env.NEXT_PUBLIC_RUNNING_MODE?.trim().toLowerCase();
+  if (explicitMode === "server" || explicitMode === "production") {
+    return "server";
+  }
+  if (explicitMode === "local" || explicitMode === "development") {
+    return "local";
+  }
+
+  if (typeof window !== "undefined") {
+    return LOCAL_HOSTNAMES.has(window.location.hostname) ? "local" : "server";
+  }
+
+  return process.env.NODE_ENV === "production" ? "server" : "local";
+}
+
 export function getApiBaseUrl(): string {
-  return process.env.NEXT_PUBLIC_API_BASE_URL || DEFAULT_API_BASE;
+  const override = process.env.NEXT_PUBLIC_API_BASE_URL?.trim();
+  if (override) {
+    return override.replace(/\/+$/, "");
+  }
+  return getRunningMode() === "server" ? SERVER_API_BASE : DEFAULT_API_BASE;
 }
 
 export const tokenStorage = {
@@ -106,8 +131,12 @@ async function safeFetch(input: string, init: RequestInit): Promise<Response> {
   try {
     return await fetch(input, init);
   } catch {
+    const hint =
+      getRunningMode() === "server"
+        ? `Ensure the backend server is reachable (${SERVER_BACKEND_ORIGIN}).`
+        : "Ensure FastAPI is running on port 8000.";
     throw new ApiClientError(
-      "Unable to reach the backend API. Ensure FastAPI is running on port 8000.",
+      `Unable to reach the backend API. ${hint}`,
       "network_error",
       0,
     );

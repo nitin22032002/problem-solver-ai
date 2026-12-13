@@ -24,3 +24,18 @@ async def test_health_degraded_when_redis_down(client: AsyncClient) -> None:
     assert body["status"] == "degraded"
     assert body["database"] == "ok"
     assert body["redis"] == "down"
+
+
+async def test_swagger_and_openapi_enabled(client: AsyncClient) -> None:
+    root_docs = await client.get("/docs", follow_redirects=False)
+    assert root_docs.status_code == 307
+    assert root_docs.headers["location"] == "/api/v1/docs"
+
+    swagger_page = await client.get("/api/v1/docs")
+    assert swagger_page.status_code == 200
+    assert "Swagger UI" in swagger_page.text
+
+    schema = await client.get("/api/v1/openapi.json")
+    assert schema.status_code == 200
+    assert "/api/v1/conversations" in schema.json()["paths"]
+    assert "/api/v1/lessons/today" in schema.json()["paths"]

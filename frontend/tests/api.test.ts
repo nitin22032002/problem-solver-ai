@@ -1,9 +1,13 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   ApiClientError,
+  DEFAULT_API_BASE,
+  SERVER_API_BASE,
   apiClient,
   apiRequest,
+  getApiBaseUrl,
+  getRunningMode,
   streamConversationMessage,
   tokenStorage,
 } from "@/lib/api";
@@ -274,5 +278,41 @@ describe("apiClient & token refresh", () => {
 
     await apiClient.deleteMemory("mem-1");
     expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
+  describe("running mode backend URL resolution", () => {
+    const origRunningMode = process.env.NEXT_PUBLIC_RUNNING_MODE;
+    const origApiBase = process.env.NEXT_PUBLIC_API_BASE_URL;
+
+    afterEach(() => {
+      if (origRunningMode === undefined) {
+        delete process.env.NEXT_PUBLIC_RUNNING_MODE;
+      } else {
+        process.env.NEXT_PUBLIC_RUNNING_MODE = origRunningMode;
+      }
+      if (origApiBase === undefined) {
+        delete process.env.NEXT_PUBLIC_API_BASE_URL;
+      } else {
+        process.env.NEXT_PUBLIC_API_BASE_URL = origApiBase;
+      }
+    });
+
+    it("defaults to local proxy on localhost and uses Render URL in server mode", () => {
+      delete process.env.NEXT_PUBLIC_RUNNING_MODE;
+      delete process.env.NEXT_PUBLIC_API_BASE_URL;
+      expect(getRunningMode()).toBe("local");
+      expect(getApiBaseUrl()).toBe(DEFAULT_API_BASE);
+
+      process.env.NEXT_PUBLIC_RUNNING_MODE = "server";
+      expect(getRunningMode()).toBe("server");
+      expect(getApiBaseUrl()).toBe(SERVER_API_BASE);
+      expect(SERVER_API_BASE).toBe("https://problem-solver-ai-api.onrender.com/api/v1");
+    });
+
+    it("honors explicit NEXT_PUBLIC_API_BASE_URL override", () => {
+      process.env.NEXT_PUBLIC_RUNNING_MODE = "server";
+      process.env.NEXT_PUBLIC_API_BASE_URL = "https://custom.example.com/api/v1/";
+      expect(getApiBaseUrl()).toBe("https://custom.example.com/api/v1");
+    });
   });
 });

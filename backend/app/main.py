@@ -6,6 +6,7 @@ from uuid import uuid4
 from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import RedirectResponse
 
 from app.core.config import Settings, get_settings
 from app.core.errors import (
@@ -53,10 +54,22 @@ def create_app(
     app = FastAPI(
         title=settings.app_name,
         version=settings.app_version,
-        docs_url=f"{settings.api_v1_prefix}/docs",
-        openapi_url=f"{settings.api_v1_prefix}/openapi.json",
+        docs_url=f"{settings.api_v1_prefix}/docs" if settings.enable_docs else None,
+        redoc_url=f"{settings.api_v1_prefix}/redoc" if settings.enable_docs else None,
+        openapi_url=f"{settings.api_v1_prefix}/openapi.json" if settings.enable_docs else None,
+        swagger_ui_parameters={"persistAuthorization": True},
         lifespan=lifespan,
     )
+
+    if settings.enable_docs:
+
+        @app.get("/docs", include_in_schema=False)
+        async def root_swagger_redirect() -> RedirectResponse:
+            return RedirectResponse(url=f"{settings.api_v1_prefix}/docs")
+
+        @app.get("/redoc", include_in_schema=False)
+        async def root_redoc_redirect() -> RedirectResponse:
+            return RedirectResponse(url=f"{settings.api_v1_prefix}/redoc")
 
     app.add_middleware(
         CORSMiddleware,
