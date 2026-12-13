@@ -315,6 +315,24 @@ describe("apiClient & token refresh", () => {
       expect(SERVER_API_BASE).toBe("https://problem-solver-ai-api.onrender.com/api/v1");
     });
 
+    it("treats LAN IPv4 addresses like 192.168.0.10 as local mode", () => {
+      delete process.env.NEXT_PUBLIC_RUNNING_MODE;
+      const origLocation = window.location;
+      Object.defineProperty(window, "location", {
+        configurable: true,
+        value: { ...origLocation, hostname: "192.168.0.10" },
+      });
+      try {
+        expect(getRunningMode()).toBe("local");
+        expect(getApiBaseUrl()).toBe(DEFAULT_API_BASE);
+      } finally {
+        Object.defineProperty(window, "location", {
+          configurable: true,
+          value: origLocation,
+        });
+      }
+    });
+
     it("honors explicit NEXT_PUBLIC_API_BASE_URL override", () => {
       process.env.NEXT_PUBLIC_RUNNING_MODE = "server";
       process.env.NEXT_PUBLIC_API_BASE_URL = "https://custom.example.com/api/v1/";

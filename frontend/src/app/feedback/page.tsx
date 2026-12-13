@@ -112,8 +112,8 @@ export default function FeedbackPage() {
     setError(null);
     setNotice(null);
 
-    if (message.trim().length < 5) {
-      setError("Please share at least 5 characters in your review or feedback.");
+    if (!isPublic && message.trim().length < 3) {
+      setError("Please add a brief note so our team knows what to review or fix.");
       return;
     }
 
@@ -247,9 +247,16 @@ export default function FeedbackPage() {
       <div className="grid gap-6 lg:grid-cols-[400px_minmax(0,1fr)]">
         {/* Submission Form */}
         <section className="h-fit rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-6">
-          <h2 className="font-serif text-lg font-semibold text-slate-900">
-            Write a Review or Feedback
-          </h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-serif text-lg font-semibold text-slate-900">
+              Write a Review or Feedback
+            </h2>
+            {!user && (
+              <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-800">
+                No sign-in needed
+              </span>
+            )}
+          </div>
 
           <form onSubmit={(e) => void handleSubmit(e)} className="mt-4 space-y-4">
             <div>
@@ -340,13 +347,11 @@ export default function FeedbackPage() {
 
             <div>
               <label htmlFor="fb-message" className="block text-xs font-semibold text-slate-700">
-                Your Review / Feedback
+                Your Review / Feedback {isPublic ? "(optional)" : "(required)"}
               </label>
               <textarea
                 id="fb-message"
                 rows={4}
-                required
-                minLength={5}
                 maxLength={2000}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
@@ -388,7 +393,7 @@ export default function FeedbackPage() {
             <button
               type="submit"
               suppressHydrationWarning
-              disabled={submitting || message.trim().length < 5}
+              disabled={submitting}
               className="w-full rounded-xl bg-amber-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-amber-800 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {submitting ? "Submitting…" : isPublic ? "Post Review" : "Send Private Feedback"}
@@ -494,9 +499,11 @@ export default function FeedbackPage() {
                     </h3>
                   )}
 
-                  <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-slate-700">
-                    {item.message}
-                  </p>
+                  {item.message && (
+                    <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-slate-700">
+                      {item.message}
+                    </p>
+                  )}
 
                   {item.admin_note && (
                     <div className="mt-3 rounded-xl border border-amber-200/80 bg-amber-50/70 p-3 text-xs text-amber-950">

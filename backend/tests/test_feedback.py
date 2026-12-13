@@ -60,6 +60,19 @@ async def test_public_reviews_private_encrypted_feedback_idor_and_admin(
     assert guest_review.status_code == 201
     assert guest_review.json()["author_name"] == "Guest Reader"
 
+    # Guest can also submit a rating-only public review without signing in
+    guest_star_only = await client.post(
+        "/api/v1/feedback",
+        json={
+            "rating": 4,
+            "category": "general",
+            "message": "",
+            "is_public": True,
+        },
+    )
+    assert guest_star_only.status_code == 201
+    assert guest_star_only.json()["author_name"] == "Anonymous Seeker"
+
     # Authenticated user submits a private bug feedback (encrypted at rest)
     private_fb = await client.post(
         "/api/v1/feedback",
@@ -91,11 +104,12 @@ async def test_public_reviews_private_encrypted_feedback_idor_and_admin(
     public_list = await client.get("/api/v1/feedback")
     assert public_list.status_code == 200
     pub_body = public_list.json()
-    assert pub_body["total_reviews"] == 1
-    assert pub_body["average_rating"] == 5.0
+    assert pub_body["total_reviews"] == 2
+    assert pub_body["average_rating"] == 4.5
     assert pub_body["rating_counts"]["5"] == 1
-    assert len(pub_body["items"]) == 1
-    assert pub_body["items"][0]["title"] == "Peaceful reading experience"
+    assert pub_body["rating_counts"]["4"] == 1
+    assert len(pub_body["items"]) == 2
+    assert pub_body["items"][1]["title"] == "Peaceful reading experience"
 
     # User1 sees decrypted private feedback in /feedback/mine
     mine = await client.get("/api/v1/feedback/mine", headers=user1_headers)
@@ -110,7 +124,7 @@ async def test_public_reviews_private_encrypted_feedback_idor_and_admin(
     # Admin sees all feedback including private items and can respond
     admin_list = await client.get("/api/v1/admin/feedback", headers=admin_headers)
     assert admin_list.status_code == 200
-    assert len(admin_list.json()) == 2
+    assert len(admin_list.json()) == 3
 
     admin_patch = await client.patch(
         f"/api/v1/admin/feedback/{private_id}",

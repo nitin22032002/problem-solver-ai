@@ -25,6 +25,24 @@ const ACCESS_TOKEN_KEY = "sps_access_token";
 const REFRESH_TOKEN_KEY = "sps_refresh_token";
 const LOCAL_HOSTNAMES = new Set(["localhost", "127.0.0.1", "::1", "[::1]"]);
 
+function isLocalHostname(hostname: string): boolean {
+  if (LOCAL_HOSTNAMES.has(hostname) || hostname.endsWith(".local")) {
+    return true;
+  }
+  if (/^192\.168\.\d{1,3}\.\d{1,3}$/.test(hostname)) {
+    return true;
+  }
+  if (/^10\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(hostname)) {
+    return true;
+  }
+  const match172 = /^172\.(\d{1,3})\.\d{1,3}\.\d{1,3}$/.exec(hostname);
+  if (match172) {
+    const secondOctet = Number(match172[1]);
+    return secondOctet >= 16 && secondOctet <= 31;
+  }
+  return false;
+}
+
 export type RunningMode = "local" | "server";
 
 export class ApiClientError extends Error {
@@ -51,7 +69,7 @@ export function getRunningMode(): RunningMode {
   }
 
   if (typeof window !== "undefined") {
-    return LOCAL_HOSTNAMES.has(window.location.hostname) ? "local" : "server";
+    return isLocalHostname(window.location.hostname) ? "local" : "server";
   }
 
   return process.env.NODE_ENV === "production" ? "server" : "local";

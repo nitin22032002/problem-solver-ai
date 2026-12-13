@@ -122,10 +122,10 @@ async def create_feedback(
     current_user: User | None = None,
 ) -> FeedbackItem:
     cleaned_message = payload.message.strip()
-    if len(cleaned_message) < 5:
+    if not payload.is_public and len(cleaned_message) < 3:
         raise AppError(
-            code="feedback_too_short",
-            message="Please enter at least 5 characters in your review or feedback.",
+            code="feedback_message_required",
+            message="Please enter a short note describing your private feedback or bug report.",
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
         )
     cleaned_title = payload.title.strip() if payload.title and payload.title.strip() else None

@@ -19,7 +19,7 @@ class CreateFeedbackRequest(BaseModel):
     rating: int = Field(ge=1, le=5)
     category: FeedbackCategory = "general"
     title: str | None = Field(default=None, max_length=140)
-    message: str = Field(min_length=5, max_length=2000)
+    message: str = Field(default="", max_length=2000)
     author_name: str | None = Field(default=None, max_length=80)
     page_context: str | None = Field(default=None, max_length=64)
     is_public: bool = True

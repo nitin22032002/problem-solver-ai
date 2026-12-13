@@ -12,6 +12,7 @@ export default function LoginPage() {
   const { login } = useAuth();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -20,7 +21,7 @@ export default function LoginPage() {
     setError(null);
     setSubmitting(true);
     try {
-      await login({ username, password });
+      await login({ username: username.trim(), password });
       router.push("/settings");
     } catch (err) {
       setError(
@@ -37,7 +38,7 @@ export default function LoginPage() {
     <div className="mx-auto max-w-md rounded-2xl border border-stone-200 bg-white p-8 shadow-sm">
       <h1 className="font-serif text-2xl font-semibold text-slate-900">Sign in</h1>
       <p className="mt-1 text-sm text-slate-600">
-        Sign in with your username and password.
+        Sign in with your username (or email) and password.
       </p>
 
       {error && (
@@ -55,7 +56,7 @@ export default function LoginPage() {
             htmlFor="username"
             className="block text-sm font-medium text-slate-700"
           >
-            Username
+            Username or Email
           </label>
           <input
             id="username"
@@ -64,6 +65,7 @@ export default function LoginPage() {
             required
             suppressHydrationWarning
             autoComplete="username"
+            placeholder="e.g. ng_12 or email"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             className="mt-1 w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm text-slate-900 focus:border-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-600/20"
@@ -77,17 +79,27 @@ export default function LoginPage() {
           >
             Password
           </label>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            required
-            suppressHydrationWarning
-            autoComplete="current-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="mt-1 w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm text-slate-900 focus:border-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-600/20"
-          />
+          <div className="relative mt-1">
+            <input
+              id="password"
+              name="password"
+              type={showPassword ? "text" : "password"}
+              required
+              suppressHydrationWarning
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full rounded-xl border border-stone-300 px-3.5 py-2 pr-14 text-sm text-slate-900 focus:border-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-600/20"
+            />
+            <button
+              type="button"
+              suppressHydrationWarning
+              onClick={() => setShowPassword((v) => !v)}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded px-2 py-0.5 text-xs font-medium text-slate-600 hover:bg-stone-100"
+            >
+              {showPassword ? "Hide" : "Show"}
+            </button>
+          </div>
         </div>
 
         <button

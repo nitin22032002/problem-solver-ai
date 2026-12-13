@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 
 from fastapi import status
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import Settings
@@ -47,7 +47,14 @@ class LocalPasswordAuthProvider(AuthProvider):
         password: str,
     ) -> User:
         normalized = username.strip().lower()
-        result = await db.execute(select(User).where(func.lower(User.username) == normalized))
+        result = await db.execute(
+            select(User).where(
+                or_(
+                    func.lower(User.username) == normalized,
+                    func.lower(User.email) == normalized,
+                )
+            )
+        )
         user = result.scalar_one_or_none()
         if user is None or user.auth_provider != self.provider_name or not user.password_hash:
             raise AppError(

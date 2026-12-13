@@ -125,3 +125,24 @@ async def test_auth_rate_limit_enforced(
     )
     assert limited.status_code == 429
     assert limited.json()["error"]["code"] == "rate_limit_exceeded"
+
+
+async def test_login_accepts_registered_email_or_username(client: AsyncClient) -> None:
+    reg = await client.post(
+        "/api/v1/auth/register",
+        json={
+            "username": "ng_12",
+            "password": "StrongPassword123!",
+            "display_name": "NG Seeker",
+            "email": "Ng.Seeker@Example.com",
+            "preferred_language": "hinglish",
+        },
+    )
+    assert reg.status_code == 201
+
+    login_by_email = await client.post(
+        "/api/v1/auth/login",
+        json={"username": "ng.seeker@example.com", "password": "StrongPassword123!"},
+    )
+    assert login_by_email.status_code == 200
+    assert login_by_email.json()["user"]["username"] == "ng_12"
