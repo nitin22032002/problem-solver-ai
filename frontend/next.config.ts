@@ -62,7 +62,8 @@ const apiBaseOverride =
 
 const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || ".next",
-  output: "standalone",
+  outputFileTracingRoot: path.resolve(__dirname),
+  ...(process.env.NETLIFY ? {} : { output: "standalone" }),
   env: {
     NEXT_PUBLIC_RUNNING_MODE: resolvedRunningMode,
     ...(apiBaseOverride ? { NEXT_PUBLIC_API_BASE_URL: apiBaseOverride } : {}),
